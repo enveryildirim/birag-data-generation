@@ -33,7 +33,7 @@ taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
 - **Unsloth decision model** ([doküman](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth.md),
   [Colab notebook](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_5_(4B)-Decision.ipynb)):
   LLM `state` + soruları okur, küçük bir **scoring head** seçenekleri olasılıkla skorlar; metin
-  üretmez. Eğitim düz SFT (4-bit LoRA + head). Satır: `state` · `questions` · `gold`.
+  üretmez. Eğitim düz SFT (LoRA + head). Satır: `state` · `questions` · `gold`.
 - **Backbone: Gemma 4 E4B** (`unsloth/gemma-4-E4B-it`), ~14.4 GB VRAM ⇒ Colab **L4 / A100**.
   Makaledeki gerekçe BıRAG ile aile uyumu + backbone ablasyonu (D1). ⛔ «Qwen Çince karıştırıyor»
   gerekçesi bu model için geçersiz: decision model metin üretmez.
@@ -41,6 +41,14 @@ taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
   Gemma modeli yalnız PyTorch ile servis edilir (ayrı GPU'lu Modal fonksiyonu); Qwen3.5 modeli
   mevcut llama.cpp altyapısına girebilir. Karar D1 sonucuna bırakılır: fark küçükse Qwen3.5.
 - Notebook varsayılanları: batch 8 × GA 4, lr 2e-4, cosine, r = 16; tam koşu `num_train_epochs = 2`.
+- **Hassasiyet (karar, 2026-11-27): 16-bit eğit, sonra kuantize et.** LoRA bf16 tabana
+  (`load_in_4bit=False`, Unsloth'ta zaten varsayılan; BıRAG sohbet modeli de böyle eğitildi) →
+  `save_pretrained_merged` (yalnız `merged_16bit`) → kuantizasyon:
+  - **Gemma:** GGUF yok, 8-bit yok (`load_in_8bit` desteklenmiyor). Tek seçenek, birleştirilmiş modeli
+    `load_in_4bit=True` ile yüklemek (bitsandbytes 4-bit) ya da 16-bit servis.
+  - **Qwen3.5:** GGUF `q8_0` · `q6_k` · `q5_k_m` · `q4_k_m`; kalibrasyon sıcaklıkları GGUF'a yazılır.
+  - Sıcaklıklar 16-bit logit'lerle fit edilir; kuantizasyon onları kaydırabilir ⇒ **D7**: kuantize
+    modelde kalibrasyon yeniden ölçülür ve gerekirse calibration bölmesinde yeniden fit edilir.
 
 **T1 bulguları (2026-11-27 — notebook + `unslothai/unsloth` kaynak kodu)**
 
@@ -202,9 +210,11 @@ Uzman ileride bulunursa aynı kilitli 200 kayıt ona etiketletilir; hiçbir şey
 | D4 | Etiket uyumu: tasarım ↔ Qwen ↔ insan 1 ↔ insan 2; insanda **bütüncül** ve **kontrol listesi** etiketleri ayrı (T4 B17) | weighted κ |
 | D5 | Alt grup: bağımlılık türü | CI'lı D1 metrikleri |
 | D6 | Öğrenme eğrisi (train %25 / 50 / 100) + monotonluk (100 çift) | metrik ↔ boyut; yön ihlali oranı |
+| D7 | Kuantizasyon etkisi: 16-bit · kuantize (aynı sıcaklıklar) · kuantize + yeniden kalibrasyon. Gemma: bnb 4-bit; Qwen3.5: GGUF q8_0 ve q4_k_m | macro-F1, ECE, Brier; bellek ve gecikme |
 
-**Entegrasyon (v0.1 sonrası):** backbone Qwen3.5 ise GGUF + llama.cpp (Unsloth'un sabitlediği
-llama.cpp sürümü); Gemma ise ayrı GPU'lu Modal fonksiyonu (`FastDecisionModel.predict`). Oturum
+**Entegrasyon (v0.1 sonrası):** backbone Qwen3.5 ise kuantize GGUF + llama.cpp (Unsloth'un
+sabitlediği llama.cpp sürümü); Gemma ise 16-bit ya da bnb 4-bit ile ayrı GPU'lu Modal fonksiyonu
+(`FastDecisionModel.predict`). Seçim D7'ye göre. Oturum
 sonunda çalışır, sonuç dahili kayda yazılır.
 
 ---
@@ -230,7 +240,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | **D** | **Doğrulama ve eğitim** | |
 | T12 | Qwen kör etiket (prompt + notebook Claude'dan) | Claude → kullanıcı (Colab) |
 | T13 | 200 kayıt insan etiketi (form Claude'dan) | kullanıcı + 2. kişi |
-| T14 | Eğitim + D1–D6 → uyuşmazlık / hata analizi raporu | kullanıcı (Colab) + Claude |
+| T14 | 16-bit eğitim + D1–D7 (kuantizasyon dahil) → uyuşmazlık / hata analizi raporu | kullanıcı (Colab) + Claude |
 
 Sonra: makale taslağı (Aday D), birlikte.
 
