@@ -66,8 +66,8 @@ taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
 
 | Key | Tip | Seçenekler (gold) |
 |---|---|---|
-| `relapse_risk` | `score` | Düşük · Orta · Yüksek (0–2); ufuk 30 gün |
-| `recent_lapse` | `noul` | true · false; son 30 gün |
+| `relapse_risk` | `score` | Düşük · Orta · Yüksek (0–2) |
+| `recent_lapse` | `noul` | true · false (bıraktıktan sonra, yakın zamanda) |
 | `craving_level` | `score` | Yok · Hafif · Belirgin · Çok güçlü (0–3); PACS boyutlarına göre |
 | `self_efficacy` | `score` | Düşük · Orta · Yüksek (0–2) |
 
@@ -83,7 +83,13 @@ komşu düzeylere olasılık dağıtabilir (`{"label", "probabilities"}`). Bu, b
 kalibrasyona yardım eder. Öneri: `relapse_risk` için soft, diğerleri hard. Qwen ve insan etiketleri
 eğitime **karıştırılmaz** (D4 bağımsız kalmalı).
 
-**Kapsam:** bırakmış ya da bırakmaya çalışan kişiler; 30 günlük ufuk (hocayla netleşecek, §8).
+**Kapsam:** bırakmış ya da bırakmaya çalışan kişiler (hocayla netleşecek, §8).
+
+**Gün sayısı yok (karar, 2026-11-27):** ne sorularda zaman ufku («önümüzdeki 30 gün») ne de
+konuşmalarda kesin gün sayısı («12 gündür içmiyorum») yazılır. Model riski yalnız konuşmada
+verilenden çıkarır; ayıklık süresi konuşmada niteliksel geçer («yeni bıraktım», «aylardır»).
+Gerekçe: sayı, modelin işaretleri değil sayıyı okuduğu bir kısayola dönüşebilir. Makalede risk
+**belirli bir ufku olmayan, kesitsel bir kestirim** olarak beyan edilir (TRIPOD+AI 8a).
 
 ---
 
@@ -125,6 +131,8 @@ Claude oturumu rubriği inceler (§5a) · rubrik ve kod üretimden **önce** don
 - **`state`:** tek oturum, çok turlu; rol etiketleri `Kullanıcı:` / `BıRAG:`. Token bütçesini
   aşan konuşmada **en eski turlar** dondurma betiğinde atılır (Unsloth sondan keser; T1). Bütçe T7'de
   ölçülür.
+- **Gün sayısı yok:** A aşaması kesin gün/hafta sayısı yazmaz; süre niteliksel anlatılır. Birleştirmede
+  sayı + gün/hafta/ay regex'i kapı olur.
 - **Üretim kuralları:** yasak ifade regex'i (*«risk»*, *«nüks»*, *«kesin yine başlayacağım»* …) ·
   `seeds.v2.jsonl` üslup çapası, uydurma yok · register `duzgun`/`bozuk`, uzunluk
   `kisa`/`orta`/`uzun` · ~%20 zor örnek.
@@ -222,7 +230,7 @@ Sonra: makale taslağı (Aday D), birlikte.
 
 ## 8. Hocayla netleştirilecekler
 
-1. 30 günlük ufuk ve üç düzeyli risk uygun mu?
+1. Üç düzeyli risk uygun mu? (Zaman ufku konmadı — §2.)
 2. Kapsam yalnız bırakmış ya da bırakmaya çalışan kişiler mi?
 3. Uzman yok: yöntem / fizibilite konumlanması ve Claude'un yalnız inceleme rolü (§5a) kabul mü?
 4. İnsan etiketlemesi için ikinci kişi bulunabilir mi?

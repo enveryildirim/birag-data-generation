@@ -159,7 +159,7 @@ yalnız terimleri ödünç alınır.
 **Makalede beyan edilecekler**
 
 1. Sentetik veri, gerçek sonuç yok; etiketi üreten modellerin adı, sürümü, prompt'ları (TRIPOD-LLM 5a, 6a, 6c, **8c**).
-2. «Nüks riski» uzman tanımlı bir yapı; 30 günlük ufuk (TRIPOD+AI 8a).
+2. «Nüks riski» rubrikle tanımlı bir yapı; **zaman ufku yok**, kesitsel kestirim — sorularda ve konuşmalarda gün sayısı bilinçli olarak yazılmadı (TRIPOD+AI 8a; plan §2).
 3. Etiketleyicilerin nitelikleri (şu an **klinisyen değil**, rubrikle eğitilmiş ekip içi kişiler — plan §5b), demografisi, yönergesi, körleme, değerlendiriciler arası uyum (TRIPOD+AI 8b–c; TRIPOD-LLM 7d, 8b). Uzman yerine **Claude'un yaptığı inceleme işleri** (rubrik incelemesi, sınır vakaları, uyuşmazlık ve hata analizi; etiketleme değil — plan §5a), model sürümü ve prompt'larıyla (TRIPOD-LLM 6a, 6c, 8c).
 4. Örneklem gerekçesi ve getirdiği belirsizlik (TRIPOD+AI 10; `riley2021minimum`).
 5. Kalibrasyon ölçüleri ve grafikleri, decision-curve, eşiklerin nasıl belirlendiği (TRIPOD+AI 12e, 15).

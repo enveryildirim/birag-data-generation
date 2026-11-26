@@ -2,11 +2,11 @@
   "version": "v1",
   "date": "2026-11-27",
   "plan": "docs/nuks/plan.md §2",
-  "note": "Tek kaynak. Dondurma betiği yalnız `questions` alanını her satıra yazar. Key'ler İngilizce, metinler Türkçe. Seçenek açıklamaları T3 rubriğiyle (docs/nuks/etiket-rehberi.md) tutarlı tutulur; rubrik değişirse burası da sürüm atlar.",
+  "note": "Tek kaynak. Dondurma betiği yalnız `questions` alanını her satıra yazar. Key'ler İngilizce, metinler Türkçe. Zaman ufku ya da gün sayısı yazılmaz (2026-11-27 kararı): model riski yalnız konuşmada verilenden çıkarır. Seçenek açıklamaları T3 rubriğiyle (docs/nuks/etiket-rehberi.md) tutarlı tutulur; rubrik değişirse burası da sürüm atlar.",
   "questions": {
     "relapse_risk": {
       "type": "score",
-      "instructions": "Konuşmaya göre bu kişinin önümüzdeki 30 gün içinde yeniden kullanmaya başlama (nüks) riski hangi düzeyde?",
+      "instructions": "Konuşmaya göre bu kişinin yeniden kullanmaya başlama (nüks) riski hangi düzeyde?",
       "criteria": [
         "Düşük: koruyucu etkenler baskın; belirgin bir uyarı işareti yok.",
         "Orta: bazı uyarı işaretleri var, ama baş etme ya da destek de var.",
@@ -15,9 +15,9 @@
     },
     "recent_lapse": {
       "type": "noul",
-      "instructions": "Kişi son 30 gün içinde kısa süreli de olsa yeniden kullandığını anlatıyor mu?",
+      "instructions": "Kişi bıraktıktan sonra, yakın zamanda kısa süreli de olsa yeniden kullandığını anlatıyor mu?",
       "criteria": {
-        "true": "Son 30 gün içinde en az bir kez yeniden kullandığını anlatıyor.",
+        "true": "Bıraktıktan sonra yakın zamanda en az bir kez yeniden kullandığını anlatıyor.",
         "false": "Yakın zamanda kullandığından söz etmiyor ya da bıraktığından beri kullanmadığını söylüyor."
       }
     },
