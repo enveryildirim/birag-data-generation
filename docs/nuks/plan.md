@@ -141,6 +141,9 @@ tasarım kararı · rubrik ve kod üretimden **önce** dondurulur (SHA manifestt
 - **Üretim kuralları:** yasak ifade regex'i (*«risk»*, *«nüks»*, *«kesin yine başlayacağım»* …) ·
   `seeds.v2.jsonl` üslup çapası, uydurma yok · register `duzgun`/`bozuk`, uzunluk
   `kisa`/`orta`/`uzun` · ~%20 zor örnek.
+- **Kapı desenleri (T6 dersi):** Türkçe metin `tr_sadelestir` ile sadeleştirilir, desen ASCII yazılır ve
+  betik yüklenirken örneklerle kendini sınar. `tr_kucult` NFKD uyguladığı için «gün», «üç», «NÜKS» ölü
+  desen oluyordu — pilotta ölçüldü (`scripts/analiz/2026-11-27-nuks-format-pilotu.py`).
 - **Kapılar:** near-duplicate · sınıf/tür/uzunluk dengesi · sınıf başına en ayırt edici token
   listesi · TF-IDF baseline (çok yüksekse işaretler fazla açık).
 - **Bölme:** gizli profil ve tohuma göre gruplu.
@@ -217,7 +220,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | T4 | ✅ Bağımsız rubrik incelemesi (22 bulgu) → rubrik v2 | Claude |
 | T5 | ✅ `src/nuks_rubrik.py` + 18 test (`tests/test_nuks_rubrik.py`) → rubrik donduruldu (`configs/nuks-rubrik-kilit.json`) | Claude |
 | **B** | **Pilot** | |
-| T6 | ~30 elle satır + Colab notebook (pilot ve eğitim tek dosya) | Claude |
+| T6 | ✅ 30 elle satır (`data/nuks/format-pilotu.kaynak.yaml` → `.v1.jsonl`; 10/10/10, her türden 6) + `notebooks/nuks-format-pilotu.ipynb` | Claude |
 | T7 | Pilotu Colab'da koş: bellek, token bütçesi | kullanıcı |
 | **C** | **Üretim** | |
 | T8 | Tasarım matrisi + aşama brifleri + araç betiği | Claude |

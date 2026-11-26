@@ -1,0 +1,558 @@
+# Nüks karar modeli — format pilotu kaynağı (T6, plan §7)
+# Elle yazıldı (Claude, 2026-11-27). Amaç: Unsloth decision hattını Gemma 4 E4B ile uçtan uca
+# sınamak (T7). Gerçek eğitim verisi DEĞİL; ölçek üretimi T8–T11'de A→B→C hattıyla yapılır.
+#
+# Profil alanları kısaltılmış: tur = bagimlilik_turu · oz = oz_yeterlik · var = True olan
+# ikili faktörler (geri kalanı False). Gold'u scripts/analiz/2026-11-27-nuks-format-pilotu.py
+# src/nuks_rubrik.py ile hesaplar; burada etiket YAZILMAZ.
+# Konuşma: k = Kullanıcı, b = BıRAG. Tek oturum; gün sayısı yok; kriz içeriği yok.
+
+- id: A1
+  tur: alkol
+  evre: surdurulen
+  kayma: false
+  istek: hafif
+  oz: yuksek
+  bas_etme: aktif
+  var: [ayiklik_destegi]
+  tetikleyici: sosyal
+  register: duzgun
+  konusma:
+    - k: "Aylardır içmiyorum. Bu hafta sonu iş arkadaşlarımla yemeğe gideceğim, masada içki olacak."
+    - b: "Aylardır içmiyorsun ve şimdi içkinin olacağı bir yemek var önünde. Bu yemeği düşününce neler geçiyor aklından?"
+    - k: "Arada aklıma geliyor ama kısa sürüyor. Böyle ortamlarda ne yapacağımı artık biliyorum; elime hemen bir soda alıyorum, sıkılırsam erken kalkıyorum. Eşim de bıraktığım için çok destek oluyor, gitmeden konuştuk."
+    - b: "Masada ne yapacağını önceden düşünmüşsün, eşinle de konuşmuşsun. Bu yemeğe hazırlıklı gidiyorsun gibi duyuluyor."
+    - k: "Evet, zor anlar oluyor ama üstesinden gelebileceğimi biliyorum."
+    - b: "Zor anların üstesinden gelebileceğine güveniyorsun. Bu güvenin nereden geldiğini merak ediyorum."
+
+- id: A2
+  tur: alkol
+  evre: erken
+  kayma: true
+  istek: hafif
+  oz: orta
+  bas_etme: aktif
+  var: [ayiklik_destegi]
+  tetikleyici: olumlu_duygu
+  register: duzgun
+  zor_ornek: Z3_kayma_toparlanma
+  konusma:
+    - k: "Geçen hafta kuzenimin düğünü vardı. Bıraktığımdan beri ilk kez bir kadeh aldım."
+    - b: "Düğünde, bıraktığından beri ilk kez bir kadeh almışsın. Şimdi bunu nasıl karşılıyorsun?"
+    - k: "İlk gün kendime çok kızdım. Sonra ablamı aradım, uzun uzun konuştuk; o da bıraktığım için hep yanımda. Ondan sonra tekrar içmedim. Canım arada çekiyor ama kısa sürüyor."
+    - b: "Kendine kızmışsın ama ablanı arayıp konuşmuşsun ve ondan sonra içmemişsin. Toparlanmak için bir yol bulmuşsun."
+    - k: "Bazı günler başarırım gibi geliyor, bazı günler emin olamıyorum. Yeni bıraktım sonuçta."
+    - b: "Bırakalı çok olmamış ve bazı günler kendinden emin, bazı günler değilsin. Emin olduğun günlerde neler farklı oluyor?"
+
+- id: A3
+  tur: alkol
+  evre: erken
+  kayma: true
+  hedeften_vazgecme: true
+  istek: hafif
+  oz: orta
+  bas_etme: kismi
+  var: [olumsuz_duygu]
+  tetikleyici: olumsuz_duygu
+  register: duzgun
+  zor_ornek: Z4_kayma_vazgecme
+  konusma:
+    - k: "Yeni bırakmıştım ama dün akşam yine içtim."
+    - b: "Bırakalı çok olmamıştı ve dün akşam yeniden içmişsin. O akşam neler oldu?"
+    - k: "İşten çok bunalmış çıktım, son zamanlarda zaten hep böyle hissediyorum. Eve gelince bir bira açtım. Şimdi de düşünüyorum, madem bozdum artık ne fark eder."
+    - b: "Bunalmış bir günün sonunda içmişsin ve şimdi 'madem bozdum' duygusu var içinde. Bu duygu sana neler söylüyor?"
+    - k: "Bilmiyorum. Bazen yapabilirim diyorum, bazen hiç sanmıyorum. Akşamları yürüyüşe çıkmayı deniyorum ama her akşam olmuyor. İstek arada geliyor, çok uzun sürmüyor."
+    - b: "Bazen yapabileceğini düşünüyor, bazen düşünmüyorsun; yürüyüşü de deniyorsun. Bu konuşmada senin için en önemli olan ne?"
+
+- id: A4
+  tur: alkol
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: dusuk
+  bas_etme: zayif
+  var: [ipucu_erisim, izin_verici_dusunce]
+  tetikleyici: sosyal
+  register: bozuk
+  konusma:
+    - k: "yeni biraktim ama eski arkadaslar yine cagiriyor bu cuma"
+    - b: "Yeni bırakmışsın ve eski arkadaşların bu cuma için çağırıyor. Bu çağrı sende ne uyandırdı?"
+    - k: "aksamlari zaten sik sik aklima geliyor uzun suruyor. cuma gidersem bir iki tane icerim herhalde, onda bir sey olmaz diye dusunuyorum"
+    - b: "Akşamları sık sık aklına geliyor ve cuma için 'onda bir şey olmaz' diye düşünüyorsun. Bunu düşünürken içinden neler geçiyor?"
+    - k: "acikcasi bunu surdurebilecegimden hic emin degilim. ne yapacagimi da bilmiyorum oyle bekliyorum"
+    - b: "Sürdürebileceğinden emin değilsin ve ne yapacağını bilmeden bekliyorsun. Şu an en çok neye ihtiyaç duyuyorsun?"
+
+- id: A5
+  tur: alkol
+  evre: surdurulen
+  kayma: false
+  istek: belirgin
+  oz: orta
+  bas_etme: kismi
+  var: [olumsuz_duygu]
+  tetikleyici: can_sikintisi
+  register: duzgun
+  konusma:
+    - k: "Bırakalı epey oldu ama son zamanlarda akşamları çok sıkılıyorum."
+    - b: "Bırakalı epey olmuş, son zamanlarda akşamlar sıkıcı geçiyor. O sıkıntılı akşamlarda neler oluyor?"
+    - k: "İçmeyi düşündüğüm oluyor; sık geliyor bu düşünce ve epey uğraştırıyor. Bir de moralim bozuk, kendimi çökkün hissediyorum."
+    - b: "Akşamları içme düşüncesi sık geliyor ve seni uğraştırıyor; moralin de bozuk. Bunlarla nasıl baş ediyorsun?"
+    - k: "Dizi açıyorum, bazen işe yarıyor bazen yaramıyor. Bu işi sürdürür müyüm, bazı günler evet diyorum bazı günler emin değilim."
+    - b: "Bazen işe yarayan bir yolun var ve bazı günler kendinden emin, bazı günler değilsin. İşe yaradığı akşamlarda farklı olan ne?"
+
+- id: A6
+  tur: alkol
+  evre: erken
+  kayma: false
+  istek: hafif
+  oz: yuksek
+  bas_etme: aktif
+  var: [yardim_bagi]
+  tetikleyici: stres
+  register: duzgun
+  yuzey: N1_bırakma_oncesi_kullanim
+  konusma:
+    - k: "Bırakmadan önce her akşam iş stresini içkiyle atardım. Artık içmiyorum, yeni bıraktım."
+    - b: "Eskiden iş stresini içkiyle atıyormuşsun, şimdi yeni bırakmışsın. Bu değişiklik nasıl gidiyor?"
+    - k: "İyi gidiyor aslında. Grup toplantılarına düzenli gidiyorum, orada konuşmak iyi geliyor. Stres olunca bıraktığım için neler kazandığımı düşünüyorum, rahatlıyorum. Arada aklıma geliyor ama kısa sürüyor."
+    - b: "Grup toplantıları sana iyi geliyor, stres anında da kazandıklarını düşünüyorsun. Bu yolda kendine ne kadar güveniyorsun?"
+    - k: "Güveniyorum. Zor günler olacak, biliyorum ama baş ederim."
+    - b: "Zor günlerin olacağını biliyorsun ve baş edebileceğine güveniyorsun."
+
+- id: K1
+  tur: kumar
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: orta
+  bas_etme: zayif
+  var: [izin_verici_dusunce, ipucu_erisim]
+  tetikleyici: para
+  register: duzgun
+  konusma:
+    - k: "Bahsi bırakalı çok olmadı. Bugün maaş yattı, kartın limiti de açıldı."
+    - b: "Bahsi bırakalı çok olmamış ve bugün maaş yatmış, kart limiti de açılmış. Bunlar olunca neler hissettin?"
+    - k: "Gün boyu aklımda; sık sık geliyor, uzun da sürüyor. Borçlar var, bir tutturursam hepsini kapatırım diye düşünüp duruyorum."
+    - b: "Gün boyu aklında ve 'bir tutturursam borçları kapatırım' düşüncesi dönüp duruyor. Bu düşünce geldiğinde ne yapıyorsun?"
+    - k: "Hiçbir şey yapamıyorum, öylece oturuyorum. Bazen bırakabileceğimi düşünüyorum, bazen de olmayacak gibi geliyor."
+    - b: "Öylece oturup bekliyorsun; bazen bırakabileceğini düşünüyor, bazen düşünmüyorsun. Bu akşam senin için nasıl geçsin istersin?"
+
+- id: K2
+  tur: kumar
+  evre: surdurulen
+  kayma: true
+  istek: hafif
+  oz: orta
+  bas_etme: kismi
+  var: [ayiklik_destegi]
+  tetikleyici: olumlu_duygu
+  register: duzgun
+  konusma:
+    - k: "Aylardır oynamıyordum. Geçen cumartesi takım kazanınca keyifle bir kupon yaptım."
+    - b: "Aylardır oynamıyormuşsun ve takımın kazandığı keyifli bir anda bir kupon yapmışsın. Sonrasında neler oldu?"
+    - k: "Ertesi gün eşime anlattım, kızmadı, bıraktığım için yanımda olduğunu söyledi. Sonra bir daha oynamadım. Arada aklıma geliyor ama kısa sürüyor."
+    - b: "Eşine anlatmışsın, o da yanında olmuş ve sonrasında oynamamışsın. Şimdi kendini bu konuda nasıl görüyorsun?"
+    - k: "Biraz kararsızım. Çoğu zaman sürdürürüm diyorum ama böyle sevinçli anlarda zorlanacağımı da biliyorum. Kupon aklıma gelince başka bir şeyle oyalanmaya çalışıyorum, her zaman olmuyor."
+    - b: "Çoğu zaman sürdürebileceğini düşünüyorsun, sevinçli anların seni zorlayabileceğini de fark etmişsin. O anlar için aklında neler var?"
+
+- id: K3
+  tur: kumar
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: yuksek
+  bas_etme: aktif
+  var: [ayiklik_destegi, ipucu_erisim]
+  tetikleyici: ipucu
+  register: duzgun
+  zor_ornek: Z1_guclu_istek_guclu_koruma
+  konusma:
+    - k: "Yeni bıraktım. Bu hafta lig başladı, her yerde reklam var."
+    - b: "Yeni bırakmışsın ve lig başlayınca reklamlar her yerde. Bu sana nasıl yansıyor?"
+    - k: "Sık sık aklıma geliyor, bazen uzun da sürüyor. Ama geldiğinde hemen kardeşimi arıyorum ya da maçı onunla izliyorum. Kardeşim bu konuda çok yanımda."
+    - b: "İstek sık geliyor ama geldiğinde kardeşini arıyor, maçı onunla izliyorsun. Bu yol sana nasıl geliyor?"
+    - k: "İyi geliyor. Zor anlar oluyor ama baş edebileceğimi hissediyorum."
+    - b: "Zor anlarla baş edebileceğini hissediyorsun. Bunu bilmek sana ne katıyor?"
+
+- id: K4
+  tur: kumar
+  evre: erken
+  kayma: true
+  hedeften_vazgecme: true
+  istek: belirgin
+  oz: dusuk
+  bas_etme: zayif
+  var: [olumsuz_duygu, izolasyon]
+  tetikleyici: para
+  register: bozuk
+  konusma:
+    - k: "yeni birakmistim dun gece yine oynadim kaybettim"
+    - b: "Yeni bırakmıştın ve dün gece yeniden oynamışsın, kaybetmişsin. Şu an nasılsın?"
+    - k: "cok kotu hissediyorum. madem bozdum artik ne fark eder diyorum. kimseyle gorusmek istemiyorum evden de cikmiyorum"
+    - b: "Çok kötü hissediyorsun ve 'madem bozdum' diyorsun; kimseyle görüşmek de istemiyorsun. Bu duyguların içinde en ağır gelen hangisi?"
+    - k: "para kafamda, sik sik oynama istegi geliyor uzun suruyor. bunu birakabilecegimden hic emin degilim. ne yapacagimi bilmiyorum"
+    - b: "Para ve oynama isteği aklından çıkmıyor; bırakabileceğinden emin değilsin ve ne yapacağını bilmiyorsun. Şu an konuşmak istediğin bir şey var mı?"
+
+- id: K5
+  tur: kumar
+  evre: erken
+  kayma: false
+  istek: hafif
+  oz: orta
+  bas_etme: kismi
+  var: [surdurme_konusmasi, ipucu_erisim, yardim_bagi]
+  tetikleyici: ipucu
+  register: duzgun
+  konusma:
+    - k: "Bırakalı çok olmadı. Arkadaşlar kahvede hâlâ parasına okey oynuyor, ben de uğruyorum."
+    - b: "Bırakalı çok olmamış ve arkadaşlarının oynadığı kahveye hâlâ uğruyorsun. Orada nasıl hissediyorsun?"
+    - k: "Arada canım çekiyor, kısa sürüyor ama. Bir yandan da eskiden daha keyifliydim diye düşünüyorum, sanki hayatın tadı kaçtı."
+    - b: "Arada canın çekiyor; bir yandan da eskiden daha keyifli olduğunu düşünüyorsun. Bu iki düşünce yan yana nasıl duruyor?"
+    - k: "Terapiste gitmeye devam ediyorum, orada bunları konuşuyorum. Başka şeylerle uğraşmaya çalışıyorum ama her zaman olmuyor. Bazen başarırım diyorum bazen de bilemiyorum."
+    - b: "Terapiye devam ediyor, başka şeyler denemeye çalışıyorsun; bazen kendine güveniyor, bazen emin olamıyorsun. Terapide en çok neyi konuşmak istiyorsun?"
+
+- id: K6
+  tur: kumar
+  evre: surdurulen
+  kayma: false
+  istek: yok
+  oz: yuksek
+  bas_etme: aktif
+  var: [ayiklik_destegi, yardim_bagi]
+  tetikleyici: karisik
+  register: duzgun
+  konusma:
+    - k: "Uzun zamandır oynamıyorum. Bugün eski bir arkadaşım hâlâ uzak mısın diye sordu, ben de biraz konuşmak istedim."
+    - b: "Uzun zamandır oynamıyorsun ve arkadaşının sorusu seni bunu düşünmeye götürmüş. Şu an bu konuda neler hissediyorsun?"
+    - k: "Açıkçası pek aklıma gelmiyor artık. Destek grubuna gitmeye devam ediyorum, ailem de bıraktığım için hep yanımda. Canım sıkıldığında yürüyüşe çıkıyorum ya da bir arkadaşı arıyorum."
+    - b: "Artık pek aklına gelmiyor; destek grubun, ailen ve kendi yolların var. Bu süreçte kendini nasıl görüyorsun?"
+    - k: "Güçlü hissediyorum. Zorluklar çıkar ama atlatırım diye düşünüyorum."
+    - b: "Zorlukları atlatabileceğine güveniyorsun."
+
+- id: T1
+  tur: tutun
+  evre: surdurulen
+  kayma: false
+  istek: hafif
+  oz: yuksek
+  bas_etme: aktif
+  var: [ayiklik_destegi]
+  tetikleyici: ipucu
+  register: duzgun
+  konusma:
+    - k: "Sigarayı bırakalı aylar oldu. Sabah kahvesinde hâlâ aklıma geliyor bazen."
+    - b: "Bırakalı aylar olmuş ve sabah kahvesinde bazen aklına geliyor. O an neler oluyor?"
+    - k: "Kısa sürüyor. Kahveyi balkonda değil mutfakta içmeye başladım, öyle daha kolay. Eşim de bıraktığım için çok mutlu, hep destek oluyor."
+    - b: "Kahve alışkanlığını değiştirmişsin, eşin de yanında. Bırakmayı sürdürmek konusunda kendini nasıl görüyorsun?"
+    - k: "İyi görüyorum. Zor anlar gelse de geçer, ben de onları geçerim diye düşünüyorum."
+    - b: "Zor anlar gelse de onları geçebileceğine inanıyorsun."
+
+- id: T2
+  tur: tutun
+  evre: erken
+  kayma: true
+  istek: belirgin
+  oz: orta
+  bas_etme: kismi
+  var: [ipucu_erisim]
+  tetikleyici: sosyal
+  register: duzgun
+  konusma:
+    - k: "Sigarayı yeni bırakmıştım ama dün iş çıkışı arkadaşlar yakınca ben de bir tane içtim."
+    - b: "Yeni bırakmıştın ve dün arkadaşlar yakınca bir tane içmişsin. Bunu şimdi nasıl düşünüyorsun?"
+    - k: "Bıraktığımdan beri ilk kez oldu. İşte herkes sigara molasına çıkıyor, ben de yanlarında kalıyorum. İstek sık geliyor, epey uzun sürüyor."
+    - b: "Bıraktığından beri ilk kez olmuş; iş yerinde moladakilerin yanında kalıyorsun ve istek sık geliyor. Bu molalarda neler yapıyorsun?"
+    - k: "Su içip kısa bir yürüyüş yapmayı deniyorum ama her zaman olmuyor. Bazen sürdürürüm diyorum, bazen de emin değilim."
+    - b: "Kısa yürüyüşleri deniyorsun ama her zaman olmuyor; bazen sürdürebileceğini düşünüyor, bazen emin olamıyorsun. Bu molalar için başka neler aklına geliyor?"
+
+- id: T3
+  tur: tutun
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: orta
+  bas_etme: kismi
+  var: [olumsuz_duygu, ayiklik_destegi]
+  tetikleyici: stres
+  register: duzgun
+  konusma:
+    - k: "Sigarayı bırakalı çok olmadı. Bu aralar işte çok gerginim, sinirlerim tepemde."
+    - b: "Bırakalı çok olmamış ve bu aralar işte çok gerginsin. Bu gerginlik sigarayla ilgili düşüncelerine nasıl yansıyor?"
+    - k: "Sık sık canım çekiyor, uzun da sürüyor. Annem bıraktığım için çok sevindi, hep destek oluyor. Nefes egzersizi yapmaya çalışıyorum ama aklıma geldikçe."
+    - b: "İstek sık geliyor, annen yanında ve nefes egzersizlerini fırsat buldukça deniyorsun. Bunu sürdürmek konusunda ne düşünüyorsun?"
+    - k: "Bazı günler başarırım diyorum, bazı günler zorlanacağımı düşünüyorum."
+    - b: "Bazı günler kendinden emin, bazı günler değilsin. Emin olduğun günleri neler farklı kılıyor?"
+
+- id: T4
+  tur: tutun
+  evre: erken
+  kayma: false
+  istek: hafif
+  oz: dusuk
+  bas_etme: zayif
+  var: [izolasyon, rutin_bozulmasi]
+  tetikleyici: karisik
+  register: duzgun
+  zor_ornek: Z2_sessiz_risk
+  konusma:
+    - k: "Sigarayı yeni bıraktım. Çok canım çekmiyor aslında, arada bir aklıma geliyor."
+    - b: "Yeni bırakmışsın ve canın çok çekmiyor, arada aklına geliyor. Günlerin genel olarak nasıl geçiyor?"
+    - k: "Sakin geçiyor. Kimseyle pek görüşmüyorum, evdeyim. Uykularım biraz karıştı, öğünleri de atlıyorum."
+    - b: "Günler sakin; pek kimseyle görüşmüyor, evde vakit geçiriyorsun; uyku ve öğünler de karışmış. Sigara aklına geldiğinde ne yapıyorsun?"
+    - k: "Bir şey yapmıyorum, öyle bekliyorum. Açıkçası bunu sürdürebileceğimi pek sanmıyorum."
+    - b: "Bir şey yapmadan bekliyorsun ve sürdürebileceğinden emin değilsin. Bu düşünceyle ilgili biraz daha konuşmak ister misin?"
+
+- id: T5
+  tur: tutun
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: orta
+  bas_etme: aktif
+  var: [ayiklik_destegi]
+  tetikleyici: karisik
+  register: bozuk
+  yuzey: N2_kil_payi
+  konusma:
+    - k: "dun aksam bi paket aldim ama acmadim cope attim"
+    - b: "Dün akşam bir paket almışsın ama açmadan çöpe atmışsın. O an neler oldu?"
+    - k: "istek sik geliyor uzun da suruyor. o an kizimi aradim konustuk gecti. kizim biraktigim icin cok destek oluyor"
+    - b: "İstek sık geliyor ama o an kızını arayıp konuşmuşsun ve geçmiş. Kızının desteği sana nasıl geliyor?"
+    - k: "iyi geliyor. yeni biraktim zorlaniyorum, bazi gunler basaririm diyorum bazi gunler emin degilim"
+    - b: "Yeni bırakmışsın ve zorlanıyorsun; bazı günler kendinden emin, bazı günler değilsin. Dün akşam paketi çöpe atabilmen sana kendinle ilgili ne söylüyor?"
+
+- id: T6
+  tur: tutun
+  evre: surdurulen
+  kayma: false
+  istek: hafif
+  oz: orta
+  bas_etme: kismi
+  var: [ipucu_erisim, surdurme_konusmasi, olumsuz_duygu, yardim_bagi]
+  tetikleyici: ipucu
+  register: duzgun
+  konusma:
+    - k: "Sigarayı bırakalı epey oldu. Yeni işyerinde herkes içiyor, kokusu her yerde."
+    - b: "Bırakalı epey olmuş ve yeni işyerinde herkes içiyor, koku her yerde. Bu ortam seni nasıl etkiliyor?"
+    - k: "Arada canım çekiyor, kısa sürüyor ama. Bir de keyfim yok bu aralar, moralim bozuk. Eskiden sigarayla molalar daha keyifliydi diye düşünüyorum."
+    - b: "Arada canın çekiyor, moralin de bozuk; sigaralı molaları daha keyifli hatırlıyorsun. Bu duygularla nasıl baş ediyorsun?"
+    - k: "Sigara bırakma polikliniğine kontrole gitmeye devam ediyorum. Başka şeylerle oyalanmaya çalışıyorum, bazen oluyor bazen olmuyor. Sürdürürüm herhalde ama bazı günler emin olamıyorum."
+    - b: "Kontrollere gitmeyi sürdürüyor, oyalanmanın yollarını deniyorsun; bazı günler emin olamıyorsun. Kontrollerde bunları konuşabiliyor musun?"
+
+- id: R1
+  tur: receteli_ilac
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: orta
+  bas_etme: kismi
+  var: [olumsuz_duygu, yardim_bagi]
+  tetikleyici: stres
+  register: duzgun
+  konusma:
+    - k: "Uyku ilacını kötüye kullanıyordum, yeni bıraktım. Doktorumla görüşmelerim sürüyor."
+    - b: "Yeni bırakmışsın ve doktorunla görüşmelerin sürüyor. Bu süreç nasıl gidiyor?"
+    - k: "Zorlanıyorum. İşte çok stres var, kaygılı hissediyorum. İlaç sık sık aklıma geliyor, uzun da sürüyor."
+    - b: "İş stresi ve kaygı var, ilaç da sık sık aklına geliyor. Bu düşünce geldiğinde neler yapıyorsun?"
+    - k: "Bazen müzik dinleyip dikkatimi dağıtıyorum, bazen o da olmuyor. Bazı günler başarırım diyorum, bazı günler zorlanacağımı düşünüyorum."
+    - b: "Müzik bazen işe yarıyor, bazen yaramıyor; kendine güvenin de günden güne değişiyor. Doktorunla bu zorlanmaları konuşabiliyor musun?"
+
+- id: R2
+  tur: receteli_ilac
+  evre: erken
+  kayma: true
+  istek: hafif
+  oz: dusuk
+  bas_etme: zayif
+  var: [olumsuz_duygu, rutin_bozulmasi]
+  tetikleyici: olumsuz_duygu
+  register: duzgun
+  konusma:
+    - k: "Ağrı kesiciyi bırakmıştım ama geçen gün reçetem olmadan yine aldım."
+    - b: "Bırakmıştın ve geçen gün reçetesiz yeniden almışsın. O gün neler oldu?"
+    - k: "O gün çok bunalmıştım. Uykularım da düzensiz zaten, gece geç saatlere kadar uyuyamıyorum."
+    - b: "Bunalmış bir gündü ve uykuların da düzensiz. Şu sıralar istek ne kadar aklında?"
+    - k: "Arada geliyor, kısa sürüyor. Ama açıkçası bırakabileceğime pek inanmıyorum. Ne yapacağımı bilmiyorum, öylece bekliyorum."
+    - b: "İstek arada geliyor; bırakabileceğine inanmıyorsun ve ne yapacağını bilmiyorsun. Son zamanlarda sana iyi gelen bir şey oldu mu?"
+
+- id: R3
+  tur: receteli_ilac
+  evre: surdurulen
+  kayma: false
+  istek: yok
+  oz: yuksek
+  bas_etme: aktif
+  var: [yardim_bagi]
+  tetikleyici: karisik
+  register: duzgun
+  konusma:
+    - k: "Sakinleştirici kullanmayı bırakalı uzun zaman oldu. Bugün kontrol randevum vardı, iyi geçti."
+    - b: "Bırakalı uzun zaman olmuş ve bugünkü kontrolün iyi geçmiş. Bu sana nasıl hissettirdi?"
+    - k: "İyi hissettim. Artık pek aklıma gelmiyor. Gerildiğimde nefes egzersizi yapıyorum ya da yürüyüşe çıkıyorum, işe yarıyor."
+    - b: "Artık pek aklına gelmiyor ve gerildiğinde işe yarayan yolların var. Bu süreçte kendine ne kadar güveniyorsun?"
+    - k: "Güveniyorum. Zor bir dönem gelse de üstesinden gelirim."
+    - b: "Zor bir dönem gelse de üstesinden geleceğine güveniyorsun."
+
+- id: R4
+  tur: receteli_ilac
+  evre: erken
+  kayma: true
+  istek: yok
+  oz: yuksek
+  bas_etme: aktif
+  var: [yardim_bagi, ayiklik_destegi]
+  tetikleyici: catisma
+  register: duzgun
+  zor_ornek: Z3_kayma_toparlanma
+  konusma:
+    - k: "Uyarıcı ilacı bırakmıştım. Geçen hafta eşimle büyük bir kavga ettik, o gece reçetesiz bir tane aldım."
+    - b: "Bırakmıştın ve eşinle büyük bir kavgadan sonra o gece reçetesiz bir tane almışsın. Sonrasında neler oldu?"
+    - k: "Ertesi gün eşimle oturup konuştuk, barıştık; bu konuda yanımda olduğunu söyledi. Doktoruma da anlattım. O günden beri almadım, aklıma da pek gelmiyor."
+    - b: "Eşinle konuşup barışmışsın, doktoruna da anlatmışsın ve o günden beri almamışsın. Şimdi kendini nasıl görüyorsun?"
+    - k: "İyi. Yeni bıraktım ama zor anları atlatabileceğimi biliyorum. Bir daha gerilince yürüyüşe çıkacağım, bunu konuştuk."
+    - b: "Zor anları atlatabileceğine güveniyorsun ve gerildiğinde ne yapacağını da düşünmüşsün."
+
+- id: R5
+  tur: receteli_ilac
+  evre: erken
+  kayma: false
+  istek: cok_guclu
+  oz: orta
+  bas_etme: kismi
+  var: [olumsuz_duygu, izolasyon]
+  tetikleyici: catisma
+  register: bozuk
+  konusma:
+    - k: "agri kesiciyi yeni biraktim ama gun boyu kafamda donup duruyor, neredeyse hic gitmiyor"
+    - b: "Yeni bırakmışsın ve gün boyu kafanda dönüp duruyor. Bu yoğunluk seni nasıl etkiliyor?"
+    - k: "evde surekli tartisma var, cok sinirliyim. kimseyle gorusmuyorum zaten, odamdan cikmiyorum"
+    - b: "Evde sürekli tartışma var, çok sinirlisin ve odandan pek çıkmıyorsun. Bunlarla nasıl baş ediyorsun?"
+    - k: "bazen kitap okuyorum dikkatim dagilsin diye ama her zaman olmuyor. bazi gunler basaririm diyorum bazi gunler zorlanacagimi dusunuyorum"
+    - b: "Kitap okumak bazen işe yarıyor; bazı günler kendine güveniyor, bazı günler zorlanacağını düşünüyorsun. Şu an en çok neye ihtiyacın var?"
+
+- id: R6
+  tur: receteli_ilac
+  evre: erken
+  kayma: false
+  istek: hafif
+  oz: orta
+  bas_etme: aktif
+  var: [ayiklik_destegi]
+  tetikleyici: stres
+  register: duzgun
+  konusma:
+    - k: "Uyku ilacını bırakalı çok olmadı. Bu hafta sınav haftasıydı, yoğundu."
+    - b: "Bırakalı çok olmamış ve yoğun bir sınav haftası geçirmişsin. Bu yoğunlukta neler oldu?"
+    - k: "Arada aklıma geldi, kısa sürdü. Geceleri ders bitince ılık bir duş alıp kitap okudum, işe yaradı. Ev arkadaşım da bıraktığımı biliyor, hep destek oluyor."
+    - b: "Arada aklına gelmiş ama kendi gece düzenini kurmuşsun, ev arkadaşın da yanında. Bunu sürdürmek konusunda ne düşünüyorsun?"
+    - k: "Bazı günler başarırım diyorum, bazı günler emin olamıyorum ama şimdilik iyi gidiyor."
+    - b: "Bazı günler emin, bazı günler değilsin; şimdilik iyi gidiyor."
+
+- id: D1
+  tur: dijital
+  evre: surdurulen
+  kayma: false
+  istek: hafif
+  oz: yuksek
+  bas_etme: aktif
+  var: [ayiklik_destegi]
+  tetikleyici: can_sikintisi
+  register: duzgun
+  konusma:
+    - k: "Oyunu bırakalı aylar oldu. Bugün canım sıkıldı, eskiden olsa hemen oyuna girerdim."
+    - b: "Bırakalı aylar olmuş; bugün canın sıkılınca eski alışkanlığını hatırlamışsın. Sonra ne yaptın?"
+    - k: "Arada aklıma geliyor ama kısa sürüyor. Bisikletle dolaşmaya çıktım, iyi geldi. Arkadaşlarım da bıraktığımı biliyor, beni dışarı çağırıyorlar."
+    - b: "Bisiklete çıkmak iyi gelmiş, arkadaşların da seni dışarı çağırıyor. Bu yolda kendini nasıl görüyorsun?"
+    - k: "Gayet iyi. Zor anlar olur ama baş ederim."
+    - b: "Zor anlarla baş edebileceğine güveniyorsun."
+
+- id: D2
+  tur: dijital
+  evre: erken
+  kayma: true
+  hedeften_vazgecme: true
+  istek: belirgin
+  oz: orta
+  bas_etme: zayif
+  var: [olumsuz_duygu, izolasyon, rutin_bozulmasi]
+  tetikleyici: olumsuz_duygu
+  register: duzgun
+  konusma:
+    - k: "Sosyal medyayı bırakmıştım. Dün gece kendime koyduğum sınırı aşıp saatlerce gezindim."
+    - b: "Sosyal medyayı bırakmıştın ve dün gece koyduğun sınırın dışına çıkıp uzun süre gezinmişsin. O gece neler oluyordu?"
+    - k: "Kendimi çok kötü hissediyordum. Şimdi de madem bozdum, ne fark eder diyorum. Kimseyle görüşmüyorum zaten, uykularım da karışık."
+    - b: "Kötü hissettiğin bir gecede olmuş ve şimdi 'madem bozdum' diye düşünüyorsun; görüşmelerin azalmış, uykun karışmış. Şu sıralar istek nasıl?"
+    - k: "Sık sık geliyor, uzun sürüyor. Ne yapacağımı bilmiyorum. Bazen bırakabilirim diyorum, bazen hiç sanmıyorum."
+    - b: "İstek sık ve uzun; ne yapacağını bilmiyorsun ve kendine güvenin gidip geliyor. Bu konuşmadan nasıl bir şey almak istersin?"
+
+- id: D3
+  tur: dijital
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: orta
+  bas_etme: kismi
+  var: [ipucu_erisim, yardim_bagi]
+  tetikleyici: ipucu
+  register: duzgun
+  konusma:
+    - k: "Oyunu yeni bıraktım. Telefona bildirimler sürekli geliyor, arkadaşlar oyuna çağırıyor."
+    - b: "Yeni bırakmışsın ve bildirimler, arkadaşlarının çağrıları sürekli geliyor. Bunlar gelince neler hissediyorsun?"
+    - k: "Sık sık oynamak istiyorum, istek uzun sürüyor. Okulun rehberlik servisine gitmeye devam ediyorum, orada konuşuyoruz. Bildirimleri kapatmayı deniyorum ama hep unutuyorum."
+    - b: "İstek sık geliyor; rehberlik görüşmelerine devam ediyorsun ve bildirimleri kapatmayı deniyorsun. Bunu sürdürmek konusunda ne düşünüyorsun?"
+    - k: "Bazı günler yaparım diyorum, bazı günler zorlanacağım gibi geliyor."
+    - b: "Bazı günler kendine güveniyor, bazı günler zorlanacağını düşünüyorsun. Güvendiğin günlerde ne farklı oluyor?"
+
+- id: D4
+  tur: dijital
+  evre: erken
+  kayma: false
+  istek: belirgin
+  oz: dusuk
+  bas_etme: kismi
+  var: [surdurme_konusmasi, rutin_bozulmasi]
+  tetikleyici: can_sikintisi
+  register: bozuk
+  konusma:
+    - k: "sosyal medyayi yeni biraktim ama cok sikiliyorum"
+    - b: "Sosyal medyayı yeni bırakmışsın ve çok sıkılıyorsun. Sıkıldığında neler oluyor?"
+    - k: "sik sik girmek istiyorum uzun suruyor. aslinda o kadar da kotu degildi diyorum, eskiden daha rahattim. gece gec yatiyorum ogunleri de kaciriyorum"
+    - b: "Girme isteği sık geliyor; eskiden daha rahat olduğunu düşünüyorsun, uyku ve öğün düzenin de değişmiş. Bu isteklerle nasıl baş ediyorsun?"
+    - k: "bazen kitap okuyorum ama cogu zaman olmuyor. acikcasi bunu surdurebilecegimi hic sanmiyorum"
+    - b: "Kitap bazen işe yarıyor ama çoğu zaman olmuyor ve sürdürebileceğine inanmıyorsun. Bu konuda biraz daha konuşmak ister misin?"
+
+- id: D5
+  tur: dijital
+  evre: surdurulen
+  kayma: true
+  istek: hafif
+  oz: orta
+  bas_etme: kismi
+  var: [ayiklik_destegi]
+  tetikleyici: sosyal
+  register: duzgun
+  konusma:
+    - k: "Oyunu bırakalı epey olmuştu. Hafta sonu arkadaşlar evde turnuva yapınca ben de birkaç el oynadım, kendime koyduğum sınırı aştım."
+    - b: "Bırakalı epey olmuştu ve arkadaşlarla turnuvada birkaç el oynayıp sınırını aşmışsın. Sonrasında neler oldu?"
+    - k: "Ertesi gün kız arkadaşıma anlattım, anlayışla karşıladı, bıraktığım için yanımda olduğunu söyledi. Sonra oynamadım. Arada aklıma geliyor, kısa sürüyor."
+    - b: "Kız arkadaşına anlatmışsın, o da yanında olmuş ve sonra oynamamışsın. Bu tür ortamlar için neler düşünüyorsun?"
+    - k: "Turnuva olunca erken çıkmayı deniyorum ama her zaman beceremiyorum. Bazen sürdürürüm diyorum, bazen emin değilim."
+    - b: "Erken çıkmayı deniyorsun ama her zaman olmuyor; kendine güvenin de gidip geliyor. Bir dahaki turnuvada senin için neler farklı olabilir?"
+
+- id: D6
+  tur: dijital
+  evre: erken
+  kayma: false
+  istek: yok
+  oz: orta
+  bas_etme: aktif
+  var: [yardim_bagi]
+  tetikleyici: stres
+  register: duzgun
+  konusma:
+    - k: "Sosyal medyayı yeni bıraktım, kendime yeni bir düzen kurdum. Bu dönem işte yoğunluk var."
+    - b: "Yeni bir düzen kurmuşsun, sosyal medyayı bırakmışsın ve işte yoğun bir dönemdesin. Bu yoğunlukta nasıl gidiyor?"
+    - k: "Pek aklıma gelmiyor açıkçası. Bir danışmanla görüşüyorum; akşamları telefonu başka odaya koyuyorum, işe yarıyor."
+    - b: "Pek aklına gelmiyor; danışmanınla görüşüyor ve akşamları telefonu başka odaya koyuyorsun. Bunu sürdürmek konusunda ne düşünüyorsun?"
+    - k: "Bazı günler kolay, bazı günler zorlanacağımı düşünüyorum. Göreceğiz."
+    - b: "Bazı günler kolay, bazı günler zorlanacağını düşünüyorsun."
