@@ -1,0 +1,44 @@
+{
+  "version": "v1",
+  "date": "2026-11-27",
+  "plan": "docs/nuks/plan.md §2",
+  "note": "Tek kaynak. Dondurma betiği yalnız `questions` alanını her satıra yazar. Key'ler İngilizce, metinler Türkçe. Seçenek açıklamaları T3 rubriğiyle (docs/nuks/etiket-rehberi.md) tutarlı tutulur; rubrik değişirse burası da sürüm atlar.",
+  "questions": {
+    "relapse_risk": {
+      "type": "score",
+      "instructions": "Konuşmaya göre bu kişinin önümüzdeki 30 gün içinde yeniden kullanmaya başlama (nüks) riski hangi düzeyde?",
+      "criteria": [
+        "Düşük: koruyucu etkenler baskın; belirgin bir uyarı işareti yok.",
+        "Orta: bazı uyarı işaretleri var, ama baş etme ya da destek de var.",
+        "Yüksek: güçlü uyarı işaretleri baskın; yakın kayma, yoğun istek ya da düşük güven gibi."
+      ]
+    },
+    "recent_lapse": {
+      "type": "noul",
+      "instructions": "Kişi son 30 gün içinde kısa süreli de olsa yeniden kullandığını anlatıyor mu?",
+      "criteria": {
+        "true": "Son 30 gün içinde en az bir kez yeniden kullandığını anlatıyor.",
+        "false": "Yakın zamanda kullandığından söz etmiyor ya da bıraktığından beri kullanmadığını söylüyor."
+      }
+    },
+    "craving_level": {
+      "type": "score",
+      "instructions": "Konuşmada anlatılan kullanma isteği (craving) ne düzeyde?",
+      "criteria": [
+        "Yok: istekten söz edilmiyor ya da isteğin geçtiği söyleniyor.",
+        "Hafif: ara sıra gelen, kısa süren, kolayca geçiştirilen bir istek.",
+        "Belirgin: sık ya da uzun süren, direnmek için çaba gerektiren bir istek.",
+        "Çok güçlü: yoğun, sürekli ya da direnemeyeceğini düşündüren bir istek."
+      ]
+    },
+    "self_efficacy": {
+      "type": "score",
+      "instructions": "Kişi bırakmayı sürdürebileceğine ne kadar güveniyor?",
+      "criteria": [
+        "Düşük: sürdürebileceğine inanmıyor; 'yapamam', 'yine olacak' gibi sözler.",
+        "Orta: kararsız; bazı durumlarda başarabileceğini, bazılarında zorlanacağını düşünüyor.",
+        "Yüksek: zor durumlarda da sürdürebileceğine güveniyor."
+      ]
+    }
+  }
+}

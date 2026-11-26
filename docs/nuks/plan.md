@@ -61,31 +61,19 @@ taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
 
 ## 2. Soru şeması
 
-Key'ler İngilizce; `instructions` ve seçenekler Türkçe; `state` Türkçe.
+**Tek kaynak:** [`configs/nuks-questions.json`](../../configs/nuks-questions.json) (T2). Key'ler
+İngilizce; soru metinleri ve seçenek açıklamaları Türkçe; `state` Türkçe.
 
-```python
-questions = {
-  "relapse_risk": {
-    "type": "score",
-    "instructions": "Konuşmaya göre bu kişinin önümüzdeki 30 gün içinde yeniden kullanmaya başlama (nüks) riski hangi düzeyde?",
-    "criteria": ["düşük", "orta", "yüksek"],
-  },
-  "recent_lapse": {
-    "type": "noul",
-    "instructions": "Kişi yakın zamanda kısa süreli de olsa yeniden kullandığını anlatıyor mu?",
-  },
-  "craving_level": {
-    "type": "score",
-    "instructions": "Konuşmada anlatılan istek/aşerme (craving) ne düzeyde?",
-    "criteria": ["yok", "hafif", "belirgin", "çok güçlü"],
-  },
-  "self_efficacy": {
-    "type": "score",
-    "instructions": "Kişi bırakmayı sürdürebileceğine ne kadar güveniyor?",
-    "criteria": ["düşük", "orta", "yüksek"],
-  },
-}
-```
+| Key | Tip | Seçenekler (gold) |
+|---|---|---|
+| `relapse_risk` | `score` | Düşük · Orta · Yüksek (0–2); ufuk 30 gün |
+| `recent_lapse` | `noul` | true · false; son 30 gün |
+| `craving_level` | `score` | Yok · Hafif · Belirgin · Çok güçlü (0–3); PACS boyutlarına göre |
+| `self_efficacy` | `score` | Düşük · Orta · Yüksek (0–2) |
+
+Seçenekler yalnız etiket değil, kısa Türkçe açıklama taşır (Unsloth'un `typed-decisions` verisi
+de böyle): model hangi düzeyin ne demek olduğunu metinden okur. Açıklamalar T3 rubriğiyle tutarlı
+tutulur.
 
 Neden bu dört: nüksü en güçlü yordayanlar yakın kayma / geçmiş kullanım, düşük öz-yeterlik ve
 craving (literatür §3.1, §3.4). Düşük/orta/yüksek eşikleri **tasarım kararı** olarak beyan edilir.
@@ -211,7 +199,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 |---|---|---|
 | **A** | **Hazırlık** | |
 | T1 | ✅ Unsloth notebook'unu ve kaynak kodu oku: soru tipleri, gold biçimi, kesme, kalibrasyon, GGUF (§1) | Claude |
-| T2 | Soru sözlüğü `configs/nuks-questions.json` | Claude |
+| T2 | ✅ Soru sözlüğü `configs/nuks-questions.json` | Claude |
 | T3 | Rubrik + taxonomy (`etiket-rehberi.md`, `nuks-taxonomy.yaml`) | Claude |
 | T4 | Bağımsız rubrik incelemesi → düzeltme | Claude |
 | T5 | `src/nuks_rubrik.py` + testler → rubriği dondur | Claude |
