@@ -41,6 +41,8 @@ taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
   Gemma modeli yalnız PyTorch ile servis edilir (ayrı GPU'lu Modal fonksiyonu); Qwen3.5 modeli
   mevcut llama.cpp altyapısına girebilir. Karar D1 sonucuna bırakılır: fark küçükse Qwen3.5.
 - Notebook varsayılanları: batch 8 × GA 4, lr 2e-4, cosine, r = 16; tam koşu `num_train_epochs = 2`.
+- **T7 ölçümü (L4, 16-bit):** prompt 980–1.061 token (soru metinleri ~800); tepe bellek 17.9 GB @ batch 4 ⇒ L4'te
+  **4 × GA 8**, birden çok koşu için **A100**; `predict` kesmeyi **sessiz** yapar (işaret yok) ⇒ token bizde sayılır.
 - **`max_seq_length = 8192` (karar, 2026-11-27).** Eğitimde maliyeti yok: dolgu batch'teki en uzun örneğe
   göre, örnekler benzer uzunlukla gruplanır. Önemli olduğu yer tahmin: değer modelin `decision_config`'ine
   `max_len` olarak kaydedilir ve `predict` varsayılan olarak bu sınırla — **sondan** — keser. 8192, uygulamadaki
@@ -235,7 +237,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | T5 | ✅ `src/nuks_rubrik.py` + 18 test (`tests/test_nuks_rubrik.py`) → rubrik donduruldu (`configs/nuks-rubrik-kilit.json`) | Claude |
 | **B** | **Pilot** | |
 | T6 | ✅ 30 elle satır (`data/nuks/format-pilotu.kaynak.yaml` → `.v1.jsonl`; 10/10/10, her türden 6) + `notebooks/nuks-format-pilotu.ipynb` | Claude |
-| T7 | Pilotu Colab'da koş: bellek, token bütçesi | kullanıcı |
+| T7 | ✅ Pilot koşuldu (L4, 16-bit): hat çalışıyor; prompt ~1.000 token; tepe bellek 17.9 GB; kesme sessiz — [rapor](../../reports/analiz/2026-11-27-nuks-format-pilotu.md). Açık: geri yükleme sınaması | kullanıcı |
 | **C** | **Üretim** | |
 | T8 | Tasarım matrisi + aşama brifleri + araç betiği | Claude |
 | T9 | Üretim pilotu (2 parça) → klinik okuma → brif düzeltme | Claude |

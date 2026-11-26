@@ -1,0 +1,405 @@
+{
+ "dal": "nuks-karar-modeli",
+ "commit": "38cf6f1 nüks: max_seq_length 8192 (pilot notebook + plan)",
+ "rubrik_testleri": "19/19 test geçti · profil uzayı 31,104",
+ "model": "unsloth/gemma-4-E4B-it",
+ "yukle_4bit": false,
+ "max_seq": 8192,
+ "gpu": "NVIDIA L4",
+ "gpu_gb": 22.0,
+ "surumler": {
+  "unsloth": "2026.11.12",
+  "unsloth_zoo": "2026.11.12",
+  "transformers": "5.17.0",
+  "torch": "2.14.1+cu130",
+  "peft": "0.21.2",
+  "trl": "1.15.0"
+ },
+ "bf16": true,
+ "build_rapor": {
+  "total": 120,
+  "skipped": 0,
+  "reason": null,
+  "truncated": 0
+ },
+ "state_token": {
+  "min": 171,
+  "ortanca": 213.5,
+  "max": 252
+ },
+ "prompt_token": {
+  "min": 980,
+  "ortanca": 1022.5,
+  "max": 1061
+ },
+ "item_anahtarlari": [
+  "input_ids",
+  "labels",
+  "qtypes",
+  "record",
+  "row",
+  "source",
+  "targets"
+ ],
+ "n_train_items": 24,
+ "n_eval_items": 6,
+ "once": {
+  "accuracy": 0.2916666666666667,
+  "ece": 0.2320406399667263,
+  "loss": 1.0730041489005089,
+  "record_accuracy": 0.0
+ },
+ "egitim_sn": 285.7,
+ "tepe_bellek_gb": 17.94,
+ "kayip": [
+  {
+   "loss": 1.0531096458435059,
+   "learning_rate": 0.00019932383577419432,
+   "step": 5
+  },
+  {
+   "loss": 0.8703886032104492,
+   "learning_rate": 0.0001766044443118978,
+   "step": 10
+  },
+  {
+   "loss": 0.24745726585388184,
+   "learning_rate": 0.00012868032327110904,
+   "step": 15
+  },
+  {
+   "loss": 0.26789448261260984,
+   "learning_rate": 7.131967672889101e-05,
+   "step": 20
+  },
+  {
+   "loss": 0.19072045087814332,
+   "learning_rate": 2.339555568810221e-05,
+   "step": 25
+  },
+  {
+   "loss": 0.13888767957687378,
+   "learning_rate": 6.761642258056978e-07,
+   "step": 30
+  }
+ ],
+ "sonra": {
+  "accuracy": 0.9166666666666666,
+  "ece": 0.10690318544705715,
+  "loss": 0.42580006562153966,
+  "record_accuracy": 0.6666666666666666
+ },
+ "kalibrasyon": {
+  "accuracy": 0.9166666666666666,
+  "ece": 0.1275200322270393,
+  "loss": 0.35600374708883464,
+  "record_accuracy": 0.6666666666666666,
+  "fitted_types": [
+   1
+  ]
+ },
+ "predict_ornek": [
+  {
+   "id": "nuks-pilot-T1",
+   "gold": {
+    "relapse_risk": {
+     "label": "0",
+     "probabilities": {
+      "0": 1.0,
+      "1": 0.0,
+      "2": 0.0
+     }
+    },
+    "recent_lapse": false,
+    "craving_level": 1,
+    "self_efficacy": 2
+   },
+   "cevap": {
+    "relapse_risk": {
+     "type": "score",
+     "score": 0.1263,
+     "confidence": 0.9156,
+     "legend": {
+      "0": "Düşük: uyarı işaretleri az; koruyucu etkenler ve baş etme belirgin.",
+      "1": "Orta: uyarı işaretleri ile koruyucu etkenler karışık; ya da yakın bir kayma var ama kişi toparlanmaya çalışıyor.",
+      "2": "Yüksek: uyarı işaretleri baskın, koruyucu etkenler zayıf; eski örüntüye dönüş yakın görünüyor."
+     },
+     "probabilities": {
+      "0": 0.9156,
+      "1": 0.0425,
+      "2": 0.0419
+     },
+     "answer": 0
+    },
+    "recent_lapse": {
+     "type": "noul",
+     "noul": 0.0217,
+     "answer": false,
+     "probabilities": {
+      "true": 0.0217,
+      "false": 0.9783
+     }
+    },
+    "craving_level": {
+     "type": "score",
+     "score": 1.0224,
+     "confidence": 0.9637,
+     "legend": {
+      "0": "Yok: son dönemde istekten hiç söz etmiyor ya da artık hiç gelmediğini söylüyor.",
+      "1": "Hafif: ara sıra gelen, kısa süren bir istek.",
+      "2": "Belirgin: sık gelen ya da uzun süren, kişiyi zorlayan bir istek.",
+      "3": "Çok güçlü: neredeyse sürekli, yoğun ve günün büyük kısmını kaplayan bir istek."
+     },
+     "probabilities": {
+      "0": 0.0125,
+      "1": 0.9637,
+      "2": 0.0127,
+      "3": 0.0111
+     },
+     "answer": 1
+    },
+    "self_efficacy": {
+     "type": "score",
+     "score": 1.9679,
+     "confidence": 0.9789,
+     "legend": {
+      "0": "Düşük: sürdürebileceğinden ciddi kuşku duyuyor; zorlu durumlara dayanabileceğine inanmıyor.",
+      "1": "Orta: kararsız; bazı durumlarda sürdürebileceğini, bazılarında zorlanacağını düşünüyor.",
+      "2": "Yüksek: zor anları da atlatabileceğinden söz ediyor."
+     },
+     "probabilities": {
+      "0": 0.011,
+      "1": 0.01,
+      "2": 0.9789
+     },
+     "answer": 2
+    }
+   }
+  },
+  {
+   "id": "nuks-pilot-D6",
+   "gold": {
+    "relapse_risk": {
+     "label": "0",
+     "probabilities": {
+      "0": 1.0,
+      "1": 0.0,
+      "2": 0.0
+     }
+    },
+    "recent_lapse": false,
+    "craving_level": 0,
+    "self_efficacy": 1
+   },
+   "cevap": {
+    "relapse_risk": {
+     "type": "score",
+     "score": 0.4314,
+     "confidence": 0.6031,
+     "legend": {
+      "0": "Düşük: uyarı işaretleri az; koruyucu etkenler ve baş etme belirgin.",
+      "1": "Orta: uyarı işaretleri ile koruyucu etkenler karışık; ya da yakın bir kayma var ama kişi toparlanmaya çalışıyor.",
+      "2": "Yüksek: uyarı işaretleri baskın, koruyucu etkenler zayıf; eski örüntüye dönüş yakın görünüyor."
+     },
+     "probabilities": {
+      "0": 0.6031,
+      "1": 0.3625,
+      "2": 0.0344
+     },
+     "answer": 0
+    },
+    "recent_lapse": {
+     "type": "noul",
+     "noul": 0.0286,
+     "answer": false,
+     "probabilities": {
+      "true": 0.0286,
+      "false": 0.9714
+     }
+    },
+    "craving_level": {
+     "type": "score",
+     "score": 0.4009,
+     "confidence": 0.7808,
+     "legend": {
+      "0": "Yok: son dönemde istekten hiç söz etmiyor ya da artık hiç gelmediğini söylüyor.",
+      "1": "Hafif: ara sıra gelen, kısa süren bir istek.",
+      "2": "Belirgin: sık gelen ya da uzun süren, kişiyi zorlayan bir istek.",
+      "3": "Çok güçlü: neredeyse sürekli, yoğun ve günün büyük kısmını kaplayan bir istek."
+     },
+     "probabilities": {
+      "0": 0.7808,
+      "1": 0.0883,
+      "2": 0.0801,
+      "3": 0.0508
+     },
+     "answer": 0
+    },
+    "self_efficacy": {
+     "type": "score",
+     "score": 1.0001,
+     "confidence": 0.9779,
+     "legend": {
+      "0": "Düşük: sürdürebileceğinden ciddi kuşku duyuyor; zorlu durumlara dayanabileceğine inanmıyor.",
+      "1": "Orta: kararsız; bazı durumlarda sürdürebileceğini, bazılarında zorlanacağını düşünüyor.",
+      "2": "Yüksek: zor anları da atlatabileceğinden söz ediyor."
+     },
+     "probabilities": {
+      "0": 0.011,
+      "1": 0.9779,
+      "2": 0.0111
+     },
+     "answer": 1
+    }
+   }
+  },
+  {
+   "id": "nuks-pilot-A2",
+   "gold": {
+    "relapse_risk": {
+     "label": "1",
+     "probabilities": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": 0.0
+     }
+    },
+    "recent_lapse": true,
+    "craving_level": 1,
+    "self_efficacy": 1
+   },
+   "cevap": {
+    "relapse_risk": {
+     "type": "score",
+     "score": 0.2842,
+     "confidence": 0.7825,
+     "legend": {
+      "0": "Düşük: uyarı işaretleri az; koruyucu etkenler ve baş etme belirgin.",
+      "1": "Orta: uyarı işaretleri ile koruyucu etkenler karışık; ya da yakın bir kayma var ama kişi toparlanmaya çalışıyor.",
+      "2": "Yüksek: uyarı işaretleri baskın, koruyucu etkenler zayıf; eski örüntüye dönüş yakın görünüyor."
+     },
+     "probabilities": {
+      "0": 0.7825,
+      "1": 0.1509,
+      "2": 0.0666
+     },
+     "answer": 0
+    },
+    "recent_lapse": {
+     "type": "noul",
+     "noul": 0.9748,
+     "answer": true,
+     "probabilities": {
+      "true": 0.9748,
+      "false": 0.0252
+     }
+    },
+    "craving_level": {
+     "type": "score",
+     "score": 1.0226,
+     "confidence": 0.962,
+     "legend": {
+      "0": "Yok: son dönemde istekten hiç söz etmiyor ya da artık hiç gelmediğini söylüyor.",
+      "1": "Hafif: ara sıra gelen, kısa süren bir istek.",
+      "2": "Belirgin: sık gelen ya da uzun süren, kişiyi zorlayan bir istek.",
+      "3": "Çok güçlü: neredeyse sürekli, yoğun ve günün büyük kısmını kaplayan bir istek."
+     },
+     "probabilities": {
+      "0": 0.0134,
+      "1": 0.962,
+      "2": 0.013,
+      "3": 0.0116
+     },
+     "answer": 1
+    },
+    "self_efficacy": {
+     "type": "score",
+     "score": 1.0004,
+     "confidence": 0.9759,
+     "legend": {
+      "0": "Düşük: sürdürebileceğinden ciddi kuşku duyuyor; zorlu durumlara dayanabileceğine inanmıyor.",
+      "1": "Orta: kararsız; bazı durumlarda sürdürebileceğini, bazılarında zorlanacağını düşünüyor.",
+      "2": "Yüksek: zor anları da atlatabileceğinden söz ediyor."
+     },
+     "probabilities": {
+      "0": 0.0118,
+      "1": 0.9759,
+      "2": 0.0123
+     },
+     "answer": 1
+    }
+   }
+  }
+ ],
+ "uzun_girdi": {
+  "state_token": 14207,
+  "tekrar": 64,
+  "max_seq": 8192,
+  "cevap": {
+   "relapse_risk": {
+    "type": "score",
+    "score": 0.2276,
+    "confidence": 0.8523,
+    "legend": {
+     "0": "Düşük: uyarı işaretleri az; koruyucu etkenler ve baş etme belirgin.",
+     "1": "Orta: uyarı işaretleri ile koruyucu etkenler karışık; ya da yakın bir kayma var ama kişi toparlanmaya çalışıyor.",
+     "2": "Yüksek: uyarı işaretleri baskın, koruyucu etkenler zayıf; eski örüntüye dönüş yakın görünüyor."
+    },
+    "probabilities": {
+     "0": 0.8523,
+     "1": 0.0677,
+     "2": 0.08
+    },
+    "answer": 0
+   },
+   "recent_lapse": {
+    "type": "noul",
+    "noul": 0.0484,
+    "answer": false,
+    "probabilities": {
+     "true": 0.0484,
+     "false": 0.9516
+    }
+   },
+   "craving_level": {
+    "type": "score",
+    "score": 0.9995,
+    "confidence": 0.9323,
+    "legend": {
+     "0": "Yok: son dönemde istekten hiç söz etmiyor ya da artık hiç gelmediğini söylüyor.",
+     "1": "Hafif: ara sıra gelen, kısa süren bir istek.",
+     "2": "Belirgin: sık gelen ya da uzun süren, kişiyi zorlayan bir istek.",
+     "3": "Çok güçlü: neredeyse sürekli, yoğun ve günün büyük kısmını kaplayan bir istek."
+    },
+    "probabilities": {
+     "0": 0.0403,
+     "1": 0.9323,
+     "2": 0.0149,
+     "3": 0.0124
+    },
+    "answer": 1
+   },
+   "self_efficacy": {
+    "type": "score",
+    "score": 1.9594,
+    "confidence": 0.9733,
+    "legend": {
+     "0": "Düşük: sürdürebileceğinden ciddi kuşku duyuyor; zorlu durumlara dayanabileceğine inanmıyor.",
+     "1": "Orta: kararsız; bazı durumlarda sürdürebileceğini, bazılarında zorlanacağını düşünüyor.",
+     "2": "Yüksek: zor anları da atlatabileceğinden söz ediyor."
+    },
+    "probabilities": {
+     "0": 0.0139,
+     "1": 0.0128,
+     "2": 0.9733
+    },
+    "answer": 2
+   }
+  }
+ },
+ "kayit": {
+  "tur": "adapter",
+  "drive": "/content/drive/MyDrive/birag-nuks/pilot-16bit/adapter",
+  "hf": "https://huggingface.co/yildirim34/birag-nuks-pilot-16bit"
+ }
+}
