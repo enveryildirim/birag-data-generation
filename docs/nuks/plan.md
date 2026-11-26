@@ -41,6 +41,10 @@ taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
   Gemma modeli yalnız PyTorch ile servis edilir (ayrı GPU'lu Modal fonksiyonu); Qwen3.5 modeli
   mevcut llama.cpp altyapısına girebilir. Karar D1 sonucuna bırakılır: fark küçükse Qwen3.5.
 - Notebook varsayılanları: batch 8 × GA 4, lr 2e-4, cosine, r = 16; tam koşu `num_train_epochs = 2`.
+- **`max_seq_length = 8192` (karar, 2026-11-27).** Eğitimde maliyeti yok: dolgu batch'teki en uzun örneğe
+  göre, örnekler benzer uzunlukla gruplanır. Önemli olduğu yer tahmin: değer modelin `decision_config`'ine
+  `max_len` olarak kaydedilir ve `predict` varsayılan olarak bu sınırla — **sondan** — keser. 8192, uygulamadaki
+  uzun sohbetlere yer bırakır; yine de entegrasyonda en eski turlar önceden atılır (§4).
 - **Hassasiyet (karar, 2026-11-27): 16-bit eğit, sonra kuantize et.** LoRA bf16 tabana
   (`load_in_4bit=False`, Unsloth'ta zaten varsayılan; BıRAG sohbet modeli de böyle eğitildi) →
   `save_pretrained_merged` (yalnız `merged_16bit`) → kuantizasyon:
@@ -142,8 +146,8 @@ tasarım kararı · rubrik ve kod üretimden **önce** dondurulur (SHA manifestt
 - **B profili görmez:** asistan turu etikete göre yazılırsa ipucu sızar.
 - **Üç aile:** üretici Claude, etiketleyici Qwen, backbone Gemma — makalede yöntem gücü.
 - **`state`:** tek oturum, çok turlu; rol etiketleri `Kullanıcı:` / `BıRAG:`. Token bütçesini
-  aşan konuşmada **en eski turlar** dondurma betiğinde atılır (Unsloth sondan keser; T1). Bütçe T7'de
-  ölçülür.
+  aşan konuşmada **en eski turlar** dondurma betiğinde atılır (Unsloth sondan keser; T1). Bütçe
+  `max_seq_length = 8192`; gerçek token dağılımı T7'de ölçülür.
 - **Gün sayısı yok:** A aşaması kesin gün/hafta sayısı yazmaz; süre niteliksel anlatılır. Birleştirmede
   sayı + gün/hafta/ay regex'i kapı olur.
 - **Üretim kuralları:** yasak ifade regex'i (*«risk»*, *«nüks»*, *«kesin yine başlayacağım»* …) ·
