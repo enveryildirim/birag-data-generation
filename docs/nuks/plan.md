@@ -95,23 +95,26 @@ Gerekçe: sayı, modelin işaretleri değil sayıyı okuduğu bir kısayola dön
 
 ## 3. Etiket rubriği
 
-**Rubrik:** [etiket-rehberi.md](etiket-rehberi.md) · **Parametreler:**
-[`configs/nuks-taxonomy.yaml`](../../configs/nuks-taxonomy.yaml) (T3) · `src/nuks_rubrik.py` (T5; gizli
-profil → `gold`, deterministik). Toplamsal puan + iki eşik + dört kural; dayanağı AWARE'in «toplam puan
-yordar» bulgusu (`miller2000simple`). Özet:
+**Rubrik (v2):** [etiket-rehberi.md](etiket-rehberi.md) · **Parametreler:**
+[`configs/nuks-taxonomy.yaml`](../../configs/nuks-taxonomy.yaml) · `src/nuks_rubrik.py` (T5; gizli profil →
+`gold`, deterministik) · **Bağımsız inceleme (T4):**
+[rapor](../../reports/analiz/2026-11-27-nuks-rubrik-incelemesi.md) — 22 bulgu, hepsi işlendi.
 
-| Ağırlık | Faktörler | Dayanak (bib anahtarları) |
-|---|---|---|
-| **Güçlü risk** | yakın kayma (+ «nasılsa bozdum» etkisi) · düşük öz-yeterlik · craving (PACS boyutları: sıklık, şiddet, süre, direnebilme) | `wyant2024machine` · `miller2000simple` · `curry1987abstinence` · `flannery1999pacs` · `evren2011relationship` |
-| **Orta risk** | olumsuz duygu / stres · zayıf baş etme · sustain talk > change talk · ortam ipuçları · izolasyon | `shiffman1996first` · `miller1996predicts` · `magill2014technical` · `kramer2024analysis` |
-| **Koruyucu** | aktif baş etme · sosyal destek · tedaviyle bağ · uzun ayıklık süresi | `miller1996predicts` · `kramer2024analysis` |
-| **Kontrol listesi** | AWARE maddeleri; sohbette nasıl göründükleri rubrikte örneklenir | `miller2000simple` (Türkçe uyarlama bulunamadı) |
+- **Nüks tanımı:** eski kullanım ya da davranış örüntüsüne dönüş; tek seferlik kayma nüksün kendisi değil
+  (`maisto2016construct`).
+- **Puan:** toplamsal — AWARE'de işaretlerin sırası değil toplamı yordar (`miller2000simple`). Ağırlık
+  sırası: yakın kayma (+3) > öz-yeterlik (0–2) ≥ istek (0–2); altı orta faktör (+1); baş etme (−1…+1);
+  iki koruyucu (−1); evre (uzun ayıklık −1). Eşikler 2 ve 5.
+- **Kurallar:** K1 kayma ⇒ en az orta (AWARE tablosu) · K2 yüksek için güçlü sinyal (**tasarım kararı**) ·
+  uyumluluk kısıtları U1–U5.
+- **Kriz sınırı:** umutsuzluk, kendine zarar, bedensel yoksunluk, doz yok; C vuruşta satırı düşürür.
+  Antidepresan kapsam dışı.
+- **Gizli profil** ayrıca tetikleyici ve evre taşır — v0.1'de soru değil, üretim ekseni.
+- **Sayısal kontrol (prototip, T5'te kalıcı test):** soft gold yasak düzeye 0 kütle · argmax = hard ·
+  209.088 tek faktör adımında 0 monotonluk ihlali · Z1–Z4 %100 beklenen düzey.
 
-Gizli profil ayrıca **tetikleyici** (kumarda `financial` dahil; `hodgins2004retrospective`) ve
-**evre** taşır — v0.1'de soru değil, üretim ekseni.
-
-**Kurallar:** her faktör ve ağırlık bir kaynağa bağlanır (klinik içerik uydurulmaz) · bağımsız bir
-Claude oturumu rubriği inceler (§5a) · rubrik ve kod üretimden **önce** dondurulur (SHA manifestte).
+**Kurallar:** her faktör bir kaynağa bağlanır (klinik içerik uydurulmaz); ağırlık değerleri, eşikler ve K2
+tasarım kararı · rubrik ve kod üretimden **önce** dondurulur (SHA manifestte).
 
 ---
 
@@ -178,7 +181,7 @@ Claude **inceler, etiketlemez.** Veriyi Claude ürettiği için Claude etiketi b
 
 | Kol | Ne | Sınırı |
 |---|---|---|
-| **İnsan** | `test.human` (200) iki ekip içi kişiye kör etiketletilir (proje sahibi + bir kişi) | klinisyen değiller; böyle beyan edilir |
+| **İnsan** | `test.human` (200) iki ekip içi kişiye kör etiketletilir (proje sahibi + bir kişi); önce bütüncül, sonra kontrol listesi (rehber §9) | klinisyen değiller; böyle beyan edilir |
 | **Qwen** | tüm test setini kör etiketler | LLM uyumu geçerlilik değildir |
 | **Monotonluk** | kontrast çiftlerinde risk faktörü eklenince risk düşmemeli, koruyucu eklenince artmamalı | teoriye uygunluk, gerçek sonuca değil |
 
@@ -191,9 +194,9 @@ Uzman ileride bulunursa aynı kilitli 200 kayıt ona etiketletilir; hiçbir şey
 | # | Deney | Metrik |
 |---|---|---|
 | D1 | Backbone: Gemma E4B · Qwen3.5-4B · zero-shot | macro-F1, quadratic-weighted κ, «yüksek»e karşı diğerleri AUROC, %95 bootstrap CI |
-| D2 | TF-IDF + LogReg baseline (= sızıntı testi) | D1 metrikleri |
+| D2 | Kısayol baseline'ları: TF-IDF + LogReg (= sızıntı testi) · yalnız uzunluk · yalnız olumsuz kelime sayısı (T4 B12) | D1 metrikleri |
 | D3 | Kalibrasyon (test.synth + test.human) | ECE (15 bin + adaptive), Brier, reliability diagram, temperature scaling öncesi/sonrası |
-| D4 | Etiket uyumu: tasarım ↔ Qwen ↔ insan 1 ↔ insan 2 | weighted κ |
+| D4 | Etiket uyumu: tasarım ↔ Qwen ↔ insan 1 ↔ insan 2; insanda **bütüncül** ve **kontrol listesi** etiketleri ayrı (T4 B17) | weighted κ |
 | D5 | Alt grup: bağımlılık türü | CI'lı D1 metrikleri |
 | D6 | Öğrenme eğrisi (train %25 / 50 / 100) + monotonluk (100 çift) | metrik ↔ boyut; yön ihlali oranı |
 
@@ -211,7 +214,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | T1 | ✅ Unsloth notebook'unu ve kaynak kodu oku: soru tipleri, gold biçimi, kesme, kalibrasyon, GGUF (§1) | Claude |
 | T2 | ✅ Soru sözlüğü `configs/nuks-questions.json` | Claude |
 | T3 | ✅ Rubrik + taxonomy (`etiket-rehberi.md`, `nuks-taxonomy.yaml`) | Claude |
-| T4 | Bağımsız rubrik incelemesi → düzeltme | Claude |
+| T4 | ✅ Bağımsız rubrik incelemesi (22 bulgu) → rubrik v2 | Claude |
 | T5 | `src/nuks_rubrik.py` + testler → rubriği dondur | Claude |
 | **B** | **Pilot** | |
 | T6 | ~30 elle satır + Colab notebook (pilot ve eğitim tek dosya) | Claude |
