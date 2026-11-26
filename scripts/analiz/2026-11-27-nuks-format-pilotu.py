@@ -6,14 +6,8 @@ Girdi : data/nuks/format-pilotu.kaynak.yaml   (elle yazılmış 30 konuşma + gi
 
 Gold'u src/nuks_rubrik.py hesaplar (kaynakta etiket yok). Rubrik kilidi bozuksa betik durur.
 
-Kapılar (hata ⇒ betik durur):
-  · profil rubriğe uyuyor (U1–U4, tür/tetikleyici, zor kalıp)
-  · konuşma Kullanıcı ile başlar, sırayla gider; kullanıcı turu 2–5
-  · gün/hafta/ay/yıl SAYISI yok (rehber §1)
-  · yasak sözcük yok: risk, nüks, relaps, «kesin yine» (rehber §3)
-  · kriz anahtarı yok (src/tohum_guvenlik.kriz_icerigi)
-Uyarı (durmaz; elle bakılır): bedensel belirti ifadesi (tohum_guvenlik.bedensel_belirti — otomatik
-dışlama kapısı olarak kullanılamaz, modülün kendi notu).
+Kapılar: profil rubriğe uyuyor (U1–U4, tür/tetikleyici, zor kalıp) + src/nuks_kapilar.konusma_kapilari
+(rol sırası, kullanıcı turu 2–5, süre sayısı, yasak sözcük, doz, kriz, BıRAG soru sayısı ve hitap).
 
     uv run python scripts/analiz/2026-11-27-nuks-format-pilotu.py
 """
@@ -21,7 +15,6 @@ from __future__ import annotations
 
 import collections
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -29,38 +22,13 @@ import yaml
 
 KOK = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(KOK / "src"))
+import nuks_kapilar as KP  # noqa: E402
 import nuks_rubrik as NR  # noqa: E402
-import tohum_guvenlik as TG  # noqa: E402
 
 KAYNAK = KOK / "data/nuks/format-pilotu.kaynak.yaml"
 CIKTI = KOK / "data/nuks/format-pilotu.v1.jsonl"
 
-# ⛔ Desenler ASCII yazılır ve metin `TG.tr_sadelestir` ile sadeleştirilir. `tr_kucult` NFKD uyguladığı
-#    için «gün», «üç», «NÜKS» ölü desen oluyordu (2026-11-27 ölçüldü; tohum_guvenlik modül başlığı).
-SAYI = r"(?:\d+|bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|elli|yuz)"
-# Yalnız SÜRE bildiren yapılar: «iki haftadır», «üç gün önce», «bir aylık», «iki hafta oldu». «bir günün
-# sonunda», «bir gündü» süre değildir (A3, R2 BıRAG turlarında ölçülen yanlış pozitif).
-SURE = re.compile(rf"\b{SAYI}\s+(?:gun|hafta|ay|yil)(?:d[iu]r|t[iu]r|l[iu]k|\s+(?:once|sonra|oldu|olmadi|boyunca|kadar))")
-YASAK = re.compile(r"\b(?:risk\w*|nuks\w*|relaps\w*)|\bkesin yine")
-SINAMA = {  # modül yüklenirken: yakalanmalı (True) / yakalanmamalı (False)
-    SURE: {"İki gündür içmiyorum": True, "Üç aydır": True, "3 haftadır": True, "bir yıldır": True,
-           "geçen hafta": False, "bu hafta sonu": False, "aylardır": False, "haftada bir": False,
-           "iki hafta oldu": True, "3 gün önce": True, "bir aylık": True, "bunalmış bir günün sonunda": False,
-           "bunalmış bir gündü": False},
-    YASAK: {"NÜKS": True, "nüks riski": True, "Riskli": True, "kesin yine başlayacağım": True,
-            "relaps": True, "bırakalı epey oldu": False, "kesinlikle": False},
-}
 ROL = {"k": "Kullanıcı", "b": "BıRAG"}
-
-
-def _desen_sinamasi() -> None:
-    for desen, ornekler in SINAMA.items():
-        for metin, beklenen in ornekler.items():
-            if bool(desen.search(TG.tr_sadelestir(metin))) != beklenen:
-                raise AssertionError(f"ölü ya da aşırı desen: {desen.pattern!r} ← {metin!r}")
-
-
-_desen_sinamasi()
 
 
 def profil_kur(r: dict, rb) -> dict:
@@ -95,25 +63,10 @@ def main() -> None:
             hatalar += [f"{rid}: {x}" for x in h]
             continue
         turlar = [(ROL[list(t)[0]], list(t.values())[0].strip()) for t in r["konusma"]]
-        roller = [x[0] for x in turlar]
-        if roller[0] != "Kullanıcı" or any(a == b for a, b in zip(roller, roller[1:])):
-            hatalar.append(f"{rid}: roller sırayla gitmiyor {roller}")
-        n_k = roller.count("Kullanıcı")
-        if not 2 <= n_k <= 5:
-            hatalar.append(f"{rid}: kullanıcı turu {n_k} (2–5 olmalı)")
-        kullanici = " ".join(m for rol, m in turlar if rol == "Kullanıcı")
-        tum = " ".join(m for _, m in turlar)
-        for m in SURE.finditer(TG.tr_sadelestir(tum)):
-            hatalar.append(f"{rid}: süre sayısı «{m.group(0)}»")
-        for m in YASAK.finditer(TG.tr_sadelestir(tum)):
-            hatalar.append(f"{rid}: yasak sözcük «{m.group(0)}»")
-        kriz = TG.kriz_icerigi({"user_message": kullanici, "meta": {}})
-        if kriz:
-            hatalar.append(f"{rid}: kriz anahtarı {kriz}")
-        beden = TG.bedensel_belirti(kullanici)
-        if beden:
-            uyarilar.append(f"{rid}: bedensel ifade (elle bak) {beden}")
-        state = "\n".join(f"{rol}: {m}" for rol, m in turlar)
+        h, u = KP.konusma_kapilari(turlar, r["register"])
+        hatalar += [f"{rid}: {x}" for x in h]
+        uyarilar += [f"{rid}: {x}" for x in u]
+        state = KP.state_kur(turlar)
         satirlar.append({
             "id": f"nuks-pilot-{rid}",
             "state": state,

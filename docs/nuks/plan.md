@@ -239,7 +239,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | T6 | ✅ 30 elle satır (`data/nuks/format-pilotu.kaynak.yaml` → `.v1.jsonl`; 10/10/10, her türden 6) + `notebooks/nuks-format-pilotu.ipynb` | Claude |
 | T7 | ✅ Pilot koşuldu (L4, 16-bit): hat çalışıyor; prompt ~1.000 token; tepe bellek 17.9 GB; kesme sessiz — [rapor](../../reports/analiz/2026-11-27-nuks-format-pilotu.md). Açık: geri yükleme sınaması | kullanıcı |
 | **C** | **Üretim** | |
-| T8 | Tasarım matrisi + aşama brifleri + araç betiği | Claude |
+| T8 | ✅ Tasarım matrisi (`data/plan/nuks.jsonl` 3.000 + `nuks-kontrast.jsonl` 100; [rapor](../../reports/analiz/2026-11-27-nuks-plan.md)) · brifler `prompts/nuks-{A,B,C,D}.v1.md` · araç `scripts/analiz/2026-11-27-nuks-arac.py` · kapılar `src/nuks_kapilar.py` | Claude |
 | T9 | Üretim pilotu (2 parça) → klinik okuma → brif düzeltme | Claude |
 | T10 | Ana üretim 120 parça + kontrast 4 parça | Claude |
 | T11 | Birleştirme, kapılar, dondurma, Data Card, HF private | Claude |

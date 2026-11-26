@@ -12,6 +12,7 @@ alanına yazılır (§12). Dosya adı kalıbı: `<amac>.v<N>.md`.
 | Yeniden kurma (`v0.1.1`) | **`uretim-v6.md`** (K277; delta, taban v5) — yeni kayıt yazmaz, düşünmeyi yeniden kurar | — |
 | Karar korunumu okuması | **`karar-korunumu.v1.md`** (K277) — eski ↔ yeni düşünme | — |
 | Türkçe doğallık sondası | `turkce-dogallik-sondasi.v1.md` | — |
+| Nüks karar modeli üretimi (A · B · C · D) | **`nuks-A.v1.md`** · `nuks-B.v1.md` · `nuks-C.v1.md` · `nuks-D.v1.md` (T8; araç `scripts/analiz/2026-11-27-nuks-arac.py`) | — |
 
 ⚠️ Judge sürümü `src/filter.py` içindeki `JUDGE_PROMPT_VERSION` ile seçilir
 (`BIRAG_JUDGE_SURUM` ortam değişkeni ezer). **Eski kayıtlar yeniden puanlanmaz:**
