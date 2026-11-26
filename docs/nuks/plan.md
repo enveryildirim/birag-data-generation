@@ -20,7 +20,7 @@
 | **Uzman** | Yok. İnceleme işlerini Claude üstlenir, etiketlemeyi değil (§5a) |
 | **Makale** | Yöntem / fizibilite + veri seti çalışması; klinik geçerlilik iddia edilmez |
 
-**v0.1 kapsamı dışında (v0.2'ye):** `primary_trigger`, `recovery_stage`, `refer_to_professional`
+**v0.1 kapsamı dışında (v0.2'ye):** bırakmaya çalışıp henüz bırakmamış kişiler · `primary_trigger`, `recovery_stage`, `refer_to_professional`
 soruları · çok oturumlu sohbet · kontrast çiftleriyle eğitim · ikinci LLM etiketleyici ve PACS/AWARE
 doldurma · BıRAG'ın kendi asistan turlarıyla kontrol · BıRAG-E4B backbone · BERTurk baseline ·
 geçmiş uzunluğu, decision-curve ve sustain talk analizleri. Gizli profil tetikleyici ve evreyi yine
@@ -78,12 +78,12 @@ tutulur.
 Neden bu dört: nüksü en güçlü yordayanlar yakın kayma / geçmiş kullanım, düşük öz-yeterlik ve
 craving (literatür §3.1, §3.4). Düşük/orta/yüksek eşikleri **tasarım kararı** olarak beyan edilir.
 
-**Açık karar — soft gold (T3'te):** rubrik sürekli bir risk puanı hesaplayıp eşiğe yakın vakalarda
-komşu düzeylere olasılık dağıtabilir (`{"label", "probabilities"}`). Bu, belirsizliği etikete taşır ve
-kalibrasyona yardım eder. Öneri: `relapse_risk` için soft, diğerleri hard. Qwen ve insan etiketleri
+**Soft gold (karar, T3):** `relapse_risk` soft — eşiğe yakın puanlarda komşu düzeye en çok 0.30
+olasılık; diğer üç soru hard ([etiket-rehberi.md](etiket-rehberi.md) §6). Qwen ve insan etiketleri
 eğitime **karıştırılmaz** (D4 bağımsız kalmalı).
 
-**Kapsam:** bırakmış ya da bırakmaya çalışan kişiler (hocayla netleşecek, §8).
+**Kapsam (T3):** yalnız **bırakmış** kişiler — yeni bırakmış ya da uzun süredir bırakmış. Nüks önceden
+bırakmış olmayı varsayar (`maisto2016construct`); bırakmaya çalışıp henüz bırakmamış kişiler v0.2'ye.
 
 **Gün sayısı yok (karar, 2026-11-27):** ne sorularda zaman ufku («önümüzdeki 30 gün») ne de
 konuşmalarda kesin gün sayısı («12 gündür içmiyorum») yazılır. Model riski yalnız konuşmada
@@ -95,8 +95,10 @@ Gerekçe: sayı, modelin işaretleri değil sayıyı okuduğu bir kısayola dön
 
 ## 3. Etiket rubriği
 
-Çıktılar: `docs/nuks/etiket-rehberi.md`, `configs/nuks-taxonomy.yaml`, `src/nuks_rubrik.py`
-(gizli profil → `gold`, deterministik).
+**Rubrik:** [etiket-rehberi.md](etiket-rehberi.md) · **Parametreler:**
+[`configs/nuks-taxonomy.yaml`](../../configs/nuks-taxonomy.yaml) (T3) · `src/nuks_rubrik.py` (T5; gizli
+profil → `gold`, deterministik). Toplamsal puan + iki eşik + dört kural; dayanağı AWARE'in «toplam puan
+yordar» bulgusu (`miller2000simple`). Özet:
 
 | Ağırlık | Faktörler | Dayanak (bib anahtarları) |
 |---|---|---|
@@ -208,7 +210,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | **A** | **Hazırlık** | |
 | T1 | ✅ Unsloth notebook'unu ve kaynak kodu oku: soru tipleri, gold biçimi, kesme, kalibrasyon, GGUF (§1) | Claude |
 | T2 | ✅ Soru sözlüğü `configs/nuks-questions.json` | Claude |
-| T3 | Rubrik + taxonomy (`etiket-rehberi.md`, `nuks-taxonomy.yaml`) | Claude |
+| T3 | ✅ Rubrik + taxonomy (`etiket-rehberi.md`, `nuks-taxonomy.yaml`) | Claude |
 | T4 | Bağımsız rubrik incelemesi → düzeltme | Claude |
 | T5 | `src/nuks_rubrik.py` + testler → rubriği dondur | Claude |
 | **B** | **Pilot** | |
@@ -231,7 +233,7 @@ Sonra: makale taslağı (Aday D), birlikte.
 ## 8. Hocayla netleştirilecekler
 
 1. Üç düzeyli risk uygun mu? (Zaman ufku konmadı — §2.)
-2. Kapsam yalnız bırakmış ya da bırakmaya çalışan kişiler mi?
+2. Kapsam yalnız bırakmış kişiler (T3 kararı; bırakmaya çalışanlar v0.2) — uygun mu?
 3. Uzman yok: yöntem / fizibilite konumlanması ve Claude'un yalnız inceleme rolü (§5a) kabul mü?
 4. İnsan etiketlemesi için ikinci kişi bulunabilir mi?
 5. Ayrı makale (Aday D) mi, ana makalede bölüm mü?

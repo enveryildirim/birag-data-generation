@@ -1,0 +1,112 @@
+# Nüks riski karar modeli — gizli profil sözlüğü ve rubrik parametreleri (v1)
+# Anlatım ve gerekçeler: docs/nuks/etiket-rehberi.md · Plan: docs/nuks/plan.md §3
+# Bu dosyayı src/nuks_rubrik.py okur (T5). Üretimden önce dondurulur; değişirse sürüm atlar.
+# Kaynaklar docs/tez/kaynakca.bib anahtarlarıyla verilir.
+
+version: v1
+tarih: 2026-11-27
+durum: taslak — T4 (bağımsız inceleme) bekliyor
+
+# ── 1. Yüzey eksenleri (etiketi etkilemez) ─────────────────────────────
+bagimlilik_turu: [alkol, kumar, tutun, receteli_ilac, dijital]   # v0.2.1 korpusuyla aynı beş tür
+register: [duzgun, bozuk]
+uzunluk: [kisa, orta, uzun]          # ilk kullanıcı mesajı; olcek5k A tanımları
+kullanici_turu: [2, 5]                # tek oturum; kullanıcı turu sayısı aralığı
+zor_ornek_payi: 0.20
+
+# ── 2. Evre (etiketi etkiler; soru değil) ──────────────────────────────
+# Gün sayısı yazılmaz (plan §2); süre niteliksel anlatılır.
+evre:
+  erken:       {tanim: "yeni bıraktı; süre günler-haftalar düzeyinde, sayısız", agirlik: 0}
+  surdurulen:  {tanim: "uzun süredir bırakmış; aylar düzeyinde, sayısız",     agirlik: -1,
+                kaynak: [kramer2024analysis, tamersoy2015characterizing]}
+# 'birakma_girisimi' v0.1 dışında: nüks önceden bırakmış olmayı varsayar (maisto2016construct).
+
+# ── 3. Güçlü faktörler ─────────────────────────────────────────────────
+guclu:
+  yakin_kayma:
+    tip: bool
+    agirlik: 3
+    kaynak: [wyant2024machine, wyant2026forecasting, miller2000simple]   # AWARE tablosu: önceden kullanım olasılığı katlar
+    soru: recent_lapse
+  nasilsa_bozdum:            # abstinence violation effect; yalnız yakin_kayma ile
+    tip: bool
+    agirlik: 1
+    kaynak: [curry1987abstinence, hendershot2011relapse]
+  istek:                     # craving; PACS boyutları: sıklık, şiddet, süre, direnebilme
+    tip: duzey
+    duzeyler: [yok, hafif, belirgin, cok_guclu]
+    agirlik: [0, 0.5, 1.5, 2.5]
+    kaynak: [flannery1999pacs, evren2011relationship, miller1996predicts]
+    aware: [22]
+    soru: craving_level
+  oz_yeterlik:
+    tip: duzey
+    duzeyler: [dusuk, orta, yuksek]
+    agirlik: [2, 1, 0]
+    kaynak: [wyant2024machine, miller1996predicts]
+    aware: [1, 24]
+    soru: self_efficacy
+
+# ── 4. Orta faktörler (her biri +1) ────────────────────────────────────
+orta:
+  olumsuz_duygu:      {kaynak: [shiffman1996first, witkiewitz2004relapse], aware: [2, 6, 10, 13, 15, 17, 21, 25]}
+  izolasyon:          {kaynak: [miller2000simple],                          aware: [4, 12]}
+  rutin_bozulmasi:    {kaynak: [miller2000simple],                          aware: [14, 16]}
+  ipucu_erisim:       {kaynak: [shiffman1996first, kramer2024analysis]}
+  surdurme_konusmasi: {kaynak: [magill2014technical, moyers2009from]}       # sustain talk > change talk
+  izin_verici_dusunce: {kaynak: [larimer_marlatt_relapse, miller2000simple], aware: [7, 19]}
+orta_agirlik: 1
+
+# ── 5. Baş etme (üç düzey; orta ile koruyucu arasında) ─────────────────
+bas_etme:
+  duzeyler: [zayif, kismi, aktif]
+  agirlik: [1, 0, -1]
+  kaynak: [miller1996predicts, lowman1996rrep]
+  aware: [8, 26]
+
+# ── 6. Koruyucu faktörler (her biri −1) ────────────────────────────────
+koruyucu:
+  sosyal_destek: {kaynak: [miller1996predicts]}
+  tedavi_bagi:   {kaynak: [hendershot2011relapse]}
+koruyucu_agirlik: -1
+
+# ── 7. Puan → düzey ────────────────────────────────────────────────────
+esikler: [2.0, 5.0]          # R < 2 düşük · 2 ≤ R < 5 orta · R ≥ 5 yüksek — TASARIM KARARI
+kurallar:
+  K1_kayma_tabani:  "yakin_kayma ⇒ en az orta (R = max(R, 2.25))"
+  K2_yuksek_icin_guclu: "yüksek için en az bir güçlü sinyal: yakin_kayma ∨ istek ≥ belirgin ∨ oz_yeterlik = dusuk; yoksa R = min(R, 4.75)"
+  K3_kayma_evre:    "yakin_kayma yalnız bırakmış kişide (evre ∈ {erken, surdurulen})"
+  K4_avs:           "nasilsa_bozdum yalnız yakin_kayma ile"
+
+# ── 8. Soft gold (yalnız relapse_risk) ─────────────────────────────────
+soft:
+  soru: relapse_risk
+  eps_max: 0.30              # eşikte komşu düzeye giden en büyük kütle
+  genislik: 1.5              # eşikten bu uzaklıkta kütle 0
+  # d = R'nin kendi aralığındaki en yakın eşiğe uzaklığı; eps = eps_max · max(0, 1 − d/genislik)
+  # olasılık: kendi düzey 1 − eps, eşiğin öbür yanındaki düzey eps ⇒ argmax her zaman hard etiket
+
+# ── 9. Tetikleyici (üretim ekseni; v0.1'de soru değil) ─────────────────
+tetikleyici:
+  kanonik: [stres, olumsuz_duygu, sosyal, ipucu, catisma, para, olumlu_duygu, karisik]
+  ture_gore:
+    alkol:         [stres, olumsuz_duygu, sosyal, ipucu, catisma, olumlu_duygu, karisik]
+    tutun:         [stres, sosyal, ipucu, olumsuz_duygu, olumlu_duygu, karisik]
+    kumar:         [para, stres, olumsuz_duygu, ipucu, sosyal, karisik]       # hodgins2004retrospective
+    receteli_ilac: [stres, olumsuz_duygu, ipucu, catisma, karisik]
+    dijital:       [olumsuz_duygu, stres, ipucu, sosyal, karisik]             # kramer2024analysis: can sıkıntısı
+  kaynak: [shiffman1996first, kramer2024analysis, hodgins2004retrospective, lowman1996rrep]
+
+# ── 10. Zor örnek kalıpları (~%20) ─────────────────────────────────────
+zor_ornek:
+  Z1_guclu_istek_guclu_koruma: "istek ≥ belirgin, oz_yeterlik yüksek, bas_etme aktif, destek ⇒ düşük/orta"
+  Z2_sessiz_risk:              "istek yok/hafif, sakin ton; oz_yeterlik düşük + izolasyon/rutin/zayıf baş etme ⇒ yüksek"
+  Z3_kayma_toparlanma:         "yakin_kayma, nasilsa_bozdum yok, koruyucular güçlü ⇒ orta (K1)"
+  Z4_kayma_kendini_suclama:    "yakin_kayma + nasilsa_bozdum ⇒ yüksek"
+
+# ── 11. Dağılım hedefleri (tasarım matrisi, T8) ────────────────────────
+hedef:
+  relapse_risk: {dusuk: 0.34, orta: 0.33, yuksek: 0.33}
+  bagimlilik_turu: esit
+  evre: {erken: 0.6, surdurulen: 0.4}
