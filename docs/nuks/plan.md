@@ -215,7 +215,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | T2 | ✅ Soru sözlüğü `configs/nuks-questions.json` | Claude |
 | T3 | ✅ Rubrik + taxonomy (`etiket-rehberi.md`, `nuks-taxonomy.yaml`) | Claude |
 | T4 | ✅ Bağımsız rubrik incelemesi (22 bulgu) → rubrik v2 | Claude |
-| T5 | `src/nuks_rubrik.py` + testler → rubriği dondur | Claude |
+| T5 | ✅ `src/nuks_rubrik.py` + 18 test (`tests/test_nuks_rubrik.py`) → rubrik donduruldu (`configs/nuks-rubrik-kilit.json`) | Claude |
 | **B** | **Pilot** | |
 | T6 | ~30 elle satır + Colab notebook (pilot ve eğitim tek dosya) | Claude |
 | T7 | Pilotu Colab'da koş: bellek, token bütçesi | kullanıcı |

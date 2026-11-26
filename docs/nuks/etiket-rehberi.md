@@ -7,7 +7,8 @@
 > [`configs/nuks-questions.json`](../../configs/nuks-questions.json) · **Plan:** [plan.md](plan.md) §3 ·
 > **İnceleme:** [T4 raporu](../../reports/analiz/2026-11-27-nuks-rubrik-incelemesi.md)
 >
-> **Durum:** v2, 2026-11-27 — T4'ün 22 bulgusu işlendi (Bxx ile işaretli). T5 testlerinden sonra dondurulur.
+> **Durum:** v2, 2026-11-27 — T4'ün 22 bulgusu işlendi (Bxx ile işaretli). **Donduruldu (T5):** 18 test
+> geçti; SHA'lar [`configs/nuks-rubrik-kilit.json`](../../configs/nuks-rubrik-kilit.json). Değişiklik = yeni sürüm.
 > **Uzman onayı yok** (plan §5a); bağımsız bir Claude oturumu inceledi — bu klinik onay değildir. Her faktör
 > bir kaynağa bağlıdır; ağırlıkların sayısal değerleri, eşikler ve K2 **tasarım kararıdır**.
 
@@ -172,7 +173,8 @@ en iyi iki yordayıcısından biri) sohbette gözlenmesi zor ve kültüre bağl�
 - olasılık: kendi düzeyi **1 − ε**, eşiğin öbür yanındaki komşu **ε**, üçüncü düzey 0
 - **Komşu düzey K1 ya da K2 ile yasaksa ε = 0** (B02)
 
-Örnek: kaymasız R = 2.25 ⇒ {düşük 0.25, orta 0.75}; **kaymalı** R = 2.25 (K1) ⇒ {orta 1.0}.
+Örnek: kaymasız R = 2.5 ⇒ d = 0.5, ε = 0.2 ⇒ {düşük 0.2, orta 0.8}; **kaymalı** ve K1 tabanına çekilmiş
+R = 2.25 ⇒ {orta 1.0}. (Ağırlıklar 0.5'in katı olduğu için kaymasız profilde R = 2.25 oluşmaz.)
 Diğer üç soru hard. Qwen ve insan etiketleri eğitime **karışmaz**.
 
 ---
@@ -219,4 +221,5 @@ etiketini ve Qwen etiketini görmez.
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
 | v1 | 2026-11-27 | İlk taslak (T3) |
-| v2 | 2026-11-27 | T4 bulguları B01–B22: nüks = eski örüntüye dönüş (B01) · soft gold yasak düzeye 0 (B02) · Z kalıpları tam kısıt, %100 (B03) · istek üst ağırlığı 2.5 → 2 (B04) · AVE yalnız vazgeçme, kanıt karışık (B05) · faktör sınırları ve U1–U4 (B06) · uzun ayıklık yalnız evre (B07) · U5 ve varsayılanlar (B08) · `recent_lapse` sınır vakaları, N1–N2 (B09) · craving zaman çapası (B10) · soru metninde alıntı yok (B11) · kriz sınırı, antidepresan kapsam dışı (B13) · dijital kaynaksız, can sıkıntısı alkole (B14) · K2 tasarım kararı + izin verici düşünce (B15) · kumar ifadeleri, Z3 tütünde yok (B16) · iki aşamalı insan etiketi (B17) · AWARE 16/28 (B18) · Havassy, Moos atıfları (B19) · bilişsel baş etme (B20) · Türkçe düzeltmeler (B21) · dağılım hedefleri (B22) · K3/K4 kısıta dönüştü |
+| v2 | 2026-11-27 | §7 örneği ulaşılabilir R ile düzeltildi; donduruldu (T5) |
+| v2 (taslak) | 2026-11-27 | T4 bulguları B01–B22: nüks = eski örüntüye dönüş (B01) · soft gold yasak düzeye 0 (B02) · Z kalıpları tam kısıt, %100 (B03) · istek üst ağırlığı 2.5 → 2 (B04) · AVE yalnız vazgeçme, kanıt karışık (B05) · faktör sınırları ve U1–U4 (B06) · uzun ayıklık yalnız evre (B07) · U5 ve varsayılanlar (B08) · `recent_lapse` sınır vakaları, N1–N2 (B09) · craving zaman çapası (B10) · soru metninde alıntı yok (B11) · kriz sınırı, antidepresan kapsam dışı (B13) · dijital kaynaksız, can sıkıntısı alkole (B14) · K2 tasarım kararı + izin verici düşünce (B15) · kumar ifadeleri, Z3 tütünde yok (B16) · iki aşamalı insan etiketi (B17) · AWARE 16/28 (B18) · Havassy, Moos atıfları (B19) · bilişsel baş etme (B20) · Türkçe düzeltmeler (B21) · dağılım hedefleri (B22) · K3/K4 kısıta dönüştü |

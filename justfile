@@ -20,3 +20,10 @@ check FILE:
 # DuckDB CLI (docker wrapper)
 duckdb *ARGS:
     ./bin/duckdb {{ARGS}}
+
+# Nüks rubriği: testler · tutarlılık özeti · kilit doğrulama (docs/nuks/plan.md T5)
+nuks-test:
+    uv run python tests/test_nuks_rubrik.py
+
+nuks-kontrol:
+    uv run python src/nuks_rubrik.py kontrol

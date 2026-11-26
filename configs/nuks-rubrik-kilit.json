@@ -1,0 +1,11 @@
+{
+  "tarih": "2026-11-27",
+  "git_rev_onceki": "a13eaaa",
+  "not": "Rubrik donduruldu. Üretim betikleri (T8+) bu SHA'ları doğrular; dosya değişirse sürüm atlar ve kilit yeniden yazılır.",
+  "dosyalar": {
+    "configs/nuks-taxonomy.yaml": "cd5ae4f62fe2f688",
+    "configs/nuks-questions.json": "34ea4777b0d7f7d1",
+    "docs/nuks/etiket-rehberi.md": "b29fdf36d57f1774",
+    "src/nuks_rubrik.py": "efad0eddfcba7bdb"
+  }
+}

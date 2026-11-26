@@ -6,7 +6,7 @@
 
 version: v2
 tarih: 2026-11-27
-durum: T4 bulguları işlendi — T5 testleri bekliyor, sonra dondurulur
+durum: donduruldu (T5, 2026-11-27) — SHA'lar configs/nuks-rubrik-kilit.json; değişiklik = yeni sürüm
 
 # ── 1. Yüzey eksenleri (etiketi etkilemez) ─────────────────────────────
 bagimlilik_turu: [alkol, kumar, tutun, receteli_ilac, dijital]
