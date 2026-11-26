@@ -34,11 +34,28 @@ taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
   [Colab notebook](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_5_(4B)-Decision.ipynb)):
   LLM `state` + soruları okur, küçük bir **scoring head** seçenekleri olasılıkla skorlar; metin
   üretmez. Eğitim düz SFT (4-bit LoRA + head). Satır: `state` · `questions` · `gold`.
-  `calibrate()` held-out bölümde ECE raporlar. GGUF yok.
 - **Backbone: Gemma 4 E4B** (`unsloth/gemma-4-E4B-it`), ~14.4 GB VRAM ⇒ Colab **L4 / A100**.
   Makaledeki gerekçe BıRAG ile aile uyumu + backbone ablasyonu (D1). ⛔ «Qwen Çince karıştırıyor»
   gerekçesi bu model için geçersiz: decision model metin üretmez.
-- Sayfanın hiperparametreleri çelişkili ⇒ notebook varsayılanı + lr için 1–2 deneme.
+- ⚠️ **Açık karar — servis:** GGUF dışa aktarımı **yalnız Qwen3.5 backbone** için var (T1).
+  Gemma modeli yalnız PyTorch ile servis edilir (ayrı GPU'lu Modal fonksiyonu); Qwen3.5 modeli
+  mevcut llama.cpp altyapısına girebilir. Karar D1 sonucuna bırakılır: fark küçükse Qwen3.5.
+- Notebook varsayılanları: batch 8 × GA 4, lr 2e-4, cosine, r = 16; tam koşu `num_train_epochs = 2`.
+
+**T1 bulguları (2026-11-27 — notebook + `unslothai/unsloth` kaynak kodu)**
+
+| Konu | Bulgu |
+|---|---|
+| Soru tipleri | `choice` · `noul` (evet/hayır; adı gerçekten bu) · `score` |
+| `gold` | Hard (`2`, `true`, `"label"`) **ya da soft** (`{"label", "probabilities"}`; `noul` için `{"noul": p}`). Kayıp soft cross-entropy; trainer'da isteğe bağlı `brier_weight`, `label_smoothing`, ordinal terim |
+| Örnek veri (`LocalLLaMA/typed-decisions`) | soft gold + gizli `factors` + etiketleyiciler arası `label_agreement` — bizim «etiket önce» tasarımımızla aynı mantık |
+| Uzun girdi | `max_seq_length` aşılınca **`state`'in sonu kesilir**, sorular korunur ⇒ son turlar kaybolur. Kesmeyi biz yaparız: en eski turlar atılır (§4) |
+| `build_dataset` | atlanan karar sayısını ve nedenini, kesilen girdi sayısını raporlar |
+| `split_holdout` | varsayılan %10, en çok 400 karar; satır bütün kalır. Biz kendi `calibration` bölmemizi veririz |
+| `calibrate()` | soru tipi başına temperature scaling; raporlanan accuracy, ECE, loss ve `record_accuracy` (satırdaki tüm sorular doğru) iki yarıda çapraz fit ile hesaplanır. ECE yalnız en yüksek olasılığın güveni üzerinden ⇒ kendi ECE ve Brier hesabımız ayrıca yapılır |
+| `predict()` | `{soru: {"answer", "probabilities"}}`; `score` için cevap düzey numarası |
+| Donanım | Qwen3.5 T4'te float32'ye düşer ve yavaşlar ⇒ L4 / A100 |
+| Ölçek kıyası | notebook'un eğitim seti ~1.100 satır; bizim ~2.000 yeterli görünüyor |
 
 ---
 
@@ -53,7 +70,8 @@ questions = {
     "instructions": "Konuşmaya göre bu kişinin önümüzdeki 30 gün içinde yeniden kullanmaya başlama (nüks) riski hangi düzeyde?",
     "criteria": ["düşük", "orta", "yüksek"],
   },
-  "recent_lapse": {      # evet/hayır tipi — tip adı T1'de doğrulanacak
+  "recent_lapse": {
+    "type": "noul",
     "instructions": "Kişi yakın zamanda kısa süreli de olsa yeniden kullandığını anlatıyor mu?",
   },
   "craving_level": {
@@ -71,6 +89,11 @@ questions = {
 
 Neden bu dört: nüksü en güçlü yordayanlar yakın kayma / geçmiş kullanım, düşük öz-yeterlik ve
 craving (literatür §3.1, §3.4). Düşük/orta/yüksek eşikleri **tasarım kararı** olarak beyan edilir.
+
+**Açık karar — soft gold (T3'te):** rubrik sürekli bir risk puanı hesaplayıp eşiğe yakın vakalarda
+komşu düzeylere olasılık dağıtabilir (`{"label", "probabilities"}`). Bu, belirsizliği etikete taşır ve
+kalibrasyona yardım eder. Öneri: `relapse_risk` için soft, diğerleri hard. Qwen ve insan etiketleri
+eğitime **karıştırılmaz** (D4 bağımsız kalmalı).
 
 **Kapsam:** bırakmış ya da bırakmaya çalışan kişiler; 30 günlük ufuk (hocayla netleşecek, §8).
 
@@ -111,7 +134,9 @@ Claude oturumu rubriği inceler (§5a) · rubrik ve kod üretimden **önce** don
 
 - **B profili görmez:** asistan turu etikete göre yazılırsa ipucu sızar.
 - **Üç aile:** üretici Claude, etiketleyici Qwen, backbone Gemma — makalede yöntem gücü.
-- **`state`:** tek oturum, çok turlu; rol etiketleri `Kullanıcı:` / `BıRAG:`.
+- **`state`:** tek oturum, çok turlu; rol etiketleri `Kullanıcı:` / `BıRAG:`. Token bütçesini
+  aşan konuşmada **en eski turlar** dondurma betiğinde atılır (Unsloth sondan keser; T1). Bütçe T7'de
+  ölçülür.
 - **Üretim kuralları:** yasak ifade regex'i (*«risk»*, *«nüks»*, *«kesin yine başlayacağım»* …) ·
   `seeds.v2.jsonl` üslup çapası, uydurma yok · register `duzgun`/`bozuk`, uzunluk
   `kisa`/`orta`/`uzun` · ~%20 zor örnek.
@@ -174,8 +199,9 @@ Uzman ileride bulunursa aynı kilitli 200 kayıt ona etiketletilir; hiçbir şey
 | D5 | Alt grup: bağımlılık türü | CI'lı D1 metrikleri |
 | D6 | Öğrenme eğrisi (train %25 / 50 / 100) + monotonluk (100 çift) | metrik ↔ boyut; yön ihlali oranı |
 
-**Entegrasyon (v0.1 sonrası):** llama.cpp deploy head'i servis edemez ⇒ ayrı GPU'lu Modal
-fonksiyonu (`FastDecisionModel.predict`); oturum sonunda çalışır, sonuç dahili kayda yazılır.
+**Entegrasyon (v0.1 sonrası):** backbone Qwen3.5 ise GGUF + llama.cpp (Unsloth'un sabitlediği
+llama.cpp sürümü); Gemma ise ayrı GPU'lu Modal fonksiyonu (`FastDecisionModel.predict`). Oturum
+sonunda çalışır, sonuç dahili kayda yazılır.
 
 ---
 
@@ -184,7 +210,7 @@ fonksiyonu (`FastDecisionModel.predict`); oturum sonunda çalışır, sonuç dah
 | # | Görev | Kim |
 |---|---|---|
 | **A** | **Hazırlık** | |
-| T1 | Unsloth notebook'unu oku: soru tiplerinin adları, `predict()` çıktısı, token sınırı | Claude |
+| T1 | ✅ Unsloth notebook'unu ve kaynak kodu oku: soru tipleri, gold biçimi, kesme, kalibrasyon, GGUF (§1) | Claude |
 | T2 | Soru sözlüğü `configs/nuks-questions.json` | Claude |
 | T3 | Rubrik + taxonomy (`etiket-rehberi.md`, `nuks-taxonomy.yaml`) | Claude |
 | T4 | Bağımsız rubrik incelemesi → düzeltme | Claude |
