@@ -214,3 +214,43 @@ Ayrıntı ve künyeler: [makale-literatur-taramasi.md](makale-literatur-taramasi
 
 **Aday A için açık kalan tek değerli kaynak:** PMC13472593 (LLM'lerde MI yansıtma/soru oranının uzman eşiğinin altında
 kaldığı) — *«her cevap soruyla bitiyor»* gözlemini dışarıdan destekleyebilirdi, sayfası açılamadı ⇒ **atıf yapılmaz**.
+
+---
+
+## 8. Aday D — nüks riski karar modeli (2026-11-26)
+
+> Bu aday `v0.1.1`'den değil, yeni iş kolundan doğdu: [../nuks/plan.md](../nuks/plan.md) ·
+> literatür: [nuks-literatur-taramasi.md](nuks-literatur-taramasi.md).
+
+**Çalışma başlığı:** *Türkçe bir bağımlılık destek sohbetinden nüks riskini kestirmek: klinik
+teoriye dayalı sentetik diyaloglarla eğitilmiş, kalibre edilmiş bir karar modeli.*
+
+**İddia.** Destek chatbot'uyla yapılan konuşma, uzmanca tanımlanmış nüks riski yapısını ve yardımcı
+kararları (yakın kayma, craving, öz-yeterlik) kalibre olasılıklarla
+kestirmeye yeter; sentetik etiket bağımsız insan ve LLM etiketleriyle uyuşur ve model teoriyle
+tutarlı davranır. Klinik geçerlilik iddia edilmez (uzman yok): **yöntem / fizibilite + veri seti**
+makalesi. Uzman yerine Claude yalnız **inceleme** işlerini yapar (rubrik incelemesi, sınır vakaları,
+uyuşmazlık ve hata analizi); etiket kaynağı değildir — dairesellik ve K43 (plan §5a). Makalede böyle
+beyan edilir.
+
+**Katkı.** (i) Girdi olarak destek konuşmasının kendisi (forum, sosyal medya ya da EMA değil).
+(ii) Etiket önce, gizli risk profilinden deterministik `gold`; nüks teorisine bağlı rubrik.
+(iii) Üç farklı model ailesi: üretici Claude, kör etiketleyici Qwen, backbone Gemma. (iv) Kalibrasyon,
+sızıntı ve monotonluk deneyleri; Türkçe.
+
+| kanıt | değer | kaynak | durum |
+|---|---|---|---|
+| backbone ablasyonu (D1) | — | — | 🔜 Colab |
+| kalibrasyon: ECE, Brier (D3) | — | — | 🔜 Colab |
+| tasarım ↔ Qwen ↔ 2. LLM ↔ insan κ (D4) | — | — | 🔜 insan seti |
+| öğrenme eğrisi + monotonluk (D6) | — | — | 🔜 |
+| TF-IDF baseline = sızıntı testi (D2) | — | — | 🔜 |
+
+⛔ **Yazılmayacak:** «nüks tahmini» (sonuç verisi yok), «metinden ilk nüks tahmini»
+(`kornfield2017what`, `tamersoy2015characterizing`), «LLM ile ilk evre sınıflandırması»
+(`yang2024identifying`, `yu2026language`), «Gemma, Qwen Çince karıştırdığı için» (decision model metin
+üretmez).
+
+**Eksik.** Her şey: rubrik (literatüre dayalı, dondurulacak), üretim, insan etiket seti, Colab
+koşuları. Uzman ileride bulunursa kilitli `test.human` ona etiketletilir. Hocayla netleşecek
+sorular plan §8'de.

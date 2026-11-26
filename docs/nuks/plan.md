@@ -1,0 +1,218 @@
+# Nüks riski karar modeli — plan (v0.1)
+
+> **Amaç:** BıRAG kullanıcısının sohbet modeliyle yaptığı konuşmadan **nüks (relapse) riskini** ve
+> birkaç yardımcı kararı **kalibre olasılıklarla** veren bir *decision model* eğitmek. Bu repo veriyi
+> üretir; eğitim ve değerlendirme Colab'da.
+>
+> **Tarih:** 2026-11-27 (kısaltılmış sürüm) · **Gerekçeler, kaynaklar, etik, prospektif doğrulama:**
+> [../tez/nuks-literatur-taramasi.md](../tez/nuks-literatur-taramasi.md) · **Makale:**
+> [../tez/makale-notlari.md](../tez/makale-notlari.md) §8 Aday D
+
+---
+
+## 0. Özet
+
+| | |
+|---|---|
+| **Ne öğrenir** | Konuşmadaki uyarı işaretlerinden, **literatüre dayalı bir rubrikle** tanımlanmış nüks riski yapısını. Gerçekleşmiş nüksü değil — sentetik veride izlem sonucu yok |
+| **Kullanım** | Dahili karar desteği; skor kullanıcıya gösterilmez. Kriz bu skora bırakılmaz, BıRAG'ın kural tabanlı kriz yolundan gider |
+| **Veri** | Claude Code iş akışıyla üretilir (§4); ~3.000 kayıt |
+| **Uzman** | Yok. İnceleme işlerini Claude üstlenir, etiketlemeyi değil (§5a) |
+| **Makale** | Yöntem / fizibilite + veri seti çalışması; klinik geçerlilik iddia edilmez |
+
+**v0.1 kapsamı dışında (v0.2'ye):** `primary_trigger`, `recovery_stage`, `refer_to_professional`
+soruları · çok oturumlu sohbet · kontrast çiftleriyle eğitim · ikinci LLM etiketleyici ve PACS/AWARE
+doldurma · BıRAG'ın kendi asistan turlarıyla kontrol · BıRAG-E4B backbone · BERTurk baseline ·
+geçmiş uzunluğu, decision-curve ve sustain talk analizleri. Gizli profil tetikleyici ve evreyi yine
+taşıdığı için ilk üç soru **veri yeniden üretilmeden** eklenebilir.
+
+---
+
+## 1. Yöntem ve backbone
+
+- **Unsloth decision model** ([doküman](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth.md),
+  [Colab notebook](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_5_(4B)-Decision.ipynb)):
+  LLM `state` + soruları okur, küçük bir **scoring head** seçenekleri olasılıkla skorlar; metin
+  üretmez. Eğitim düz SFT (4-bit LoRA + head). Satır: `state` · `questions` · `gold`.
+  `calibrate()` held-out bölümde ECE raporlar. GGUF yok.
+- **Backbone: Gemma 4 E4B** (`unsloth/gemma-4-E4B-it`), ~14.4 GB VRAM ⇒ Colab **L4 / A100**.
+  Makaledeki gerekçe BıRAG ile aile uyumu + backbone ablasyonu (D1). ⛔ «Qwen Çince karıştırıyor»
+  gerekçesi bu model için geçersiz: decision model metin üretmez.
+- Sayfanın hiperparametreleri çelişkili ⇒ notebook varsayılanı + lr için 1–2 deneme.
+
+---
+
+## 2. Soru şeması
+
+Key'ler İngilizce; `instructions` ve seçenekler Türkçe; `state` Türkçe.
+
+```python
+questions = {
+  "relapse_risk": {
+    "type": "score",
+    "instructions": "Konuşmaya göre bu kişinin önümüzdeki 30 gün içinde yeniden kullanmaya başlama (nüks) riski hangi düzeyde?",
+    "criteria": ["düşük", "orta", "yüksek"],
+  },
+  "recent_lapse": {      # evet/hayır tipi — tip adı T1'de doğrulanacak
+    "instructions": "Kişi yakın zamanda kısa süreli de olsa yeniden kullandığını anlatıyor mu?",
+  },
+  "craving_level": {
+    "type": "score",
+    "instructions": "Konuşmada anlatılan istek/aşerme (craving) ne düzeyde?",
+    "criteria": ["yok", "hafif", "belirgin", "çok güçlü"],
+  },
+  "self_efficacy": {
+    "type": "score",
+    "instructions": "Kişi bırakmayı sürdürebileceğine ne kadar güveniyor?",
+    "criteria": ["düşük", "orta", "yüksek"],
+  },
+}
+```
+
+Neden bu dört: nüksü en güçlü yordayanlar yakın kayma / geçmiş kullanım, düşük öz-yeterlik ve
+craving (literatür §3.1, §3.4). Düşük/orta/yüksek eşikleri **tasarım kararı** olarak beyan edilir.
+
+**Kapsam:** bırakmış ya da bırakmaya çalışan kişiler; 30 günlük ufuk (hocayla netleşecek, §8).
+
+---
+
+## 3. Etiket rubriği
+
+Çıktılar: `docs/nuks/etiket-rehberi.md`, `configs/nuks-taxonomy.yaml`, `src/nuks_rubrik.py`
+(gizli profil → `gold`, deterministik).
+
+| Ağırlık | Faktörler | Dayanak (bib anahtarları) |
+|---|---|---|
+| **Güçlü risk** | yakın kayma (+ «nasılsa bozdum» etkisi) · düşük öz-yeterlik · craving (PACS boyutları: sıklık, şiddet, süre, direnebilme) | `wyant2024machine` · `miller2000simple` · `curry1987abstinence` · `flannery1999pacs` · `evren2011relationship` |
+| **Orta risk** | olumsuz duygu / stres · zayıf baş etme · sustain talk > change talk · ortam ipuçları · izolasyon | `shiffman1996first` · `miller1996predicts` · `magill2014technical` · `kramer2024analysis` |
+| **Koruyucu** | aktif baş etme · sosyal destek · tedaviyle bağ · uzun ayıklık süresi | `miller1996predicts` · `kramer2024analysis` |
+| **Kontrol listesi** | AWARE maddeleri; sohbette nasıl göründükleri rubrikte örneklenir | `miller2000simple` (Türkçe uyarlama bulunamadı) |
+
+Gizli profil ayrıca **tetikleyici** (kumarda `financial` dahil; `hodgins2004retrospective`) ve
+**evre** taşır — v0.1'de soru değil, üretim ekseni.
+
+**Kurallar:** her faktör ve ağırlık bir kaynağa bağlanır (klinik içerik uydurulmaz) · bağımsız bir
+Claude oturumu rubriği inceler (§5a) · rubrik ve kod üretimden **önce** dondurulur (SHA manifestte).
+
+---
+
+## 4. Veri üretimi — Claude ile
+
+`olcek5k` kalıbı: tek araç betiği, parça = 25 satır, aşama başına ayrı ajan, **yapısal körleme**.
+
+| Aşama | Kim | Ne görür | Ne yazar |
+|---|---|---|---|
+| **Plan** | Python | rubrik, matris, tohum havuzu | gizli profil + `gold` → `data/plan/nuks.jsonl` |
+| **A** | Claude Haiku | profil, eksenler, üslup tohumu | kullanıcı turları; işaretler **örtük** |
+| **B** | Claude Haiku | ⛔ yalnız konuşma | BıRAG asistan turları (`uretim-v5`, `olcek5k-B` kuralları) |
+| **C** | Claude Sonnet | konuşma + profil | hata avı: işaret taşınıyor mu, sızıntı, doğallık, güvenlik — düzeltir ya da düşürür; **etiket vermez** |
+| **D** | Claude Sonnet | test kaydı + tek işaret | kontrast çifti (yalnız test, 100 çift); yeni `gold` rubrikten |
+| **Kör etiket** | **Qwen** (Colab) | ⛔ yalnız konuşma | bağımsız etiket |
+
+- **B profili görmez:** asistan turu etikete göre yazılırsa ipucu sızar.
+- **Üç aile:** üretici Claude, etiketleyici Qwen, backbone Gemma — makalede yöntem gücü.
+- **`state`:** tek oturum, çok turlu; rol etiketleri `Kullanıcı:` / `BıRAG:`.
+- **Üretim kuralları:** yasak ifade regex'i (*«risk»*, *«nüks»*, *«kesin yine başlayacağım»* …) ·
+  `seeds.v2.jsonl` üslup çapası, uydurma yok · register `duzgun`/`bozuk`, uzunluk
+  `kisa`/`orta`/`uzun` · ~%20 zor örnek.
+- **Kapılar:** near-duplicate · sınıf/tür/uzunluk dengesi · sınıf başına en ayırt edici token
+  listesi · TF-IDF baseline (çok yüksekse işaretler fazla açık).
+- **Bölme:** gizli profil ve tohuma göre gruplu.
+
+**Boyut**
+
+| | Boyut |
+|---|---|
+| Üretim pilotu | 2 parça (50) |
+| Ana üretim | **3.000 plan satırı** (120 parça) ⇒ C sonrası ~2.800 |
+| Kontrast (D) | 100 kayıt (4 parça) |
+| **Bölmeler** | train ~2.000 · calibration ~300 · test.synth ~500 + 100 çift · test.human 200 (test.synth'ten, **kilitli**) |
+
+Test 500: ECE'de bin başına ~33, bağımlılık türü başına ~100 ⇒ alt grup CI'ları anlamlı. Öğrenme
+eğrisi (D6) hâlâ yükseliyorsa +1.500 eklenir.
+
+**Dosyalar:** `configs/nuks-questions.json` · `configs/nuks-taxonomy.yaml` · `src/nuks_rubrik.py` ·
+`prompts/nuks-{A,B,C,D,etiket}.v1.md` · `scripts/analiz/<tarih>-nuks-{plan,arac,toplu,dondur}.py` ·
+`datasets/nuks-v0.1.0/` (+ `manifest.json`, `CARD.md`; HF private).
+
+---
+
+## 5. Doğrulama — uzman yokken
+
+### 5a. Claude'un uzman yerine rolü
+
+Claude **inceler, etiketlemez.** Veriyi Claude ürettiği için Claude etiketi bağımsız kanıt olmaz
+(`panickssery2024self`) ve projenin kuralı puanlayan judge'ın Claude olmasını yasaklar (K43,
+`prompts/olcek5k-C.v1.md`).
+
+- ✅ Rubrik incelemesi (bağımsız oturum, her öneri kaynaklı) · etiket rehberi için sınır vakaları ·
+  üretim pilotunun klinik okuması · uyuşmazlık ve model hatası analizi (etiketi değiştirmez).
+- ⛔ Test setlerini etiketlemek, gold'a hakemlik, rubriği «onaylamak».
+- Makalede «LLM destekli rubrik incelemesi» olarak, model sürümü ve prompt'larıyla beyan edilir
+  (TRIPOD-LLM 6a, 6c, 8c).
+
+### 5b. Kanıt kolları
+
+| Kol | Ne | Sınırı |
+|---|---|---|
+| **İnsan** | `test.human` (200) iki ekip içi kişiye kör etiketletilir (proje sahibi + bir kişi) | klinisyen değiller; böyle beyan edilir |
+| **Qwen** | tüm test setini kör etiketler | LLM uyumu geçerlilik değildir |
+| **Monotonluk** | kontrast çiftlerinde risk faktörü eklenince risk düşmemeli, koruyucu eklenince artmamalı | teoriye uygunluk, gerçek sonuca değil |
+
+Uzman ileride bulunursa aynı kilitli 200 kayıt ona etiketletilir; hiçbir şey yeniden üretilmez.
+
+---
+
+## 6. Deneyler
+
+| # | Deney | Metrik |
+|---|---|---|
+| D1 | Backbone: Gemma E4B · Qwen3.5-4B · zero-shot | macro-F1, quadratic-weighted κ, «yüksek»e karşı diğerleri AUROC, %95 bootstrap CI |
+| D2 | TF-IDF + LogReg baseline (= sızıntı testi) | D1 metrikleri |
+| D3 | Kalibrasyon (test.synth + test.human) | ECE (15 bin + adaptive), Brier, reliability diagram, temperature scaling öncesi/sonrası |
+| D4 | Etiket uyumu: tasarım ↔ Qwen ↔ insan 1 ↔ insan 2 | weighted κ |
+| D5 | Alt grup: bağımlılık türü | CI'lı D1 metrikleri |
+| D6 | Öğrenme eğrisi (train %25 / 50 / 100) + monotonluk (100 çift) | metrik ↔ boyut; yön ihlali oranı |
+
+**Entegrasyon (v0.1 sonrası):** llama.cpp deploy head'i servis edemez ⇒ ayrı GPU'lu Modal
+fonksiyonu (`FastDecisionModel.predict`); oturum sonunda çalışır, sonuç dahili kayda yazılır.
+
+---
+
+## 7. Görevler
+
+| # | Görev | Kim |
+|---|---|---|
+| **A** | **Hazırlık** | |
+| T1 | Unsloth notebook'unu oku: soru tiplerinin adları, `predict()` çıktısı, token sınırı | Claude |
+| T2 | Soru sözlüğü `configs/nuks-questions.json` | Claude |
+| T3 | Rubrik + taxonomy (`etiket-rehberi.md`, `nuks-taxonomy.yaml`) | Claude |
+| T4 | Bağımsız rubrik incelemesi → düzeltme | Claude |
+| T5 | `src/nuks_rubrik.py` + testler → rubriği dondur | Claude |
+| **B** | **Pilot** | |
+| T6 | ~30 elle satır + Colab notebook (pilot ve eğitim tek dosya) | Claude |
+| T7 | Pilotu Colab'da koş: bellek, token bütçesi | kullanıcı |
+| **C** | **Üretim** | |
+| T8 | Tasarım matrisi + aşama brifleri + araç betiği | Claude |
+| T9 | Üretim pilotu (2 parça) → klinik okuma → brif düzeltme | Claude |
+| T10 | Ana üretim 120 parça + kontrast 4 parça | Claude |
+| T11 | Birleştirme, kapılar, dondurma, Data Card, HF private | Claude |
+| **D** | **Doğrulama ve eğitim** | |
+| T12 | Qwen kör etiket (prompt + notebook Claude'dan) | Claude → kullanıcı (Colab) |
+| T13 | 200 kayıt insan etiketi (form Claude'dan) | kullanıcı + 2. kişi |
+| T14 | Eğitim + D1–D6 → uyuşmazlık / hata analizi raporu | kullanıcı (Colab) + Claude |
+
+Sonra: makale taslağı (Aday D), birlikte.
+
+---
+
+## 8. Hocayla netleştirilecekler
+
+1. 30 günlük ufuk ve üç düzeyli risk uygun mu?
+2. Kapsam yalnız bırakmış ya da bırakmaya çalışan kişiler mi?
+3. Uzman yok: yöntem / fizibilite konumlanması ve Claude'un yalnız inceleme rolü (§5a) kabul mü?
+4. İnsan etiketlemesi için ikinci kişi bulunabilir mi?
+5. Ayrı makale (Aday D) mi, ana makalede bölüm mü?
+6. Uygulamadan rızası alınmış gerçek sohbet elde etmek mümkün mü?
+
+Cevaplar gelene kadar 1 ve 2 için önerilen varsayılanlarla ilerlenir; yalnız T2–T3 etkilenir.
