@@ -141,3 +141,12 @@ kontrast `90bc238a7cc9a88c`.
 çalışacak — A 8 bu tavanları görmeden yazıldı, C uyarı olarak görür.
 
 Kapılar: 55 desen import'ta kendini sınıyor (45 kullanıcı kalıbı).
+
+### Parça 8 (yeniden)
+
+A v5 ile baştan · B v4 yeni ajanla — güvenlik durdurması tekrarlamadı (1 tur, BıRAG tarafı temiz) · C v4: **9 aynen ·
+16 düzeltildi · 0 düşür (%64)**. Yüksek oranın iki kaynağı: (1) A 8 eski baş etme / destek tarifleriyle yazıldı, C 8
+yenilerini gördü — baş etme «yol yok» / «aktif» tutarsızlığı ve bırakmaya bağlanmamış destek 6 kayıt (183, 189, 192,
+193, 195, 200); (2) yeniden yazılan B'de dilbilgisi 6 kayıt (178, 180, 184, 188, 199; BıRAG ağzında 1. tekil «içim»).
+Sonraki B istemlerine dilbilgisi örnekleri eklendi. Kalan tek uyarı «ilk günler / haftalar» 13 > 5 (tavan A 8'den
+sonra eklendi; C'ye bu yüzden düzeltmemesi söylendi).
