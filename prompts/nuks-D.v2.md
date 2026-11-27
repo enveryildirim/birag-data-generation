@@ -9,7 +9,7 @@
 
 ## Önce oku
 
-`docs/nuks/etiket-rehberi.md` §2–§4 · `prompts/nuks-A.v3.md` (kullanıcı kuralları) · `prompts/nuks-B.v2.md`
+`docs/nuks/etiket-rehberi.md` §2–§4 · `prompts/nuks-A.v4.md` (kullanıcı kuralları) · `prompts/nuks-B.v3.md`
 (BıRAG kuralları). ⛔ `data/plan/` dosyalarını açma.
 
 ## Girdi

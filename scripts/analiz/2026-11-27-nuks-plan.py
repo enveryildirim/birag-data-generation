@@ -180,6 +180,24 @@ def degistir(p: dict, rb, alan: str, arg) -> dict | None:
     return None if NR.dogrula(q, rb) or not tetik_uygun(q) else q
 
 
+def n2_tasi(satirlar: list[dict]) -> None:
+    """T10 (parça 4, sira 76): kıl payı (N2) — son anda vazgeçme — anlık bir istek ima eder; istek «yok» profilde
+    metin gold'la çelişir (90 N2'nin 22'si). N2 etiketi aynı düzey ve türde, istek ≠ yok, kaymasız, kalıpsız bir
+    satıra taşınır (önce aynı parçada). Profil ve gold DEĞİŞMEZ; ayrı rastgele akış ⇒ ana akış ve profiller korunur."""
+    rng = random.Random(TOHUM + 2)
+    duz = lambda s: s["gold"]["relapse_risk"]["label"]                       # noqa: E731
+    uygun = lambda s: (s["yuzey"]["yuzey_kalibi"] is None and not s["profil"]["yakin_kayma"]   # noqa: E731
+                       and s["profil"].get("zor_ornek") is None and s["profil"]["istek"] != "yok")
+    for s in satirlar:
+        if s["yuzey"]["yuzey_kalibi"] != "N2_kil_payi" or s["profil"]["istek"] != "yok":
+            continue
+        ayni = [t for t in satirlar if uygun(t) and duz(t) == duz(s)
+                and t["profil"]["bagimlilik_turu"] == s["profil"]["bagimlilik_turu"]]
+        aday = [t for t in ayni if t["parca"] == s["parca"]] or ayni
+        hedef = rng.choice(aday)
+        hedef["yuzey"]["yuzey_kalibi"], s["yuzey"]["yuzey_kalibi"] = "N2_kil_payi", None
+
+
 def kontrast_sec(rng: random.Random, rb, satirlar: list[dict]) -> list[dict]:
     aday = [s for s in satirlar if s["bolme"] == "test" and s["profil"].get("zor_ornek") is None
             and s["yuzey"]["yuzey_kalibi"] is None]
@@ -257,6 +275,7 @@ def main() -> None:
         s["parca"] = i // PARCA + 1
         s["id"] = f"nuks-{s['sira']:04d}"
     bolme_ata(rng, satirlar)
+    n2_tasi(satirlar)
     kontrast = kontrast_sec(rng, rb, satirlar)
 
     PLAN.parent.mkdir(parents=True, exist_ok=True)

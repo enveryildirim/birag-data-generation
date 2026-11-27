@@ -39,8 +39,8 @@ DIZIN = VERI / "data/candidates/nuks"
 # A: T9 pilotunda Haiku v2 profil tariflerini kelimesi kelimesine geri yazdı (distinct-2 0.74 · Sonnet 0.87);
 # üretimde A = Sonnet (kullanıcı kararı 2026-11-27; rapor 2026-11-27-nuks-uretim-pilotu §3).
 MODEL = {"A": "claude-sonnet-5-5", "B": "claude-haiku-5-5", "C": "claude-sonnet-5-5", "D": "claude-sonnet-5-5"}
-PROMPT = {"A": "prompts/nuks-A.v3.md", "B": "prompts/nuks-B.v2.md", "C": "prompts/nuks-C.v2.md",
-          "D": "prompts/nuks-D.v2.md"}      # T9 pilotu sonrası (pilot kayıtları: A v2 · B v1 · C v2 — meta.prompt)
+PROMPT = {"A": "prompts/nuks-A.v4.md", "B": "prompts/nuks-B.v3.md", "C": "prompts/nuks-C.v3.md",
+          "D": "prompts/nuks-D.v2.md"}      # T10: parça 1–4 A v3, 5+ A v4 (her kayıt meta.prompt taşır)
 UZUNLUK = {"kisa": (1, 8), "orta": (9, 25), "uzun": (26, 400)}   # ilk kullanıcı mesajı, kelime (olcek5k A)
 KARARLAR = ("aynen", "duzeltildi", "dusur")
 
@@ -227,6 +227,8 @@ def a_kontrol(n: int) -> int:
         h, u = KP.konusma_kapilari(_turlar(k, sahte_b), y["register"])
         hata[s] += [x for x in h if not x.startswith("BıRAG")]
         uyari[s] += [x for x in u if not x.startswith("BıRAG")]
+        if not KP.EVRE_IFADE.search(KP.sade(" ".join(k))):
+            uyari[s].append("evre: süre ifadesi bulunamadı — kısa ya da uzun süre açıkça okunuyor mu? (A v4)")
         ortak = _ngram(" ".join(k)) & _ngram(plan[s]["tohum"]["metin"])
         if ortak:
             uyari[s].append(f"tohumdan 5 kelimelik dizi kopyalanmış: {' '.join(sorted(ortak)[0])}")
@@ -252,7 +254,7 @@ def birlestir(n: int) -> int:
     a = {r["sira"]: r for r in _oku(_yol("A", n))}
     b = {r["sira"]: r for r in _oku(_yol("B", n))}
     hata, uyari = collections.defaultdict(list), collections.defaultdict(list)
-    kayit, birag_hepsi = [], []
+    kayit, birag_hepsi, birag_kayit = [], [], []
     for s in sorted(plan):
         if s not in a or s not in b:
             hata[s].append("A ya da B çıktısı yok")
@@ -266,9 +268,10 @@ def birlestir(n: int) -> int:
         hata[s] += h
         uyari[s] += u
         birag_hepsi += bb
+        birag_kayit.append(bb)
         kayit.append({"sira": s, "id": plan[s]["id"], "turlar": turlar, "kapi_uyari": u, "kapi_hata": h,
                       "b_sapma": b[s].get("sapma")})          # T9: B'nin kriz şüphesi C'ye taşınır (v1'de düşüyordu)
-    for x in KP.kalip_tavani(birag_hepsi):
+    for x in KP.kalip_tavani(birag_hepsi) + KP.soru_orani(birag_kayit):
         hata[f"parça {n}"].append(x)
     for x in KP.kullanici_kalip_tavani([a[s]["kullanici"] for s in sorted(plan) if s in a]):
         uyari[f"parça {n}"].append(x)

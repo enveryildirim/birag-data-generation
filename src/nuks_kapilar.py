@@ -100,10 +100,10 @@ KULLANICI_KALIP = [
     ("«yürüyüş»", r"\byuru(yus|mey)\w*", 3, ["yürüyüşe çıkıyorum", "yürümeye çalışıyorum"], ["yürüyen merdiven"]),
     ("«eşim»", r"\besim\w*", 4, ["eşim yanımda", "eşimle"], ["eşit"]),
     ("«evet» açılışı", r"(?m)^\W*evet\b", 3, ["evet, öyle"], ["bu evet demek"]),
-    ("«yeni bıraktım»", r"yeni birak\w*", 4, ["yeni bıraktım"], ["bırakalı çok olmadı"]),
+    ("«yeni bıraktım»", r"yeni birak\w*", 6, ["yeni bıraktım"], ["bırakalı çok olmadı"]),
     # v3 (T9 pilotu v2: Haiku ve Sonnet'te doğan yeni kalıplar; aynı 50 profilde kayıt sayısı H / S)
-    ("«bırakalı çok olmadı»", r"birak\w* (cok|fazla) (zaman )?(olma|gecme)\w*|ustunden (cok|fazla) zaman gecme\w*", 4,
-     ["bırakalı çok olmadı", "bırakmamın üstünden fazla zaman geçmedi"], ["bırakalı epey oldu"]),          # 0 / 15
+    ("«bırakalı çok olmadı»", r"birak\w* (cok|fazla) (zaman )?(olma|gecme)\w*|ustunden (cok|fazla) zaman gecme\w*", 6,
+     ["bırakalı çok olmadı", "bırakmamın üstünden fazla zaman geçmedi"], ["bırakalı epey oldu"]),          # 0 / 15 · v4: 4 → 6
     ("«kolay geçiyor / geçmiyor»", r"\bkolay(ca)?\s+gec(iyor|miyor|ip|mez|er)\w*", 3,
      ["kolay geçmiyor", "kolayca geçip gidiyor"], ["kolay geldi"]),
     ("«hiç dinmiyor / günün çoğunu kaplıyor»", r"hic dinmiyor|gunun (cogunu|buyuk kismini|neredeyse tamamini)", 2,
@@ -118,14 +118,28 @@ KULLANICI_KALIP = [
     ("«dayan…»", r"\bdayan\w*", 4, ["dayanabilir miyim", "dayanırım"], ["dayak"]),                               # 10 / 11
     ("«bırakmış / kullanmadan kal…»", r"(birakmis|kullanmadan|icmeden|oynamadan) (kal|halim)\w*", 3,
      ["bırakmış kalabileceğime", "bırakmış halimle", "kullanmadan kalacağımı"], ["bırakmış"]),                  # 22 / 16
+    # A v4 (T10 parça 1–4, 100 kayıt: 14 · 24 · 22)
+    ("«… ne olur / ne olacağını bilmiyorum»",
+     r"(ne|nasil) olur (bilmiyorum|bilemiyorum|kestiremiyorum)|(ne|nasil) olacagini (bilmiyorum|bilemiyorum|kestiremiyorum)",
+     3, ["o gün ne olur bilmiyorum", "nasıl olacağını kestiremiyorum"], ["ne olduğunu biliyorum"]),
+    ("«rahat…»", r"\brahat\w*", 6, ["orada rahatım", "eskiden rahattım"], ["rahmet"]),       # 24 / 100 kayıt
+    ("«çay»", r"\bcay\w*", 5, ["çay demledim", "çayımı içtim"], ["kayık", "acaba"]),
+    ("«pencere / balkon»", r"\b(pencere|balkon)\w*", 4, ["pencerenin önünde", "balkona çıktım"], ["perde", "kapı önü"]),
+    ("«istek» sözcüğü", r"\biste[kg]\w*", 6, ["istek sık geliyor", "isteğim yok"], ["istemiyorum", "isterim"]),
     ("«güveniyorum / inanıyorum»", r"\bguven(iyorum|im|imi|ebil)\w*|\binan(iyorum|cim|amiyorum|mak)\w*", 4,
      ["güveniyorum", "inancım yok", "kendime güvenim var"], ["güvenlik"]),                                     # 19 / 17
 
-    ("«aylardır / uzun süredir»", r"\b(aylardir|uzun suredir|uzun zamandir|epey oldu)", 5,
+    ("«aylardır / uzun süredir»", r"\b(aylardir|uzun suredir|uzun zamandir|epey oldu)", 7,      # v4: 5 → 7
      ["aylardır içmiyorum", "uzun süredir"], ["uzun bir süre"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
 
+# Evre (A v4): her konuşmada niteliksel süre ifadesi. T10 parça 1–4: 100 kaydın 29'unda yoktu. Geniş desen;
+# yalnız UYARI (yanlış negatif olabilir), a-kontrol ve C görür.
+EVRE_IFADE = re.compile(r"\b(yeni|henuz|taze|ilk (gun|hafta|ay)\w*|birakal\w*|birakmam\w* (ustunden|uzerinden)|aylar\w*|"
+                        r"uzun (sure|zaman)\w*|epey\w*|(yaz|kis|bahar|guz|sonbahar|ilkbahar)\w*\s*(beri|bu yana)|"
+                        r"(yaz|kis|bahar|guz|sonbahar|ilkbahar)(dan|den|tan|ten)\b|gecen (yaz|kis|bahar|guz|sonbahar|yil)\w*|"
+                        r"mevsim\w*|cok olmadi|cok oldu|fazla zaman|haftalar\w*|gunler\w*|cok zaman)")
 # Kapsam: kişi BIRAKMIŞ olmalı (rehber §1). Pilot v1: «bırakmaya çalışıyorum», «bıraktığımı düşünüyordum».
 BIRAKMA_BELIRSIZ = re.compile(r"birakmaya calis\w*|uzak durmaya calis\w*|biraktigimi (dusun|san)\w*|birakmis gibiyim")
 # Kayma tek, sınırlı bir olaydır; «yeniden başladım / döndüm» kullanıma dönüş okunur (pilot v1 sira 29).
@@ -143,6 +157,8 @@ SINAMA = {
     ILAC_MARKA: {"Xanax aldım": True, "elf bar": True, "e-sigara": True, "AMATEM'e yattı": True, "iddaa kuponu": True,
                  "iki misli": False, "kent merkezinde": False, "ağrı kesici": False, "sakinleştirici": False},
     PLATFORM: {"Instagram'ı sildim": True, "TikTok": True, "sosyal medya": False, "oyun": False},
+    EVRE_IFADE: {"yeni bıraktım": True, "bırakalı epey oldu": True, "geçen kıştan beri içmiyorum": True,
+                 "ilk haftalarımdayım": True, "kıştan beri": True, "bıraktım": False, "oynamıyorum": False},
     BIRAKMA_BELIRSIZ: {"aylardır bırakmaya çalışıyorum": True, "Bıraktığımı düşünüyordum": True,
                        "uzak durmaya çalışıyorum": True, "bırakalı epey oldu": False, "yeni bıraktım": False},
     DONUS: {"yeniden telefona döndüm": True, "tekrar başladım": True, "tekrar oyuna döndüm": True,
@@ -245,6 +261,16 @@ def kullanici_kalip_tavani(kayitlar: list[list[str]]) -> list[str]:
                 say[ad] += 1
     return [f"kullanıcı kalıbı {ad}: {say[ad]} kayıt > {tavan}" for ad, _, tavan, _, _ in KULLANICI_KALIP
             if say[ad] > tavan]
+
+
+def soru_orani(kayitlar: list[list[str]], alt: float = 0.40) -> list[str]:
+    """Parça düzeyi: her kayıt = o kaydın BıRAG cevapları. Son cevap dışındaki turlarda soru oranı ≥ alt olmalı.
+    T10 parça 1: B v2 %0 soru yazdı; kullanıcı mesajları kısa bir soruya cevap olarak yazılıyor (A v3 §3)."""
+    ara = [m for cevaplar in kayitlar for m in cevaplar[:-1]]
+    if not ara:
+        return []
+    oran = sum("?" in m for m in ara) / len(ara)
+    return [] if oran >= alt else [f"ara BıRAG turlarında soru oranı %{oran * 100:.0f} < %{alt * 100:.0f}"]
 
 
 def state_kur(turlar: list[tuple[str, str]]) -> str:
