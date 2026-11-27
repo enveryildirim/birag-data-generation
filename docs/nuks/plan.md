@@ -139,7 +139,7 @@ tasarım kararı · rubrik ve kod üretimden **önce** dondurulur (SHA manifestt
 | Aşama | Kim | Ne görür | Ne yazar |
 |---|---|---|---|
 | **Plan** | Python | rubrik, matris, tohum havuzu | gizli profil + `gold` → `data/plan/nuks.jsonl` |
-| **A** | Claude Haiku | profil, eksenler, üslup tohumu | kullanıcı turları; işaretler **örtük** |
+| **A** | Claude Haiku → **Sonnet önerisi** (T9: Haiku profil tarifini kelimesi kelimesine yazdı; karar bekliyor) | profil, eksenler, üslup tohumu | kullanıcı turları; işaretler **örtük** |
 | **B** | Claude Haiku | ⛔ yalnız konuşma | BıRAG asistan turları (`uretim-v5`, `olcek5k-B` kuralları) |
 | **C** | Claude Sonnet | konuşma + profil | hata avı: işaret taşınıyor mu, sızıntı, doğallık, güvenlik — düzeltir ya da düşürür; **etiket vermez** |
 | **D** | Claude Sonnet | test kaydı + tek işaret | kontrast çifti (yalnız test, 100 çift); yeni `gold` rubrikten |
@@ -239,8 +239,8 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | T6 | ✅ 30 elle satır (`data/nuks/format-pilotu.kaynak.yaml` → `.v1.jsonl`; 10/10/10, her türden 6) + `notebooks/nuks-format-pilotu.ipynb` | Claude |
 | T7 | ✅ Pilot koşuldu (L4, 16-bit): hat çalışıyor; prompt ~1.000 token; tepe bellek 17.9 GB; kesme sessiz — [rapor](../../reports/analiz/2026-11-27-nuks-format-pilotu.md). Açık: geri yükleme sınaması | kullanıcı |
 | **C** | **Üretim** | |
-| T8 | ✅ Tasarım matrisi (`data/plan/nuks.jsonl` 3.000 + `nuks-kontrast.jsonl` 100; [rapor](../../reports/analiz/2026-11-27-nuks-plan.md)) · brifler `prompts/nuks-{A,B,C,D}.v1.md` · araç `scripts/analiz/2026-11-27-nuks-arac.py` · kapılar `src/nuks_kapilar.py` | Claude |
-| T9 | Üretim pilotu (2 parça) → klinik okuma → brif düzeltme | Claude |
+| T8 | ✅ Tasarım matrisi (`data/plan/nuks.jsonl` 3.000 + `nuks-kontrast.jsonl` 100; [rapor](../../reports/analiz/2026-11-27-nuks-plan.md); T9'da v2) · brifler `prompts/nuks-{A,B,C,D}.v1.md` (T9'da süperse) · araç `scripts/analiz/2026-11-27-nuks-arac.py` · kapılar `src/nuks_kapilar.py` | Claude |
+| T9 | ✅ Üretim pilotu (2 parça, 3 tur) → klinik okuma → v3: etiket ↔ sözcük kısa yolu bulundu ve kapıya bağlandı (36 kullanıcı kalıbı), tetikleyici–faktör çelişkisi giderildi (plan v2, 1.083 → 0), brifler A v3 · B v2 · C v2 · D v2; A için Haiku / Sonnet aynı 50 profilde karşılaştırıldı (öneri Sonnet — **karar bekliyor**); pilot kayıtları arşivde, parça 1–2 T10'da yeniden — [rapor](../../reports/analiz/2026-11-27-nuks-uretim-pilotu.md) | Claude |
 | T10 | Ana üretim 120 parça + kontrast 4 parça | Claude |
 | T11 | Birleştirme, kapılar, dondurma, Data Card, HF private | Claude |
 | **D** | **Doğrulama ve eğitim** | |

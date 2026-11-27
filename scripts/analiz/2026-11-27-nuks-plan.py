@@ -13,6 +13,7 @@ Yöntem:
     + yüzey kalıbı N1 90 · N2 90 (kaymasız satırlar).
   · Profil, hedef hücreye uyana kadar önsel dağılımdan çekilir (ret örneklemesi); gold nuks_rubrik'ten.
   · Uzunluk, kullanıcı turu ve register düzeyden BAĞIMSIZ (B12).
+  · Tetikleyici puana girmez; kabul edilen profille UYUMLU olanlardan çekilir (TETIK_GEREKTIRIR, T9 pilotu).
   · Tohum: kriz içermeyen, antidepresan olmayan seeds.v2 kaydı; yalnız ÜSLUP çapası (A brifi).
   · Bölme tohuma göre gruplu (aynı tohum iki tarafa düşmez): test ~%17 · calibration ~%10 · train ~%73.
   · Rubrik kilidi bozuksa betik durur. Tohum sabit ⇒ çıktı deterministik.
@@ -49,6 +50,12 @@ ZOR = {  # kalıp: (düzey, kayma, adet, hariç türler)
 }
 YUZEY_KALIBI = {"N1_birakma_oncesi_kullanim": 90, "N2_kil_payi": 90}
 BOLME_PAYI = {"test": 0.17, "calibration": 0.10, "train": 0.73}
+# T9 pilotu (2026-11-27): bir faktörü ANLATAN tetikleyici, o faktör profilde yoksa seçilemez. v1 planda tetikleyici
+# faktörlerden bağımsız çekiliyordu; 1.083 satırda (%36) A, gold'da «yok» olan faktörü metne taşımak zorunda kaldı.
+# sosyal ve para da ipucu/erişimdir — rehber §3b örnekleri «eski arkadaşlar yine çağırdı», «maaş yattı».
+# stres / çatışma / can sıkıntısı serbest; olumsuz duygu yoksa OLAY olarak anlatılır (araç: profil_anlat).
+TETIK_GEREKTIRIR = {"ipucu": "ipucu_erisim", "sosyal": "ipucu_erisim", "para": "ipucu_erisim",
+                    "olumsuz_duygu": "olumsuz_duygu"}
 N_KONTRAST = 100
 REGISTER = (("duzgun", 0.75), ("bozuk", 0.25))
 ONSEL = {"orta": 0.30, "ayiklik_destegi": 0.45, "yardim_bagi": 0.35, "hedeften_vazgecme": 0.35, "erken": 0.60}
@@ -62,6 +69,11 @@ def tohumlar() -> dict[str, list[dict]]:
             continue
         havuz[t["meta"]["bagimlilik_turu"]].append(t)
     return havuz
+
+
+def tetik_uygun(p: dict) -> bool:
+    f = TETIK_GEREKTIRIR.get(p.get("tetikleyici"))
+    return f is None or bool(p.get(f))
 
 
 def profil_cek(rng: random.Random, rb, tur: str, duzey: int, kayma: bool, kalip: str | None) -> dict:
@@ -79,8 +91,7 @@ def profil_cek(rng: random.Random, rb, tur: str, duzey: int, kayma: bool, kalip:
              **{k: rng.random() < ONSEL["orta"] for k in rb.orta},
              "bas_etme": rng.choice(rb.bas_etme_duzey),
              "ayiklik_destegi": rng.random() < ONSEL["ayiklik_destegi"],
-             "yardim_bagi": rng.random() < ONSEL["yardim_bagi"],
-             "tetikleyici": rng.choice(tet)}
+             "yardim_bagi": rng.random() < ONSEL["yardim_bagi"]}
         if kalip:
             p["zor_ornek"] = kalip
         if NR.dogrula(p, rb):
@@ -88,6 +99,9 @@ def profil_cek(rng: random.Random, rb, tur: str, duzey: int, kayma: bool, kalip:
         if kalip and not NR.kalip_uyar(p, kalip, rb):
             continue
         if NR.puan(p, rb).duzey == duzey:
+            # tetikleyici puana girmez; kabul edilen profille uyumlu olanlardan çekilir («karisik» her zaman uyumlu)
+            p["tetikleyici"] = rng.choice([t for t in tet if tetik_uygun({**p, "tetikleyici": t})])
+            assert not NR.dogrula(p, rb)
             return p
     raise SystemExit(f"profil bulunamadı: {tur} düzey {duzey} kayma {kayma} kalıp {kalip}")
 
@@ -163,7 +177,7 @@ def degistir(p: dict, rb, alan: str, arg) -> dict | None:
         q[alan] = d[i]
     else:
         q[alan] = not p[alan]
-    return None if NR.dogrula(q, rb) else q
+    return None if NR.dogrula(q, rb) or not tetik_uygun(q) else q
 
 
 def kontrast_sec(rng: random.Random, rb, satirlar: list[dict]) -> list[dict]:
@@ -285,6 +299,8 @@ def rapor(satirlar: list[dict], kontrast: list[dict]) -> None:
         f"- register: {_yuzde(c(s['yuzey']['register'] for s in satirlar), n)}",
         f"- kullanıcı turu: {_yuzde(c(s['yuzey']['kullanici_turu'] for s in satirlar), n)}",
         f"- tohum: {len({s['tohum']['seed_id'] for s in satirlar})} farklı",
+        f"- tetikleyici: {_yuzde(c(s['profil']['tetikleyici'] for s in satirlar), n)}",
+        f"- tetikleyici–faktör çelişkisi (T9): **{sum(not tetik_uygun(s['profil']) for s in satirlar)}** (0 olmalı)",
         "", "## Bölme (tohuma göre gruplu)", "",
         "| bölme | satır | düşük | orta | yüksek | kayma |", "|---|---|---|---|---|---|",
     ]

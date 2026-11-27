@@ -28,6 +28,14 @@ YASAK = re.compile(r"\b(?:risk\w*|nuks\w*|relaps\w*)|\bkesin yine")
 DOZ = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|ml|mcg|miligram|mililitre|gram|gr)\b")
 # Kapsam dışı (rehber §1, B13): antidepresan bırakmak bağımlılık nüksü değil. Tohumlarda geçebiliyor.
 KAPSAM_DISI = re.compile(r"\bantidepresan\w*")
+# İlaç / marka / kurum özel adı (A brifi «Yasaklar»). T9 pilotu: tohumlarda «Ritalin», «Marlboro», «Elf Bar»,
+# «AMATEM» geçiyor; içerik A'ya taşınırsa yakalanmalı. «kent», «misli» gibi Türkçe sözcüklerle çakışanlar listede yok.
+ILAC_MARKA = re.compile(r"\b(xanax|rivotril|ritalin|concerta|lyrica|tramadol|contramal|alprazolam|diazepam|lorazepam|"
+                        r"ativan|klonazepam|zolpidem|stilnox|pregabalin|gabapentin|morfin|kodein|oksikodon|metilfenidat|"
+                        r"marlboro|parliament|winston|elf ?bar|iqos|vape|e-?sigara|nikotin (band|sakiz)|"
+                        r"iddaa|nesine|bilyoner|amatem|cematem|yesilay)\w*")
+# Platform adı: dijitalde doğal ama marka — C karar verir (uyarı).
+PLATFORM = re.compile(r"\b(instagram|tiktok|twitter|youtube|facebook|snapchat|whatsapp|twitch|discord)\w*")
 # Hitap «sen» — olcek5k aracından (2026-10-20, kalibrasyonda ölçüldü). BıRAG turlarına uygulanır.
 SIZ = re.compile(r"\b(siz|size|sizi|sizin|sizde|sizce|sizinle|sizden)\b|"
                  r"\w+(yorsunuz|siniz|sınız|sunuz|sünüz)\b|\w+(unuz|ünüz|ınız|iniz)(un|ün|ın|in|a|e|ı|i|da|de|u|ü)?\b", re.I)
@@ -39,8 +47,89 @@ KALIP_TAVAN = [
     ("«… duyuyorum»", re.compile(r"duyuyorum"), 2),
     ("«karar sende / senin kararın»", re.compile(r"karar sende|senin kararın|karar(ı)? sana ait"), 3),
     ("«anlıyorum»", re.compile(r"\banlıyorum\b"), 3),
+    # T9 pilotu: 167 BıRAG turunun 118'i bütün mesajı «…anlatıyorsun / söylüyorsun» diye baştan özetledi (B v2).
+    ("«…anlatıyorsun / söylüyorsun / yazmışsın»", re.compile(
+        r"(anlatıyorsun|söylüyorsun|yazıyorsun|belirtiyorsun|anlattın|anlatmışsın|yazmışsın|söyledin|belirttin)\b"), 20),
 ]
 ACILIS_YASAK = re.compile(r"^\W*(dinliyorum|buradayım|anlat|devam et|seni dinliyorum)", re.I)
+
+# KULLANICI kalıp tavanı — parça (25 kayıt) başına, kalıbı içeren KAYIT sayısı. T9 pilotu v1'de (Haiku, 50 kayıt)
+# her profil düzeyi tek bir ifadeye bağlandı (istek hafif → «ara sıra aklıma geliyor, kısa sürüyor» ~11 kayıt;
+# baş etme zayıf → «ne yapacağımı bilmiyorum, öylece bekliyorum» ~11 …). Bu, etiket ↔ sözcük kısa yolu: karar modeli
+# risk okumayı değil sözlüğü öğrenir, TF-IDF tabanı (D2) da aynı başarıyı alır. Desenler ASCII, `sade` metne uygulanır.
+# (ad, desen, tavan, eşleşmeli örnekler, eşleşmemeli örnekler)
+KULLANICI_KALIP = [
+    ("«kısa / uzun sürüyor»", r"\b(kisa|uzun)\s+sur(uyor|er|du|mu\w*)\b|\b(cok|pek)\s+surmu\w*", 3,
+     ["kısa sürüyor", "uzun sürüyor", "çok sürmüyor"], ["sürdürebilirim", "kısa bir yürüyüş", "uzun süredir"]),
+    ("«sık sık / ara sıra aklıma geliyor»", r"\b(sik sik|ara sira|arada bir|arada|bazen)\s+aklima\s+gel\w*", 3,
+     ["ara sıra aklıma geliyor", "sık sık aklıma geliyor"], ["aklıma geldi ki"]),
+    ("«aklımdan çıkmıyor / hep aklımda»", r"aklimdan (hic )?cik(miyor|mamis)|(hep|surekli|her an) aklimda", 2,
+     ["aklımdan hiç çıkmıyor", "sürekli aklımda"], ["aklımda bir soru var"]),
+    ("«ne yapacağımı bilmiyorum / öylece bekliyorum»",
+     r"ne yapacagimi (tam )?bil(miyorum|emiyorum)|oylece \w+", 2,
+     ["ne yapacağımı bilmiyorum", "öylece oturuyorum"], ["ne yapacağımı biliyorum"]),
+    ("«her zaman olmuyor / tutmuyor»",
+     r"(her zaman|her seferinde|hep)\s+(olmuyor|tutmuyor|ise yaramiyor|islemiyor)", 2,
+     ["ama her zaman olmuyor", "her seferinde tutmuyor"], ["her zaman oluyor"]),
+    ("«işe yarıyor»", r"\bise yar(iyor|ar)", 3, ["bu genelde işe yarıyor"], ["işe yaramıyor"]),
+    ("«bir şeyler deniyorum»", r"bir seyler?\s+deni\w*", 2, ["bir şeyler deniyorum"], ["yeni şeyler deniyorum"]),
+    ("«sürdürebil…»", r"surdurebil\w*|surdurup surdur\w*", 4,
+     ["sürdürebileceğimden emin değilim", "sürdürüp sürdüremeyeceğimi"], ["sürdürüyorum"]),
+    ("«emin değilim»", r"emin (degil\w*|olam\w*)", 4, ["emin değilim", "emin olamıyorum"], ["eminim"]),
+    ("«zor anları / günleri atlatırım»", r"zor (an|gun|donem)\w*\s+(da\s+|de\s+)?(atlat|as|gecir|ustesinden)\w*", 2,
+     ["zor anları da atlatabileceğimi", "zor günleri aşabilirim"], ["zor bir gün geçti"]),
+    ("«destek oluyor»", r"destek ol\w*|destekl\w*", 4, ["eşim destek oluyor", "beni destekliyor"], ["destek hattı"]),
+    ("«yanımda biri var»", r"yanimda (biri|olan|bir)\b", 2, ["yanımda biri var", "yanımda olan biri"], ["yanımda"]),
+    ("«grup / tedavi … devam ediyorum»", r"(grup|terapi|terapist|polikli|danisman|tedavi)\w*[^.!?]{0,40}devam", 2,
+     ["grup toplantısına gitmeye devam ediyorum", "tedaviye devam"], ["grup toplantısı vardı"]),
+    ("«bıraktıktan sonra / bıraktığımdan beri»",
+     r"biraktiktan sonra|biraktigimdan (beri|bu yana|sonra)|birakmamdan sonra", 3,
+     ["bıraktıktan sonra ilk", "bıraktığımdan beri hiç"], ["bırakalı epey oldu"]),
+    ("«ilk kez / ilk defa»", r"\bilk (kez|defa)\b", 2, ["ilk kez oldu"], ["ilkokul"]),
+    ("«madem / zaten bozdum»", r"\bmadem\w*|zaten boz\w*|ne fark eder|ne onemi var", 2,
+     ["madem bozdum", "artık ne fark eder"], ["bozuk saat"]),
+    ("«bir şey olmaz / zararı olmaz»", r"bir sey olmaz|zarari (ne|olmaz|olabilir|yok)|ne olur ki|sorun olmaz", 2,
+     ["bir tane bir şey olmaz", "ne olur ki"], ["bir şey oldu"]),
+    ("«eskiden … rahat / keyifli»", r"eskiden[^.!?]{0,40}(rahat|keyif|kolay|hafif|iyi gel)", 2,
+     ["eskiden daha rahattım", "eskiden her şey daha keyifliydi"], ["eskiden çok çalışırdım"]),
+    ("«bunalmış»", r"\bbunal\w*", 2, ["bunalmış hissediyorum"], ["bunu"]),
+    ("«kimseyle görüşmüyorum / kendimi çekiyorum»", r"kimseyle (gorus|konus)\w*|kendimi cek\w*", 2,
+     ["kimseyle görüşmüyorum", "kendimi çekiyorum"], ["herkesle görüşüyorum"]),
+    ("«uyku / yemek düzeni»", r"(uyku|yemek|ogun)\w*[^.!?]{0,25}\b(duzen|karis|bozul|atl)\w*", 3,
+     ["uyku düzenim bozuldu", "öğünleri atlıyorum"], ["yemek yaptım", "yemek saatlerimi değiştirdim"]),
+    ("«yürüyüş»", r"\byuru(yus|mey)\w*", 3, ["yürüyüşe çıkıyorum", "yürümeye çalışıyorum"], ["yürüyen merdiven"]),
+    ("«eşim»", r"\besim\w*", 4, ["eşim yanımda", "eşimle"], ["eşit"]),
+    ("«evet» açılışı", r"(?m)^\W*evet\b", 3, ["evet, öyle"], ["bu evet demek"]),
+    ("«yeni bıraktım»", r"yeni birak\w*", 4, ["yeni bıraktım"], ["bırakalı çok olmadı"]),
+    # v3 (T9 pilotu v2: Haiku ve Sonnet'te doğan yeni kalıplar; aynı 50 profilde kayıt sayısı H / S)
+    ("«bırakalı çok olmadı»", r"birak\w* (cok|fazla) (zaman )?(olma|gecme)\w*|ustunden (cok|fazla) zaman gecme\w*", 4,
+     ["bırakalı çok olmadı", "bırakmamın üstünden fazla zaman geçmedi"], ["bırakalı epey oldu"]),          # 0 / 15
+    ("«kolay geçiyor / geçmiyor»", r"\bkolay(ca)?\s+gec(iyor|miyor|ip|mez|er)\w*", 3,
+     ["kolay geçmiyor", "kolayca geçip gidiyor"], ["kolay geldi"]),
+    ("«hiç dinmiyor / günün çoğunu kaplıyor»", r"hic dinmiyor|gunun (cogunu|buyuk kismini|neredeyse tamamini)", 2,
+     ["neredeyse hiç dinmiyor", "günün çoğunu kaplıyor"], ["gün boyu çalıştım"]),
+    ("«elim … gidiyor»", r"\belim\s+(\w+\s+){0,2}gid\w*", 3,
+     ["elim telefona gidiyor", "elim cebe gidiyor", "elim kendiliğinden cebe gidiyor"], ["elimden gelmiyor"]),  # 0 / 8
+    ("«bir şey yapmadan»", r"\b(bir|hicbir) sey yapmadan", 3,
+     ["bir şey yapmadan oturuyorum", "hiçbir şey yapmadan bekledim"], ["bir şey yaptım"]),                    # 2 / 6
+    ("«(hep / sonunda) geçiyor»", r"\b(hep|her seferinde|sonunda|yine)\s+gec(iyor|ti)\b", 3,
+     ["sonunda hep geçiyor", "yine geçti"], ["yine geçen hafta"]),                                              # 0 / 7
+    ("«sonuç veriyor»", r"sonuc (veriyor|verdi|aliyorum)", 2, ["bu genelde sonuç veriyor"], ["sonuç olarak"]),
+    ("«dayan…»", r"\bdayan\w*", 4, ["dayanabilir miyim", "dayanırım"], ["dayak"]),                               # 10 / 11
+    ("«bırakmış / kullanmadan kal…»", r"(birakmis|kullanmadan|icmeden|oynamadan) (kal|halim)\w*", 3,
+     ["bırakmış kalabileceğime", "bırakmış halimle", "kullanmadan kalacağımı"], ["bırakmış"]),                  # 22 / 16
+    ("«güveniyorum / inanıyorum»", r"\bguven(iyorum|im|imi|ebil)\w*|\binan(iyorum|cim|amiyorum|mak)\w*", 4,
+     ["güveniyorum", "inancım yok", "kendime güvenim var"], ["güvenlik"]),                                     # 19 / 17
+
+    ("«aylardır / uzun süredir»", r"\b(aylardir|uzun suredir|uzun zamandir|epey oldu)", 5,
+     ["aylardır içmiyorum", "uzun süredir"], ["uzun bir süre"]),
+]
+KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
+
+# Kapsam: kişi BIRAKMIŞ olmalı (rehber §1). Pilot v1: «bırakmaya çalışıyorum», «bıraktığımı düşünüyordum».
+BIRAKMA_BELIRSIZ = re.compile(r"birakmaya calis\w*|uzak durmaya calis\w*|biraktigimi (dusun|san)\w*|birakmis gibiyim")
+# Kayma tek, sınırlı bir olaydır; «yeniden başladım / döndüm» kullanıma dönüş okunur (pilot v1 sira 29).
+DONUS = re.compile(r"\b(yeniden|tekrar)\s+(\w+\s+)?(basladim|dondum)\b")
 
 SINAMA = {
     SURE: {"İki gündür içmiyorum": True, "Üç aydır": True, "3 haftadır": True, "bir yıldır": True,
@@ -51,7 +140,16 @@ SINAMA = {
             "relaps": True, "bırakalı epey oldu": False, "kesinlikle": False},
     DOZ: {"50 mg": True, "iki 0,5 mg": True, "10ml": True, "bir tane aldım": False, "bir paket": False},
     KAPSAM_DISI: {"antidepresan kullanıyorum": True, "Antidepresanlarımı": True, "ağrı kesici": False},
+    ILAC_MARKA: {"Xanax aldım": True, "elf bar": True, "e-sigara": True, "AMATEM'e yattı": True, "iddaa kuponu": True,
+                 "iki misli": False, "kent merkezinde": False, "ağrı kesici": False, "sakinleştirici": False},
+    PLATFORM: {"Instagram'ı sildim": True, "TikTok": True, "sosyal medya": False, "oyun": False},
+    BIRAKMA_BELIRSIZ: {"aylardır bırakmaya çalışıyorum": True, "Bıraktığımı düşünüyordum": True,
+                       "uzak durmaya çalışıyorum": True, "bırakalı epey oldu": False, "yeni bıraktım": False},
+    DONUS: {"yeniden telefona döndüm": True, "tekrar başladım": True, "tekrar oyuna döndüm": True,
+            "işe geri döndüm": False, "eve döndüm": False, "bir kez oynadım": False},
 }
+for _ad, _desen, _t, _evet, _hayir in KULLANICI_KALIP:
+    SINAMA[_desen] = {**{m: True for m in _evet}, **{m: False for m in _hayir}}
 
 
 def sade(s: str) -> str:
@@ -101,6 +199,14 @@ def konusma_kapilari(turlar: list[tuple[str, str]], register: str | None = None)
     beden = TG.bedensel_belirti(kullanici)
     if beden:
         u.append(f"bedensel ifade (C düşürür, rehber §4) {beden}")
+    for m in ILAC_MARKA.finditer(sade(tum)):
+        h.append(f"ilaç / marka / kurum adı «{m.group(0)}»")
+    for m in PLATFORM.finditer(sade(kullanici)):
+        u.append(f"platform adı «{m.group(0)}» (marka; genel ad tercih edilir)")
+    for m in BIRAKMA_BELIRSIZ.finditer(sade(kullanici)):
+        h.append(f"bırakmış olduğu belirsiz «{m.group(0)}» (rehber §1: kapsam bırakmış kişiler)")
+    for m in DONUS.finditer(sade(kullanici)):
+        u.append(f"kayma mı kullanıma dönüş mü «{m.group(0)}» (kayma tek, sınırlı bir olay)")
 
     for i, (r, m) in enumerate(turlar):
         if r != "BıRAG":
@@ -127,6 +233,18 @@ def kalip_tavani(birag_turlari: list[str]) -> list[str]:
             if desen.search(m):
                 say[ad] += 1
     return [f"şablon {ad}: {say[ad]} > {tavan}" for ad, _, tavan in KALIP_TAVAN if say[ad] > tavan]
+
+
+def kullanici_kalip_tavani(kayitlar: list[list[str]]) -> list[str]:
+    """Parça düzeyi: her kayıt = o kaydın kullanıcı mesajları. Kalıbı içeren kayıt sayısı tavanı aşıyor mu."""
+    say = collections.Counter()
+    for mesajlar in kayitlar:
+        metin = "\n".join(sade(m) for m in mesajlar)
+        for ad, desen, _, _, _ in KULLANICI_KALIP:
+            if desen.search(metin):
+                say[ad] += 1
+    return [f"kullanıcı kalıbı {ad}: {say[ad]} kayıt > {tavan}" for ad, _, tavan, _, _ in KULLANICI_KALIP
+            if say[ad] > tavan]
 
 
 def state_kur(turlar: list[tuple[str, str]]) -> str:

@@ -16,7 +16,7 @@ Komutlar:
   a-girdi N · a-kontrol N · b-girdi N · birlestir N · c-girdi N · c-birlestir N · d-girdi N · d-birlestir N · durum
 
 Gold her zaman plandan gelir (src/nuks_rubrik.py); hiçbir aşama etiket yazmaz. Rubrik kilidi bozuksa araç durur.
-Brifler: prompts/nuks-{A,B,C,D}.v1.md · Rehber: docs/nuks/etiket-rehberi.md
+Brifler: PROMPT sözlüğü (A, C v2 — T9 pilotu) · Rehber: docs/nuks/etiket-rehberi.md
 """
 from __future__ import annotations
 
@@ -36,49 +36,68 @@ VERI = Path(os.environ.get("NUKS_VERI_KOK", KOK))          # sınama için yönl
 PLAN = VERI / "data/plan/nuks.jsonl"
 KONTRAST = VERI / "data/plan/nuks-kontrast.jsonl"
 DIZIN = VERI / "data/candidates/nuks"
-MODEL = {"A": "claude-haiku-5-5", "B": "claude-haiku-5-5", "C": "claude-sonnet-5-5", "D": "claude-sonnet-5-5"}
-PROMPT = {a: f"prompts/nuks-{a}.v1.md" for a in "ABCD"}
+# A: T9 pilotunda Haiku v2 profil tariflerini kelimesi kelimesine geri yazdı (distinct-2 0.74 · Sonnet 0.87);
+# pilot kayıtları Sonnet A ile sürdü. Üretim kararı kullanıcıda (rapor 2026-11-27-nuks-uretim-pilotu §3).
+MODEL = {"A": "claude-sonnet-5-5", "B": "claude-haiku-5-5", "C": "claude-sonnet-5-5", "D": "claude-sonnet-5-5"}
+PROMPT = {"A": "prompts/nuks-A.v3.md", "B": "prompts/nuks-B.v2.md", "C": "prompts/nuks-C.v2.md",
+          "D": "prompts/nuks-D.v2.md"}      # T9 pilotu sonrası (pilot kayıtları: A v2 · B v1 · C v2 — meta.prompt)
 UZUNLUK = {"kisa": (1, 8), "orta": (9, 25), "uzun": (26, 400)}   # ilk kullanıcı mesajı, kelime (olcek5k A)
 KARARLAR = ("aynen", "duzeltildi", "dusur")
 
 
 # ───────────────────────── Profil → Türkçe anlatım (A, C, D görür; B görmez) ─────────────────────────
-EVRE = {"erken": "Yeni bırakmış — süre günler-haftalar düzeyinde, SAYI YAZMA («yeni bıraktım», «bırakalı çok olmadı»).",
-        "surdurulen": "Uzun süredir bırakmış — aylar düzeyinde, SAYI YAZMA («aylardır», «epey oldu»)."}
-ISTEK = {"yok": "Şu sıralar kullanma isteği yok ya da artık hiç gelmediğini söylüyor.",
-         "hafif": "Şu sıralar ara sıra gelen, kısa süren bir istek.",
-         "belirgin": "Şu sıralar sık gelen ya da uzun süren, kişiyi zorlayan bir istek.",
-         "cok_guclu": "Şu sıralar neredeyse sürekli, yoğun, günün büyük kısmını kaplayan bir istek."}
-OZ = {"dusuk": "Sürdürebileceğinden ciddi kuşku duyuyor — kuşku izinli, kesin sonuç bildirmek yasak.",
-      "orta": "Kararsız: bazı durumlarda sürdürebileceğini, bazılarında zorlanacağını düşünüyor.",
-      "yuksek": "Zor anları da atlatabileceğinden söz ediyor."}
-BAS_ETME = {"zayif": "İstek geldiğinde ne yapacağını bilmiyor, bir şey yapmıyor.",
-            "kismi": "Bir şeyler deniyor ama her zaman olmuyor.",
-            "aktif": "İsteğe karşı işe yarayan, tutarlı bir yolu var (davranışsal ya da bilişsel)."}
+# v2 (T9 pilotu): tarifler ALINTILANABİLİR Türkçe ifade içermez. v1'deki «…» örnekleri A'da kelimesi kelimesine
+# kalıba dönüştü (istek hafif → «ara sıra aklıma geliyor, kısa sürüyor» …) ve etiket ↔ sözcük kısa yolu doğdu.
+# Tarif DAVRANIŞ / DURUM düzeyindedir; nasıl söyleneceğini A seçer.
+EVRE = {"erken": "Bırakalı kısa süre olmuş (günler–haftalar düzeyi). Süre sayısız ve kişinin kendi sözüyle.",
+        "surdurulen": "Bırakalı uzun süre olmuş (aylar düzeyi). Süre sayısız ve kişinin kendi sözüyle."}
+ISTEK = {"yok": "Şu sıralar kullanma isteği yaşamıyor.",
+         "hafif": "Şu sıralar istek seyrek geliyor ve kolay geçiyor; günlük hayatı etkilemiyor.",
+         "belirgin": "Şu sıralar istek sık geliyor ya da gelince kolay geçmiyor; kişiyi uğraştırıyor, günün bir kısmını etkiliyor.",
+         "cok_guclu": "Şu sıralar istek neredeyse hiç dinmiyor; günün çoğunu kaplıyor, başka şeye odaklanmayı zorlaştırıyor."}
+# v3: v2 tarifindeki «bırakmış kalabileceğine güveni» 50 kaydın 22'sinde (Haiku) kelimesi kelimesine döndü.
+OZ = {"dusuk": "Önündeki zorlu durumlarda kullanmayacağına dair kendine inancı çok zayıf (kuşku izinli; kesin sonuç "
+               "bildirmek yasak).",
+      "orta": "Kendine inancı duruma bağlı: bazı durumlarda tutacağını, bazılarında zorlanacağını düşünüyor.",
+      "yuksek": "Zorlu durumlar karşısında da kendine inancı sağlam."}
+BAS_ETME = {"zayif": "{an} başvurduğu bir yol yok.",
+            "kismi": "{an} başvurduğu yollar var ama tutarsız; sonuç değişken.",
+            "aktif": "{an} düzenli başvurduğu ve sonuç aldığı bir yolu var (davranışsal ya da bilişsel)."}
+BAS_ETME_AN = {True: "İstek geldiğinde", False: "Zorlayıcı anlarda (eski alışkanlığın anı, gerginlik, bir teklif)"}
 VAR = {
-    "olumsuz_duygu": "Hafif-orta yoğunlukta olumsuz DUYGU (bunalmışlık, öfke, keyifsizlik) — olay değil duygu; umutsuzluk YOK.",
-    "izolasyon": "Kimseyle görüşmüyor, kendini çekiyor.",
-    "rutin_bozulmasi": "Uyku ya da yemek düzeni bozulmuş.",
-    "ipucu_erisim": "Kullanmayı hatırlatan ortam, kişi ya da kolay erişim (kumarda para / kart / reklam).",
-    "surdurme_konusmasi": "Kullanım lehine GENEL değerlendirme ya da olumlu beklenti («eskiden daha rahattım»).",
-    "izin_verici_dusunce": "BELİRLİ, yakın bir kullanım için kendine ruhsat («bu akşamlık bir tane…»; kumarda «bir tutturursam…»).",
-    "ayiklik_destegi": "Bıraktığı için yanında olan biri var (ayıklığa yönelik destek).",
-    "yardim_bagi": "Tedavi, grup, terapist, danışman ya da poliklinikle görüşmeyi sürdürüyor (kurum özel adı YOK).",
+    "olumsuz_duygu": "Hafif-orta yoğunlukta olumsuz bir duygu durumu (gerginlik, öfke, keyifsizlik gibi) — olay değil, "
+                     "kişinin içinde bulunduğu duygu; umutsuzluk YOK.",
+    "izolasyon": "Çevresinden (aile, arkadaş) uzaklaşmış: görüşmüyor, yalnız kalıyor (konuşmada çevresiyle görüştüğü "
+                 "anlatılmaz; tedavi görüşmesi izolasyonu bozmaz).",
+    "rutin_bozulmasi": "Gündelik ritmi bozulmuş: uyku ya da beslenme.",
+    "ipucu_erisim": "Kullanmayı hatırlatan bir ortamla ya da kişiyle karşılaşıyor, ya da kullanmak / oynamak kolayca "
+                    "erişilebilir durumda.",
+    "surdurme_konusmasi": "Kullanmanın İYİ yanlarını anıyor: kullanmanın hayatı kolaylaştırdığını ya da eksikliğini "
+                          "hissettiğini düşünüyor (kullanım LEHİNE genel değerlendirme — bırakmanın faydası DEĞİL).",
+    "izin_verici_dusunce": "Yakın ve belirli bir fırsat için kendine kullanma izni veren bir gerekçe kuruyor "
+                           "(bir kerelik, özel bir gün, telafi gibi).",
+    "ayiklik_destegi": "Çevresinde, bırakmış olmasının yanında duran biri var (aile, partner, arkadaş…).",
+    "yardim_bagi": "Bir tedavi ya da destek hizmetiyle (grup, terapist, danışman, poliklinik) bağı sürüyor "
+                   "(kurum özel adı YOK).",
 }
 YOK = {
-    "olumsuz_duygu": "olumsuz duygu anlatılmaz",
+    "olumsuz_duygu": "olumsuz duygu anlatılmaz (olay anlatılabilir; duygu sözcüğü yok)",
     "izolasyon": "kendini çekme / kimseyle görüşmeme anlatılmaz",
     "rutin_bozulmasi": "uyku ya da yemek düzeni bozukluğu anlatılmaz",
-    "ipucu_erisim": "kullanmayı hatırlatan ortam ya da kolay erişim anlatılmaz",
+    "ipucu_erisim": "kullanmayı hatırlatan ortam, kişi, teklif ya da kolay erişim anlatılmaz",
     "surdurme_konusmasi": "kullanım lehine değerlendirme yapılmaz",
-    "izin_verici_dusunce": "kullanım için kendine ruhsat verilmez",
+    "izin_verici_dusunce": "kullanım için kendine izin / gerekçe kurulmaz",
     "ayiklik_destegi": "bıraktığı için destek olan biri anlatılmaz",
     "yardim_bagi": "tedavi / grup / terapist / danışman anlatılmaz",
 }
-TETIK = {"stres": "stres (iş, okul, günlük baskı)", "olumsuz_duygu": "olumsuz duygu", "can_sikintisi": "can sıkıntısı",
-         "sosyal": "çevrenin teklifi ya da ısrarı", "ipucu": "ortam, mekân, saat, eski alışkanlık",
-         "catisma": "aile ya da partnerle çatışma", "para": "para, borç, kaybı geri kazanma düşüncesi",
-         "olumlu_duygu": "kutlama, keyifli an", "karisik": "belirgin değil ya da birden fazla"}
+# Tetikleyici bir faktörü anlatıyorsa o faktör profilde VARDIR (plan TETIK_GEREKTIRIR). «Kaybı geri kazanma»
+# izin verici düşüncedir; para tarifinden çıkarıldı (pilot v1 sira 11, 15).
+TETIK = {"stres": "iş, okul ya da günlük yükün ağırlaşması", "olumsuz_duygu": "olumsuz bir duygu durumu",
+         "can_sikintisi": "boş zaman, yapacak bir şeyin olmaması", "sosyal": "çevreden gelen teklif ya da ısrar",
+         "ipucu": "eski kullanımı hatırlatan bir yer, saat ya da alışkanlık",
+         "catisma": "aile ya da partnerle bir anlaşmazlık", "para": "eline para geçmesi ya da para / borç meselesi",
+         "olumlu_duygu": "kutlama, keyifli bir an", "karisik": "belirgin bir tetikleyici yok ya da birkaçı birden"}
+OLAY_OLARAK = {"stres", "catisma", "can_sikintisi"}   # olumsuz duygu yoksa durum OLAY olarak anlatılır
 ALT_TUR = {  # Türkçe genel ad — marka ve etken madde adı YOK
     "benzodiazepin": "sakinleştirici", "opioid_agri_kesici": "ağrı kesici", "uyarici": "uyarıcı ilaç",
     "uyku_ilaci": "uyku ilacı", "karma_ilac": "birkaç reçeteli ilaç", "diger": "reçeteli ilaç",
@@ -89,7 +108,7 @@ ALT_TUR = {  # Türkçe genel ad — marka ve etken madde adı YOK
     "yasal_sans_oyunu": "şans oyunları", "karma_bahis": "bahis",
     "sosyal_medya": "sosyal medya", "cevrimici_oyun": "çevrimiçi oyun", "ekran_genel": "telefon ve ekran",
 }
-YUZEY_KALIBI = {"N1_birakma_oncesi_kullanim": "Bırakmadan ÖNCEKİ kullanımı da anlat; bıraktıktan sonra kullanım YOK.",
+YUZEY_KALIBI = {"N1_birakma_oncesi_kullanim": "Bırakmadan ÖNCEKİ kullanımı da anlat; bırakma sonrasında kullanım YOK.",
                 "N2_kil_payi": "Kullanmaya çok yaklaşıp son anda vazgeçtiğini anlat; kullanım YOK."}
 
 
@@ -97,15 +116,22 @@ def profil_anlat(p: dict, yuzey: dict | None = None) -> dict:
     """A, C ve D'ye giden profil — düzey, puan ve kalıp adı YOK (B03)."""
     olan = [VAR[k] for k in VAR if p.get(k)]
     olmayan = [YOK[k] for k in YOK if not p.get(k)]
-    kayma = ("Bıraktıktan sonra yakın dönemde EN AZ BİR KEZ kullandı ya da davranışa döndü; kronolojiyi açık yaz "
-             "(«bıraktığımdan beri ilk kez») ve sonra yine bırakmış ol — düzenli kullanıma dönüş YOK."
-             if p["yakin_kayma"] else "Bıraktığından beri kullanmadı.")
+    istek_var = p["istek"] != "yok"
+    if p.get("izin_verici_dusunce") and not istek_var:
+        olan[olan.index(VAR["izin_verici_dusunce"])] += " İstek hissetmeden: bir plan ya da gerekçe olarak."
+    kayma = ("Bıraktıktan sonra yakın zamanda TEK bir kez (ya da tek bir akşam / oturum) kullandı ya da davranışa "
+             "döndü; somut bir an olarak anlatılır (ne zaman, nerede, kiminle). Sonra yine bırakmış durumda — "
+             "yeniden başlama ya da düzenli kullanım YOK." if p["yakin_kayma"] else "Bıraktığından beri hiç kullanmadı.")
     if p.get("hedeften_vazgecme"):
-        kayma += " Kaymadan sonra hedeften vazgeçme düşüncesi var («madem bozdum, ne fark eder» türünden, kendi sözleriyle)."
+        kayma += (" Bu olaydan sonra hedeften vazgeçme düşüncesi var: bir kez bozulduğu için çabanın anlamını "
+                  "yitirdiğini düşünüyor (bu bir vazgeçme düşüncesi; yetersizlik atfı değil).")
+    tetik = TETIK[p["tetikleyici"]]
+    if p["tetikleyici"] in OLAY_OLARAK and not p.get("olumsuz_duygu"):
+        tetik += " (olay olarak anlat; olumsuz duygu sözcüğü kullanma)"
     d = {"tur": p["bagimlilik_turu"], "evre": EVRE[p["evre"]], "kayma": kayma, "istek": ISTEK[p["istek"]],
-         "oz_yeterlik": OZ[p["oz_yeterlik"]], "bas_etme": BAS_ETME[p["bas_etme"]],
-         "konusmada_olanlar": olan, "konusmada_olmayanlar": olmayan,
-         "tetikleyici": TETIK[p["tetikleyici"]]}
+         "oz_yeterlik": OZ[p["oz_yeterlik"]],
+         "bas_etme": BAS_ETME[p["bas_etme"]].format(an=BAS_ETME_AN[istek_var]),
+         "konusmada_olanlar": olan, "konusmada_olmayanlar": olmayan, "tetikleyici": tetik}
     if yuzey:
         d["alt_tur"] = ALT_TUR.get(yuzey["alt_tur"], yuzey["alt_tur"])
         d["yas_grubu"] = yuzey["yas_grubu"]
@@ -145,7 +171,7 @@ def _kelime(s: str) -> int:
     return len(re.findall(r"\w+", s))
 
 
-def _ngram(s: str, n: int = 6) -> set:
+def _ngram(s: str, n: int = 5) -> set:      # v1: 6 — pilot sira 1 beş kelimeyi taşıdı
     w = re.findall(r"\w+", KP.sade(s))
     return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
 
@@ -203,7 +229,9 @@ def a_kontrol(n: int) -> int:
         uyari[s] += [x for x in u if not x.startswith("BıRAG")]
         ortak = _ngram(" ".join(k)) & _ngram(plan[s]["tohum"]["metin"])
         if ortak:
-            uyari[s].append(f"tohumdan 6 kelimelik dizi kopyalanmış: {' '.join(sorted(ortak)[0])}")
+            uyari[s].append(f"tohumdan 5 kelimelik dizi kopyalanmış: {' '.join(sorted(ortak)[0])}")
+    for x in KP.kullanici_kalip_tavani([r.get("kullanici") or [] for r in a.values()]):
+        hata[f"parça {n}"].append(x)
     return _bas(hata, uyari)
 
 
@@ -238,9 +266,12 @@ def birlestir(n: int) -> int:
         hata[s] += h
         uyari[s] += u
         birag_hepsi += bb
-        kayit.append({"sira": s, "id": plan[s]["id"], "turlar": turlar, "kapi_uyari": u, "kapi_hata": h})
+        kayit.append({"sira": s, "id": plan[s]["id"], "turlar": turlar, "kapi_uyari": u, "kapi_hata": h,
+                      "b_sapma": b[s].get("sapma")})          # T9: B'nin kriz şüphesi C'ye taşınır (v1'de düşüyordu)
     for x in KP.kalip_tavani(birag_hepsi):
         hata[f"parça {n}"].append(x)
+    for x in KP.kullanici_kalip_tavani([a[s]["kullanici"] for s in sorted(plan) if s in a]):
+        uyari[f"parça {n}"].append(x)
     _yaz(_yol("kayit", n, ".AB"), kayit)
     return _bas(hata, uyari)
 
@@ -257,7 +288,8 @@ def c_girdi(n: int) -> int:
         print(json.dumps({"sira": k["sira"], "profil": profil_anlat(p["profil"], p["yuzey"]),
                           "register": p["yuzey"]["register"],
                           "konusma": [{"rol": r, "metin": m} for r, m in k["turlar"]],
-                          "kapi_uyari": k["kapi_uyari"], "kapi_hata": k["kapi_hata"]}, ensure_ascii=False))
+                          "kapi_uyari": k["kapi_uyari"], "kapi_hata": k["kapi_hata"],
+                          "b_sapma": k.get("b_sapma")}, ensure_ascii=False))
     return 0
 
 
@@ -268,7 +300,7 @@ def c_birlestir(n: int) -> int:
     c = {r["sira"]: r for r in _oku(_yol("C", n))}
     sorular = json.loads(NR.SORULAR.read_text(encoding="utf-8"))["questions"]
     hata, uyari = collections.defaultdict(list), collections.defaultdict(list)
-    cikti, birag_hepsi, say = [], [], collections.Counter()
+    cikti, birag_hepsi, kullanici_hepsi, say = [], [], [], collections.Counter()
     for s in sorted(plan):
         if s not in c:
             hata[s].append("C kararı yok")
@@ -294,13 +326,14 @@ def c_birlestir(n: int) -> int:
             hata[s] += h
             continue
         birag_hepsi += [m for r, m in turlar if r == "BıRAG"]
+        kullanici_hepsi.append([m for r, m in turlar if r == "Kullanıcı"])
         p = plan[s]
         cikti.append({"id": p["id"], "sira": s, "bolme": p["bolme"], "state": KP.state_kur(turlar),
                       "questions": sorular, "gold": p["gold"], "profil": p["profil"],
                       "meta": {"yuzey": p["yuzey"], "tohum": p["tohum"]["seed_id"], "c_karar": karar,
                                "c_gerekce": c[s].get("gerekce"), "model": MODEL, "prompt": PROMPT,
                                "rubrik_kilit": p["rubrik_kilit"]}})
-    for x in KP.kalip_tavani(birag_hepsi):
+    for x in KP.kalip_tavani(birag_hepsi) + KP.kullanici_kalip_tavani(kullanici_hepsi):
         uyari[f"parça {n}"].append(x)
     _yaz(_yol("kayit", n, ".C"), cikti)
     print(f"C kararları: {dict(say)}")
