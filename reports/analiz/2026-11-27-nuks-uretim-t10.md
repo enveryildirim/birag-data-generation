@@ -182,3 +182,14 @@ süre» ifadesini tanıyor (A parça 16, 392). Öz-sınama «bir kereliğine» (
 iki parça, B ajanı dört parça işler; gruplar 8 parça. İlk gruptaki C düzeltme oranı izlenir.
 
 Kapılar: 58 desen import'ta kendini sınıyor (48 kullanıcı kalıbı).
+
+## Grup 5 — parça 17–24 (yeni düzen: A / C ajanı 2 parça, B ajanı 4 parça)
+
+C: 17 · 14 · 14 · 12 · 13 · 6 · 8 · 13 · 12 düzeltildi (parça 17–24 sırasıyla) → **108 aynen · 92 düzeltildi · 0 düşür
+(%46)**. Grup 3'ün %30'u ve grup 4'ün yankı hariç %36'sının üstünde; iki parçalık ajanların payı ayrıştırılamıyor
+(C istemine aynı grupta yeni kurallar da eklendi). Tekrarlayan sınıflar: istek düzeyi («gün boyu» → çok güçlü
+okunuyor), öz-yeterlik düşük ↔ orta («bilmiyorum / emin değilim»), bırakmaya bağlanmayan destek, profilde olmayan
+duygu sözcüğü, BıRAG dilbilgisi (B 17–20'de belirgin). Parça 25+: istek «belirgin» ve öz-yeterlik «düşük / orta»
+tariflerine yazar notu. Evre algılayıcısı «…dan beri», «geçen hafta / ay», «ay başı / sonu», «bayram» ifadelerini
+tanıyor (yalnız yanlış uyarıyı kaldırır; grup 5 sırasında uygulandı). Bir pencereye 8 parçanın A'sı + 8 parçanın
+B ve C'si sığdı (limit A ajanlarını yarıda kesti, SendMessage ile sürdürüldü).

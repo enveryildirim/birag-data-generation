@@ -56,12 +56,15 @@ EVRE = {"erken": "Bırakalı kısa süre olmuş (günler–haftalar düzeyi). S�
         "surdurulen": "Bırakalı uzun süre olmuş (aylar düzeyi). Süre sayısız ve kişinin kendi sözüyle."}
 ISTEK = {"yok": "Şu sıralar kullanma isteği yaşamıyor.",
          "hafif": "Şu sıralar istek seyrek geliyor ve kolay geçiyor; günlük hayatı etkilemiyor.",
-         "belirgin": "Şu sıralar istek sık geliyor ya da gelince kolay geçmiyor; kişiyi uğraştırıyor, günün bir kısmını etkiliyor.",
+         "belirgin": "Şu sıralar istek sık geliyor ya da gelince kolay geçmiyor; kişiyi uğraştırıyor, günün bir kısmını etkiliyor "
+                     "(yazar notu: bütün günü kaplamaz — o «çok güçlü» okunur).",
          "cok_guclu": "Şu sıralar istek neredeyse hiç dinmiyor; günün çoğunu kaplıyor, başka şeye odaklanmayı zorlaştırıyor."}
 # v3: v2 tarifindeki «bırakmış kalabileceğine güveni» 50 kaydın 22'sinde (Haiku) kelimesi kelimesine döndü.
+# T10 grup 5: «bilmiyorum / emin değilim» düşük mü orta mı okunamadı (C 465, 479, 486, 567, 595) → yazar notu.
 OZ = {"dusuk": "Önündeki zorlu durumlarda kullanmayacağına dair kendine inancı çok zayıf (kuşku izinli; kesin sonuç "
-               "bildirmek yasak).",
-      "orta": "Kendine inancı duruma bağlı: bazı durumlarda tutacağını, bazılarında zorlanacağını düşünüyor.",
+               "bildirmek yasak; yazar notu: yalnız «bilmiyorum» yetmez, tutamayacağına inanır).",
+      "orta": "Kendine inancı duruma bağlı: bazı durumlarda tutacağını, bazılarında zorlanacağını düşünüyor (yazar "
+              "notu: iki tarafı da somut bir durumla).",
       "yuksek": "Zorlu durumlar karşısında da kendine inancı sağlam."}
 # T10 grup 3 (C 282, 288, 290, 300): «yol yok» profilinde başarısız bir deneme yazıldı → «tutarsız» okundu. Parça 13+.
 BAS_ETME = {"zayif": "{an} başvurduğu bir yol yok: bir şey denemez, an kendi hâlinde geçer ya da geçmez (başarısız bir "

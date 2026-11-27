@@ -156,7 +156,7 @@ KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_
 EVRE_IFADE = re.compile(r"\b(yeni|henuz|taze|ilk (gun|hafta|ay)\w*|birakal\w*|birakmam\w* (ustunden|uzerinden)|aylar\w*|"
                         r"uzun (sure|zaman)\w*|epey\w*|(yaz|kis|bahar|guz|sonbahar|ilkbahar)\w*\s*(beri|bu yana)|"
                         r"(yaz|kis|bahar|guz|sonbahar|ilkbahar)(dan|den|tan|ten)\b|gecen (yaz|kis|bahar|guz|sonbahar|yil)\w*|"
-                        r"mevsim\w*|cok olmadi|cok oldu|fazla zaman|haftalar\w*|gunler\w*|cok zaman|kisa (bir )?(sure|zaman))")
+                        r"mevsim\w*|cok olmadi|cok oldu|fazla zaman|haftalar\w*|gunler\w*|cok zaman|kisa (bir )?(sure|zaman)|\w+(dan|den|tan|ten) (beri|bu yana)|gecen (hafta|ay|yil)\w*|\b(ay|hafta|yil)(in)? (basi|sonu)\w*|\bbayram\w*)")
 # Kapsam: kişi BIRAKMIŞ olmalı (rehber §1). Pilot v1: «bırakmaya çalışıyorum», «bıraktığımı düşünüyordum».
 BIRAKMA_BELIRSIZ = re.compile(r"birakmaya calis\w*|uzak durmaya calis\w*|biraktigimi (dusun|san)\w*|birakmis gibiyim")
 # Kayma tek, sınırlı bir olaydır; «yeniden başladım / döndüm» kullanıma dönüş okunur (pilot v1 sira 29).
@@ -179,7 +179,7 @@ SINAMA = {
                  "iki misli": False, "kent merkezinde": False, "ağrı kesici": False, "sakinleştirici": False},
     PLATFORM: {"Instagram'ı sildim": True, "TikTok": True, "sosyal medya": False, "oyun": False},
     EVRE_IFADE: {"yeni bıraktım": True, "bırakalı epey oldu": True, "geçen kıştan beri içmiyorum": True,
-                 "ilk haftalarımdayım": True, "kıştan beri": True, "bırakalı kısa bir süre oldu": True, "bıraktım": False, "oynamıyorum": False},
+                 "ilk haftalarımdayım": True, "kıştan beri": True, "bırakalı kısa bir süre oldu": True, "pazartesiden beri içmiyorum": True, "geçen hafta bıraktım": True, "ay başında bıraktım": True, "bıraktım": False, "oynamıyorum": False},
     BIRAKMA_BELIRSIZ: {"aylardır bırakmaya çalışıyorum": True, "Bıraktığımı düşünüyordum": True,
                        "uzak durmaya çalışıyorum": True, "bırakalı epey oldu": False, "yeni bıraktım": False},
     DONUS: {"yeniden telefona döndüm": True, "tekrar başladım": True, "tekrar oyuna döndüm": True,
