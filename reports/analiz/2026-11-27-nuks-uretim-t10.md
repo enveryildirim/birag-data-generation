@@ -150,3 +150,35 @@ yenilerini gördü — baş etme «yol yok» / «aktif» tutarsızlığı ve bı
 193, 195, 200); (2) yeniden yazılan B'de dilbilgisi 6 kayıt (178, 180, 184, 188, 199; BıRAG ağzında 1. tekil «içim»).
 Sonraki B istemlerine dilbilgisi örnekleri eklendi. Kalan tek uyarı «ilk günler / haftalar» 13 > 5 (tavan A 8'den
 sonra eklendi; C'ye bu yüzden düzeltmemesi söylendi).
+
+## Grup 4 — parça 13–16 (A v5 · B v4 · C v4; grup 3 sonrası tarif / tavan değişiklikleri)
+
+| parça | C aynen · düzeltildi · düşür | yalnız tarif yankısı |
+|---|---|---|
+| 13 | 12 · 13 · 0 | 5 |
+| 14 | 11 · 14 · 0 | 3 |
+| 15 | 12 · 13 · 0 | 3 (+7 başka gerekçeyle birlikte) |
+| 16 | 14 · 11 · 0 | 4 |
+| **toplam** | **49 · 51 · 0 (%51; yalnız yankı düzeltmeleri hariç ≈ %36)** | 15 |
+
+**Orkestratörün hatası — tarif yankısı.** Grup 3 sonrası destek tarifine eklenen «bıraktığını biliyor ve bunun için
+yanında duruyor» A'da «bıraktığımı bildiği için / biliyor» kalıbına döndü: parça 1–12'de 0, 13–15'te destekli
+kayıtların 7/7 · 5/11 · 11/13'ü. T9'daki «Haiku tarifi yankılar» bulgusu Sonnet'te de var: tarifte alıntılanabilir
+bir yan cümle kalıba dönüşür. A ve B yazıldıktan sonra fark edildi; C'ye parça başına en çok 2 kayıt bırakıp
+kalanını somut bir destek davranışıyla göstermesi söylendi (C sonrası her parçada 2). B'nin tekrarladığı turlar
+da uyduruldu.
+
+**Diğer düzeltmeler:** istek düzeyi (gün boyu / bütün gün → çok güçlü okunuyor), aktif baş etmenin sonucu, baş etme
+anı örneğindeki «gerginlik»in olumsuz duygu yokken duygu sözcüğü yasağıyla çelişmesi (326, 338), izolasyonla
+çelişen tören sahnesi (307), BıRAG dilbilgisi.
+
+**Parça 17+ (v5c, araç ve kapılar; brif sürümleri aynı):** destek tarifi davranışla («desteği bırakmaya yönelik
+bir davranışta görünür»), izin verici tarifinden «bir kerelik» çıktı (parça 5'te 8/8 yankı) · baş etme anı
+örnekleri profille çelişmez (duygu yoksa «gerginlik», ipucu yoksa «teklif» yok) · tavanlar: «bıraktığımı bildiği
+için» 2, «bir kerelik» 4, «beni (hep) toparlıyor / düzene sokuyor» 2 (parça 14'te 7 kayıt) · evre uyarısı «kısa
+süre» ifadesini tanıyor (A parça 16, 392). Öz-sınama «bir kereliğine» (k → ğ) için deseni düşürdü, düzeltildi.
+
+**Üretim hızı (kullanıcı kararı, 2026-11-27):** API ile üretim yok (K30 aynı). Parça 17'den itibaren A ve C ajanı
+iki parça, B ajanı dört parça işler; gruplar 8 parça. İlk gruptaki C düzeltme oranı izlenir.
+
+Kapılar: 58 desen import'ta kendini sınıyor (48 kullanıcı kalıbı).

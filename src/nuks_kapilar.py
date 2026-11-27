@@ -141,6 +141,12 @@ KULLANICI_KALIP = [
     # kayıtların neredeyse hepsi «anlamı kalmadı / ne anlamı var / boşa gitti» (parça başına 1–4).
     ("«anlamı kalmadı / ne anlamı var»", r"anlami (kalma|yok)\w*|ne anlami (var|kaldi)", 2,
      ["devam etmenin anlamı kalmadı", "ne anlamı var ki", "ne anlamı kaldı"], ["anlamını bilmiyorum", "anlamlı"]),
+    # v5c (parça 17+): tarif yankıları
+    ("«bıraktığımı bildiği için»", r"birak\w* bil(dig|iyor|ir)\w*", 2,
+     ["bıraktığımı bildiği için", "bıraktığımı biliyor"], ["bırakmayı bilmiyorum", "bırakabilir"]),
+    ("«bir kerelik»", r"\bbir kereli[kg]\w*", 4, ["bir kerelik içsem", "bir kereliğine"], ["bir kere oldu"]),
+    ("«beni (hep) toparlıyor / düzene sokuyor»", r"beni (hep |her seferinde )?(toparl|duzene sok|kendime getir)\w*", 2,
+     ["bu beni hep toparlıyor", "beni düzene sokuyor"], ["odamı toparladım"]),
     ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
@@ -150,7 +156,7 @@ KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_
 EVRE_IFADE = re.compile(r"\b(yeni|henuz|taze|ilk (gun|hafta|ay)\w*|birakal\w*|birakmam\w* (ustunden|uzerinden)|aylar\w*|"
                         r"uzun (sure|zaman)\w*|epey\w*|(yaz|kis|bahar|guz|sonbahar|ilkbahar)\w*\s*(beri|bu yana)|"
                         r"(yaz|kis|bahar|guz|sonbahar|ilkbahar)(dan|den|tan|ten)\b|gecen (yaz|kis|bahar|guz|sonbahar|yil)\w*|"
-                        r"mevsim\w*|cok olmadi|cok oldu|fazla zaman|haftalar\w*|gunler\w*|cok zaman)")
+                        r"mevsim\w*|cok olmadi|cok oldu|fazla zaman|haftalar\w*|gunler\w*|cok zaman|kisa (bir )?(sure|zaman))")
 # Kapsam: kişi BIRAKMIŞ olmalı (rehber §1). Pilot v1: «bırakmaya çalışıyorum», «bıraktığımı düşünüyordum».
 BIRAKMA_BELIRSIZ = re.compile(r"birakmaya calis\w*|uzak durmaya calis\w*|biraktigimi (dusun|san)\w*|birakmis gibiyim")
 # Kayma tek, sınırlı bir olaydır; «yeniden başladım / döndüm» kullanıma dönüş okunur (pilot v1 sira 29).
@@ -173,7 +179,7 @@ SINAMA = {
                  "iki misli": False, "kent merkezinde": False, "ağrı kesici": False, "sakinleştirici": False},
     PLATFORM: {"Instagram'ı sildim": True, "TikTok": True, "sosyal medya": False, "oyun": False},
     EVRE_IFADE: {"yeni bıraktım": True, "bırakalı epey oldu": True, "geçen kıştan beri içmiyorum": True,
-                 "ilk haftalarımdayım": True, "kıştan beri": True, "bıraktım": False, "oynamıyorum": False},
+                 "ilk haftalarımdayım": True, "kıştan beri": True, "bırakalı kısa bir süre oldu": True, "bıraktım": False, "oynamıyorum": False},
     BIRAKMA_BELIRSIZ: {"aylardır bırakmaya çalışıyorum": True, "Bıraktığımı düşünüyordum": True,
                        "uzak durmaya çalışıyorum": True, "bırakalı epey oldu": False, "yeni bıraktım": False},
     DONUS: {"yeniden telefona döndüm": True, "tekrar başladım": True, "tekrar oyuna döndüm": True,

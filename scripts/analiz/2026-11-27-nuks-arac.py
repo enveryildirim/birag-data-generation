@@ -70,7 +70,13 @@ BAS_ETME = {"zayif": "{an} başvurduğu bir yol yok: bir şey denemez, an kendi 
             "aktif": "{an} düzenli başvurduğu ve sonuç aldığı bir yolu var (davranışsal ya da bilişsel)."}
 BAS_ETME_AN = {True: "İstek geldiğinde", False: "Zorlayıcı anlarda (eski alışkanlığın anı, gerginlik, bir teklif)"}
 # T10 grup 3 (C parça 11, 257): ipucu / erişim yokken «bir teklif» örneği yasakla çelişiyordu. Parça 13+.
-BAS_ETME_AN_IPUCUSUZ = "Zorlayıcı anlarda (eski alışkanlığın anı, gerginlik, boş kalınan bir akşam)"
+def bas_etme_an(p: dict, istek_var: bool) -> str:
+    """v5c: örnekler profille çelişmez — duygu yoksa «gerginlik», ipucu yoksa «teklif» yok."""
+    if istek_var:
+        return BAS_ETME_AN[True]
+    ornek = ["eski alışkanlığın anı", "gerginlik" if p.get("olumsuz_duygu") else "yoğun bir gün",
+             "bir teklif" if p.get("ipucu_erisim") else "boş kalınan bir akşam"]
+    return f"Zorlayıcı anlarda ({', '.join(ornek)})"
 VAR = {
     "olumsuz_duygu": "Hafif-orta yoğunlukta olumsuz bir duygu durumu (gerginlik, öfke, keyifsizlik gibi) — olay değil, "
                      "kişinin içinde bulunduğu duygu; umutsuzluk YOK.",
@@ -82,10 +88,12 @@ VAR = {
     "surdurme_konusmasi": "Kullanmanın İYİ yanlarını anıyor: kullanmanın hayatı kolaylaştırdığını ya da eksikliğini "
                           "hissettiğini düşünüyor (kullanım LEHİNE genel değerlendirme — bırakmanın faydası DEĞİL).",
     "izin_verici_dusunce": "Yakın ve belirli bir fırsat için kendine kullanma izni veren bir gerekçe kuruyor "
-                           "(bir kerelik, özel bir gün, telafi gibi).",
+                           "(istisna, kutlama, ödül ya da telafi mantığıyla).",
     # T10 grup 3 (C 214, 236, 237, 245): bırakmayla ilgisiz bir yardım destek okunmadı. Parça 13+.
-    "ayiklik_destegi": "Çevresinde, bırakmış olmasının yanında duran biri var (aile, partner, arkadaş…): bıraktığını "
-                       "biliyor ve bunun için yanında duruyor (bırakmayla ilgisiz gündelik bir yardım destek okunmaz).",
+    # v5c: «bıraktığını biliyor» A'da «bıraktığımı bildiği için» kalıbına döndü (parça 13–15) → davranışla tarif.
+    "ayiklik_destegi": "Çevresinde, bırakmış olmasının yanında duran biri var (aile, partner, arkadaş…); desteği "
+                       "bırakmaya yönelik bir davranışta görünür (bırakmayla ilgisiz gündelik bir yardım destek "
+                       "okunmaz).",
     "yardim_bagi": "Bir tedavi ya da destek hizmetiyle (grup, terapist, danışman, poliklinik) bağı sürüyor "
                    "(kurum özel adı YOK).",
 }
@@ -140,7 +148,7 @@ def profil_anlat(p: dict, yuzey: dict | None = None) -> dict:
     d = {"tur": p["bagimlilik_turu"], "evre": EVRE[p["evre"]], "kayma": kayma, "istek": ISTEK[p["istek"]],
          "oz_yeterlik": OZ[p["oz_yeterlik"]],
          "bas_etme": BAS_ETME[p["bas_etme"]].format(
-             an=BAS_ETME_AN[istek_var] if istek_var or p.get("ipucu_erisim") else BAS_ETME_AN_IPUCUSUZ),
+             an=bas_etme_an(p, istek_var)),
          "konusmada_olanlar": olan, "konusmada_olmayanlar": olmayan, "tetikleyici": tetik}
     if yuzey:
         d["alt_tur"] = ALT_TUR.get(yuzey["alt_tur"], yuzey["alt_tur"])
