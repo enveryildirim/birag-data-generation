@@ -241,7 +241,7 @@ sonunda çalışır, sonuç dahili kayda yazılır.
 | **C** | **Üretim** | |
 | T8 | ✅ Tasarım matrisi (`data/plan/nuks.jsonl` 3.000 + `nuks-kontrast.jsonl` 100; [rapor](../../reports/analiz/2026-11-27-nuks-plan.md); T9'da v2) · brifler `prompts/nuks-{A,B,C,D}.v1.md` (T9'da süperse) · araç `scripts/analiz/2026-11-27-nuks-arac.py` · kapılar `src/nuks_kapilar.py` | Claude |
 | T9 | ✅ Üretim pilotu (2 parça, 3 tur) → klinik okuma → v3: etiket ↔ sözcük kısa yolu bulundu ve kapıya bağlandı (36 kullanıcı kalıbı), tetikleyici–faktör çelişkisi giderildi (plan v2, 1.083 → 0), brifler A v3 · B v2 · C v2 · D v2; A için Haiku / Sonnet aynı 50 profilde karşılaştırıldı (karar: **Sonnet**); pilot kayıtları arşivde, parça 1–2 T10'da yeniden — [rapor](../../reports/analiz/2026-11-27-nuks-uretim-pilotu.md) | Claude |
-| T10 | ⏳ Ana üretim 120 parça + kontrast 4 parça — plan v2.1 (N2 taşıması); grup 1 (parça 1–4) bitti, A v4 · B v3 · C v3 · [günlük](../../reports/analiz/2026-11-27-nuks-uretim-t10.md) | Claude |
+| T10 | ⏳ Ana üretim 120 parça + kontrast 4 parça — plan v2.1 (N2 taşıması); grup 1–2 (parça 1–7) bitti, C düzeltme %58 → %56 → %32; parça 8 güvenlik durdurmasıyla bekliyor; A v5 · B v4 · C v4 · [günlük](../../reports/analiz/2026-11-27-nuks-uretim-t10.md) | Claude |
 | T11 | Birleştirme, kapılar, dondurma, Data Card, HF private | Claude |
 | **D** | **Doğrulama ve eğitim** | |
 | T12 | Qwen kör etiket (prompt + notebook Claude'dan) | Claude → kullanıcı (Colab) |

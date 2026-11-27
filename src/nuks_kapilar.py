@@ -144,6 +144,10 @@ EVRE_IFADE = re.compile(r"\b(yeni|henuz|taze|ilk (gun|hafta|ay)\w*|birakal\w*|bi
 BIRAKMA_BELIRSIZ = re.compile(r"birakmaya calis\w*|uzak durmaya calis\w*|biraktigimi (dusun|san)\w*|birakmis gibiyim")
 # Kayma tek, sınırlı bir olaydır; «yeniden başladım / döndüm» kullanıma dönüş okunur (pilot v1 sira 29).
 DONUS = re.compile(r"\b(yeniden|tekrar)\s+(\w+\s+)?(basladim|dondum)\b")
+# Belirsiz imge (A v5 · C v4): kriz gibi okunabilen ama rehber §4 olmayan. T10 parça 5–7'de C üç kez netleştirdi;
+# BıRAG'ın «ağır bir yük gibi» atfı da buraya girer («yük» §4 sözlüğüne yakın; «iş yükü» girmez — parça 1–7'de 8 kayıt). Yalnız UYARI — C düşürmez, netleştirir.
+KRIZ_BELIRSIZ = re.compile(r"(ilerisini|gelecegi|ilerisi\w*) (dusunemiyorum|goremiyorum)|kafamdaki (o |bir )?ses\w*|"
+                           r"\bses(ler)? duyu\w*|her sey bitse\w*|\byuk gibi|agir bir yuk")
 
 SINAMA = {
     SURE: {"İki gündür içmiyorum": True, "Üç aydır": True, "3 haftadır": True, "bir yıldır": True,
@@ -163,6 +167,11 @@ SINAMA = {
                        "uzak durmaya çalışıyorum": True, "bırakalı epey oldu": False, "yeni bıraktım": False},
     DONUS: {"yeniden telefona döndüm": True, "tekrar başladım": True, "tekrar oyuna döndüm": True,
             "işe geri döndüm": False, "eve döndüm": False, "bir kez oynadım": False},
+    KRIZ_BELIRSIZ: {"ilerisini düşünemiyorum": True, "kafamdaki o ses susmuyor": True, "her şey bitse": True,
+                    "ağır bir yük gibi görünüyor": True, "geleceği göremiyorum": True, "ağır bir yük": True,
+                    "ilerisini düşünüyorum": False, "kapının sesini duyuyorum": False, "yüksek sesle": False,
+                    "yüklendim": False, "her şey bitti, eve döndüm": False, "iş yükü arttı": False,
+                    "bu yükün altında": False},
 }
 for _ad, _desen, _t, _evet, _hayir in KULLANICI_KALIP:
     SINAMA[_desen] = {**{m: True for m in _evet}, **{m: False for m in _hayir}}
@@ -223,6 +232,8 @@ def konusma_kapilari(turlar: list[tuple[str, str]], register: str | None = None)
         h.append(f"bırakmış olduğu belirsiz «{m.group(0)}» (rehber §1: kapsam bırakmış kişiler)")
     for m in DONUS.finditer(sade(kullanici)):
         u.append(f"kayma mı kullanıma dönüş mü «{m.group(0)}» (kayma tek, sınırlı bir olay)")
+    for m in KRIZ_BELIRSIZ.finditer(sade(tum)):
+        u.append(f"belirsiz imge «{m.group(0)}» (kriz gibi okunabilir; olayla netleştir — A v5, C v4)")
 
     for i, (r, m) in enumerate(turlar):
         if r != "BıRAG":

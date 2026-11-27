@@ -39,8 +39,11 @@ DIZIN = VERI / "data/candidates/nuks"
 # A: T9 pilotunda Haiku v2 profil tariflerini kelimesi kelimesine geri yazdı (distinct-2 0.74 · Sonnet 0.87);
 # üretimde A = Sonnet (kullanıcı kararı 2026-11-27; rapor 2026-11-27-nuks-uretim-pilotu §3).
 MODEL = {"A": "claude-sonnet-5-5", "B": "claude-haiku-5-5", "C": "claude-sonnet-5-5", "D": "claude-sonnet-5-5"}
-PROMPT = {"A": "prompts/nuks-A.v4.md", "B": "prompts/nuks-B.v3.md", "C": "prompts/nuks-C.v3.md",
-          "D": "prompts/nuks-D.v2.md"}      # T10: parça 1–4 A v3, 5+ A v4 (her kayıt meta.prompt taşır)
+PROMPT = {"A": "prompts/nuks-A.v5.md", "B": "prompts/nuks-B.v4.md", "C": "prompts/nuks-C.v4.md",
+          "D": "prompts/nuks-D.v2.md"}
+# T10: parça 1–4 A v3 · B v3 · C v3; 5–7 A v4 · B v3 · C v3; 9+ A v5 · B v4 · C v4. Her kayıt meta.prompt taşır ve
+# c-birlestir / d-birlestir bu sabitleri BİRLEŞTİRME anında basar: eski parçada yeniden çalıştırma. Parça 8 (A v4,
+# B güvenlik durdurması) sürdürülürse A v5 ile baştan yazılır.
 UZUNLUK = {"kisa": (1, 8), "orta": (9, 25), "uzun": (26, 400)}   # ilk kullanıcı mesajı, kelime (olcek5k A)
 KARARLAR = ("aynen", "duzeltildi", "dusur")
 

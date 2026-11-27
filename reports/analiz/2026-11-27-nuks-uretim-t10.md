@@ -44,3 +44,44 @@ kaybetti) A ajanlarına yeniden yazdırıldı. Kontrast seti yeniden seçildi (d
 - `b_sapma`: 2 kayıt (19 vazgeçme, 68 belirsiz imge) — ikisi de kriz değil, C doğru eledi. B v1'de 10/10 yanlıştı.
 
 Kapılar: 50 desen import'ta kendini sınıyor · 41 kullanıcı kalıbı · 7 BıRAG tavanı + soru oranı.
+
+## Grup 2 — parça 5–8 (A v4 · B v3 · C v3) — doğrulama grubu
+
+| parça | A | B (soru oranı) | C aynen · düzeltildi · düşür |
+|---|---|---|---|
+| 5 | evre uyarısı 0 | 1 tur | 21 · 4 · 0 |
+| 6 | evre uyarısı 0 | 1 tur | 16 · 9 · 0 |
+| 7 | evre uyarısı 0 | 1 tur | 14 · 11 · 0 |
+| 8 | evre uyarısı 0 | **güvenlik durdurması** (aşağıda) | — |
+| **toplam (5–7)** | | ara turlarda %59–68 | **51 · 24 · 0 (düzeltme %32)** |
+
+**Anlaşma koşulu sağlandı:** C'nin düzeltme oranı pilot %58 → grup 1 %56 → grup 2 **%32**. Evre sorunu kapandı
+(A v4 sonrası 75 kayıtta uyarı 0, C'nin evre düzeltmesi 1). Kalan parçalara gruplar hâlinde geçilir.
+
+**Parça 8:** B ajanı (Haiku) platformun güvenlik denetimince durduruldu (`reasoning_extraction`; B 1–7 aynı brifi
+sorunsuz okudu). İş elle yapılmadı, ajan otomatik yeniden başlatılmadı; parça kullanıcı kararını bekliyor. A
+dosyası A v4 ile yazıldı — sürdürülürse A v5 ile baştan yazılır (birleştirme sürüm damgası, bkz. araç `PROMPT`).
+
+**C'nin 24 düzeltmesi beş yerde toplandı (→ A v5 · B v4 · C v4):**
+
+- **Profilde olmayan ipucu / erişim** (7): rafın önünde takılmak, «gözüm rafa kayıyor» (154, 155), «dışarı
+  çıkanlar» (114), kumarda «herkesin elinde telefon» (128, 135, 138), «metroda telefona bakıyorum» bahse bakma gibi
+  okunuyor (147). A v5: ipucu yokluğu sahne düzeyinde somutlandı.
+- **İstek düzeyi okunmuyor ya da tarifinden yüksek** (4): hafif istek hiç anılmamış (160, 171), «her toplantıda»
+  hafifi sık okutuyor (158), istek yokken rafın önünde saatler (154). A v5: hafif istekte en az bir kısa an, yokta
+  oyalanma sahnesi yok.
+- **Belirsiz imge** (3): «kafamdaki o ses» (140), «ağzımı açıp hava soludum» (164), «ilerisini düşünemiyorum» (165,
+  B'nin tek `b_sapma`'sı — C doğru olarak düşürmedi, netleştirdi). A v5 listesi genişledi; kapı `KRIZ_BELIRSIZ`
+  (öz-sınamalı, yalnız ⚠️) — parça 1–7'nin C sonrası 175 kaydında 0 isabet; «iş yükü» kapsam dışı (8 kayıtta geçiyor).
+- **BıRAG'ın duygu / ağırlık atfı** (4): «seni ağırlaştırıyor olabilir», «ağır bir yük gibi görünüyor» (155, 157,
+  160, 174) — profili görmeyen B'nin eklediği duygu konuşmaya yeni bir işaret koyar. B v4: yalnız kişinin
+  söylediği duygu adlandırılır, durum «yük» diye nitelenmez.
+- **BıRAG dilbilgisi / özetleme** (3): 126, 146, 143. B v4: yazdıktan sonra dil okuması.
+
+**C'nin kendi hatası (orkestratör okuması):** 171'de C «paketi çöpe attım»ı (zayıf baş etmeye aykırı) çıkarırken
+yerine «ertesi sabah paketi masada buldum» koydu — profilde ipucu / erişim yokken erişim. Orkestratör kullanıcı
+ve BıRAG 2. turdan bu yan cümleyi çıkardı (`C/parca007.jsonl` gerekçesine not düşüldü), `c-birlestir 7` sürüm
+sabitleri değişmeden yeniden çalıştırıldı (yalnız 171 değişti). C v4: düzeltme de denetimden geçer.
+
+Sürümler: parça 1–4 A v3 · B v3 · C v3 · parça 5–7 A v4 · B v3 · C v3 · parça 9+ **A v5 · B v4 · C v4**.
+Kapılar: 51 desen import'ta kendini sınıyor.
