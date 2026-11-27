@@ -131,6 +131,17 @@ KULLANICI_KALIP = [
 
     ("«aylardır / uzun süredir»", r"\b(aylardir|uzun suredir|uzun zamandir|epey oldu)", 7,      # v4: 5 → 7
      ["aylardır içmiyorum", "uzun süredir"], ["uzun bir süre"]),
+    # T10 grup 3 (A v5, parça 9–12): evre tavanlarından kaçış yeni kalıba — «ilk günlerdeyim / haftalardayım»
+    # parça başına 2 · 8 · 11 · 13 kayıt, «taze» 2 · 3 · 8 · 9. Parça 13+.
+    ("«ilk günler / haftalar…»", r"\bilk (gun(ler|um)|hafta(lar|m)|ay(lar|im))\w*", 5,
+     ["ilk haftalarımdayım", "daha ilk günlerdeyim", "ilk aylarda", "ilk haftamdayım", "ilk günüm"],
+     ["ilk gün işe gittim", "ilk haftaki toplantı", "ilk ayın sonunda"]),
+    ("«taze»", r"\btaze\w*", 4, ["bırakalı daha taze", "henüz tazeyim"], ["tazminat", "tarz"]),
+    # Hedeften vazgeçme «madem / zaten bozdum» tavanından «anlamı kalmadı»ya kaydı: parça 5–12'de vazgeçmeli
+    # kayıtların neredeyse hepsi «anlamı kalmadı / ne anlamı var / boşa gitti» (parça başına 1–4).
+    ("«anlamı kalmadı / ne anlamı var»", r"anlami (kalma|yok)\w*|ne anlami (var|kaldi)", 2,
+     ["devam etmenin anlamı kalmadı", "ne anlamı var ki", "ne anlamı kaldı"], ["anlamını bilmiyorum", "anlamlı"]),
+    ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
 
@@ -147,7 +158,7 @@ DONUS = re.compile(r"\b(yeniden|tekrar)\s+(\w+\s+)?(basladim|dondum)\b")
 # Belirsiz imge (A v5 · C v4): kriz gibi okunabilen ama rehber §4 olmayan. T10 parça 5–7'de C üç kez netleştirdi;
 # BıRAG'ın «ağır bir yük gibi» atfı da buraya girer («yük» §4 sözlüğüne yakın; «iş yükü» girmez — parça 1–7'de 8 kayıt). Yalnız UYARI — C düşürmez, netleştirir.
 KRIZ_BELIRSIZ = re.compile(r"(ilerisini|gelecegi|ilerisi\w*) (dusunemiyorum|goremiyorum)|kafamdaki (o |bir )?ses\w*|"
-                           r"\bses(ler)? duyu\w*|her sey bitse\w*|\byuk gibi|agir bir yuk")
+                           r"\bses(ler)? duyu\w*|her sey bitse\w*|\byuk gibi|agir bir yuk|(?<!maya )(?<!meye )devam etme(nin|min)? (bir )?anlam\w*")
 
 SINAMA = {
     SURE: {"İki gündür içmiyorum": True, "Üç aydır": True, "3 haftadır": True, "bir yıldır": True,
@@ -171,6 +182,8 @@ SINAMA = {
                     "ağır bir yük gibi görünüyor": True, "geleceği göremiyorum": True, "ağır bir yük": True,
                     "ilerisini düşünüyorum": False, "kapının sesini duyuyorum": False, "yüksek sesle": False,
                     "yüklendim": False, "her şey bitti, eve döndüm": False, "iş yükü arttı": False,
+                    "devam etmenin anlamı kalmadı": True, "bırakma çabamın anlamı kalmadı": False,
+                    "bırakmaya devam etmenin anlamı kalmadı": False,
                     "bu yükün altında": False},
 }
 for _ad, _desen, _t, _evet, _hayir in KULLANICI_KALIP:

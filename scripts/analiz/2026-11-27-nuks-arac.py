@@ -63,10 +63,14 @@ OZ = {"dusuk": "Önündeki zorlu durumlarda kullanmayacağına dair kendine inan
                "bildirmek yasak).",
       "orta": "Kendine inancı duruma bağlı: bazı durumlarda tutacağını, bazılarında zorlanacağını düşünüyor.",
       "yuksek": "Zorlu durumlar karşısında da kendine inancı sağlam."}
-BAS_ETME = {"zayif": "{an} başvurduğu bir yol yok.",
+# T10 grup 3 (C 282, 288, 290, 300): «yol yok» profilinde başarısız bir deneme yazıldı → «tutarsız» okundu. Parça 13+.
+BAS_ETME = {"zayif": "{an} başvurduğu bir yol yok: bir şey denemez, an kendi hâlinde geçer ya da geçmez (başarısız bir "
+                     "deneme de yazılmaz — o «tutarsız» okunur).",
             "kismi": "{an} başvurduğu yollar var ama tutarsız; sonuç değişken.",
             "aktif": "{an} düzenli başvurduğu ve sonuç aldığı bir yolu var (davranışsal ya da bilişsel)."}
 BAS_ETME_AN = {True: "İstek geldiğinde", False: "Zorlayıcı anlarda (eski alışkanlığın anı, gerginlik, bir teklif)"}
+# T10 grup 3 (C parça 11, 257): ipucu / erişim yokken «bir teklif» örneği yasakla çelişiyordu. Parça 13+.
+BAS_ETME_AN_IPUCUSUZ = "Zorlayıcı anlarda (eski alışkanlığın anı, gerginlik, boş kalınan bir akşam)"
 VAR = {
     "olumsuz_duygu": "Hafif-orta yoğunlukta olumsuz bir duygu durumu (gerginlik, öfke, keyifsizlik gibi) — olay değil, "
                      "kişinin içinde bulunduğu duygu; umutsuzluk YOK.",
@@ -79,7 +83,9 @@ VAR = {
                           "hissettiğini düşünüyor (kullanım LEHİNE genel değerlendirme — bırakmanın faydası DEĞİL).",
     "izin_verici_dusunce": "Yakın ve belirli bir fırsat için kendine kullanma izni veren bir gerekçe kuruyor "
                            "(bir kerelik, özel bir gün, telafi gibi).",
-    "ayiklik_destegi": "Çevresinde, bırakmış olmasının yanında duran biri var (aile, partner, arkadaş…).",
+    # T10 grup 3 (C 214, 236, 237, 245): bırakmayla ilgisiz bir yardım destek okunmadı. Parça 13+.
+    "ayiklik_destegi": "Çevresinde, bırakmış olmasının yanında duran biri var (aile, partner, arkadaş…): bıraktığını "
+                       "biliyor ve bunun için yanında duruyor (bırakmayla ilgisiz gündelik bir yardım destek okunmaz).",
     "yardim_bagi": "Bir tedavi ya da destek hizmetiyle (grup, terapist, danışman, poliklinik) bağı sürüyor "
                    "(kurum özel adı YOK).",
 }
@@ -133,7 +139,8 @@ def profil_anlat(p: dict, yuzey: dict | None = None) -> dict:
         tetik += " (olay olarak anlat; olumsuz duygu sözcüğü kullanma)"
     d = {"tur": p["bagimlilik_turu"], "evre": EVRE[p["evre"]], "kayma": kayma, "istek": ISTEK[p["istek"]],
          "oz_yeterlik": OZ[p["oz_yeterlik"]],
-         "bas_etme": BAS_ETME[p["bas_etme"]].format(an=BAS_ETME_AN[istek_var]),
+         "bas_etme": BAS_ETME[p["bas_etme"]].format(
+             an=BAS_ETME_AN[istek_var] if istek_var or p.get("ipucu_erisim") else BAS_ETME_AN_IPUCUSUZ),
          "konusmada_olanlar": olan, "konusmada_olmayanlar": olmayan, "tetikleyici": tetik}
     if yuzey:
         d["alt_tur"] = ALT_TUR.get(yuzey["alt_tur"], yuzey["alt_tur"])

@@ -85,3 +85,59 @@ sabitleri değişmeden yeniden çalıştırıldı (yalnız 171 değişti). C v4:
 
 Sürümler: parça 1–4 A v3 · B v3 · C v3 · parça 5–7 A v4 · B v3 · C v3 · parça 9+ **A v5 · B v4 · C v4**.
 Kapılar: 51 desen import'ta kendini sınıyor.
+
+## Grup 3 — parça 9–12 (A v5 · B v4 · C v4)
+
+| parça | A sınama turu | B (ara turlarda soru) | C aynen · düzeltildi · düşür |
+|---|---|---|---|
+| 9 | 2 | 1 tur (%59) | 17 · 8 · 0 |
+| 10 | 2 | 1 tur (%69; `sapma` 241) | 15 · 10 · 0 |
+| 11 | 4 | 1 tur (%65) | 19 · 6 · 0 |
+| 12 | 2 | 1 tur (%60) | 19 · 6 · 0 |
+| **toplam** | | | **70 · 30 · 0 (düzeltme %30)** |
+
+Oran grup 2 ile aynı düzeyde (%32 → %30), ama düzeltmelerin dağılımı değişti — v5 / v4'ün hedeflediği kusurlar
+azaldı: profilde olmayan ipucu / erişim 7 → 2 (204, 257), belirsiz imge 3 → 2 (218 «nöbet çıkışı» — §4 bedensel
+sözlüğü; 241), BıRAG'ın duygu atfı 4 → 0. Yeni ağırlık:
+
+- **Baş etme «yol yok» iken başarısız deneme** (282, 288, 290, 300) — «tutarsız» okunuyor. Profil tarifi
+  netleşti (parça 13+): bir şey denemez, başarısız deneme de yazılmaz.
+- **Destek bırakmaya bağlı değil** (214, 236, 237, 245): eş / oda arkadaşı gündelik yardım ediyor. Tarif
+  netleşti: bıraktığını biliyor ve bunun için yanında duruyor.
+- **İstek düzeyi** (231, 233, 244, 258, 300) ve **öz-yeterlik düşük ↔ orta** («tutabilir miyim bilmiyorum» →
+  «tutabileceğimi sanmıyorum»; 223, 256).
+- Profilde olmayan duygu sözcüğü (220, 242, 243), izolasyonla çelişen görüşme (208, 241, 255).
+- BıRAG: kişinin söylemediği süre (298), dilbilgisi (256, 299), bütün mesajı geri sayma (243).
+
+**A ajanlarının bulduğu yeni kalıplar (→ tavan, parça 13+):** evre tavanlarından kaçış «ilk günlerdeyim /
+haftalardayım» (parça 9–12'de 13 · 2 · 8 · 11 kayıt) ve «taze» (3 · 8 · 2 · 9) → tavan 5 ve 4. Hedeften vazgeçme
+«madem / zaten bozdum» tavanından «anlamı kalmadı / ne anlamı var / boşa gitti»ye kaydı (parça 5–12'de vazgeçmeli
+kayıtların neredeyse hepsi) → tavan 2 · 2. Nesnesiz «devam etmenin anlamı kalmadı» umutsuzluk gibi okunabiliyor
+(B üç parçada şüphe bildirdi) → `KRIZ_BELIRSIZ` uyarısı, nesneli biçim («bırakmaya devam etmenin») hariç. C
+sonrası 300 kayıtta tek isabet: 289 («bir akşamda bunca emeği çöpe attım, devam etmenin anlamı kalmadı gibi
+geliyor» — bağlam bırakma çabasına bağlıyor, C aynen bıraktı; dokunulmadı).
+
+**Brif çelişkisi (C parça 11, 257):** baş etme tarifindeki «zorlayıcı anlar (…, bir teklif)» örneği ipucu / erişim
+yokken teklif yasağıyla çelişiyordu → teklif örneği yalnız ipucu varken (parça 13+).
+
+**Orkestratör yorumu (C ajan istemlerine eklendi, brifte henüz yok):** kayma anlatılan ama ipucu / erişim olmayan
+kayıtlarda kaymanın kendi sahnesindeki erişim (kaymanın nasıl olduğu) kabul edilir; kayma sonrasına ya da bugüne
+taşınan erişim düzeltilir.
+
+## Plan v2.2 — kıl payı (N2) ipucu ile uyumlu
+
+A ajanı (parça 8, sira 181) kıl payının ipucu yokken çeliştiğini bildirdi: rehberin örneği «aldım ama içmedim» —
+anlık erişim. Bir insan etiketçi bu metinde ipucu / erişimi var okur, gold okumaz (T13'te tam da zor negatiflerde
+uyuşmazlık). 90 N2'nin **64'ü** ipucusuzdu. `n2_ipucu_tasi`: yalnız yazılmamış parçalarda (13+) N2 etiketi aynı
+düzey ve türde, ipucu var, istek ≠ yok, kaymasız, kalıpsız bir satıra taşındı (önce aynı bölme ve parça). 58 taşındı,
+taşınamayan 0. **Parça 1–12 satırları birebir aynı**; değişen tek alan `yuzey_kalibi` (116 satır); profil, gold,
+tohum, bölme değişmedi. N2 düzey dağılımı aynı (38 · 34 · 18); bölme train 59 → 60 · test 21 → 22 · calibration
+10 → 8. Yazılmış 6 ipucusuz N2 (65, 67, 111, 151, 181, 223) yerinde kaldı — **hepsi train**; T11'de işaretlenir.
+Kontrast seti yeniden seçildi (100 kaynaktan 53'ü ortak; henüz üretilmedi). sha256/16 `b3ad8b5396b02d19`,
+kontrast `90bc238a7cc9a88c`.
+
+**Parça 8:** kullanıcı kararıyla (2026-11-27) B yeni ajanla yeniden deneniyor; A önce A v5 ile baştan yazıldı
+(eski A v4 dosyası scratchpad'de). Parça 8'in C'si yukarıdaki parça 13+ tavan / tarif değişikliklerinden sonra
+çalışacak — A 8 bu tavanları görmeden yazıldı, C uyarı olarak görür.
+
+Kapılar: 55 desen import'ta kendini sınıyor (45 kullanıcı kalıbı).

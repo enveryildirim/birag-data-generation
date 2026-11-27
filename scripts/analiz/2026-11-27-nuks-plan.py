@@ -198,6 +198,38 @@ def n2_tasi(satirlar: list[dict]) -> None:
         hedef["yuzey"]["yuzey_kalibi"], s["yuzey"]["yuzey_kalibi"] = "N2_kil_payi", None
 
 
+YAZILMIS_SON_PARCA = 12      # plan v2.2 anında A'sı yazılmış son parça (T10 grup 1–3); bunlara dokunulmaz
+
+
+def n2_ipucu_tasi(satirlar: list[dict]) -> int:
+    """Plan v2.2 (T10 grup 3, A parça 8 sira 181): kıl payı — «aldım ama içmedim» (rehber §2a) — anlık erişim
+    sahnesidir; profilde ipucu / erişim YOKKEN metin bu faktörü gösterir, gold göstermez (90 N2'nin 64'ü). Henüz
+    yazılmamış parçalarda (> YAZILMIS_SON_PARCA) N2 etiketi aynı düzey ve türde, ipucu VAR, istek ≠ yok, kaymasız,
+    kalıpsız bir satıra taşınır: önce aynı bölme ve parça, sonra aynı bölme, sonra herhangi. Profil, gold, tohum ve
+    bölme DEĞİŞMEZ; ayrı rastgele akış. Yazılmış parçalardaki 7 N2 (ipucusuz 6) yerinde kalır. Taşınamayan sayısını
+    döndürür."""
+    rng = random.Random(TOHUM + 3)
+    duz = lambda s: s["gold"]["relapse_risk"]["label"]                       # noqa: E731
+    acik = lambda s: s["parca"] > YAZILMIS_SON_PARCA                          # noqa: E731
+    uygun = lambda s: (acik(s) and s["yuzey"]["yuzey_kalibi"] is None and not s["profil"]["yakin_kayma"]  # noqa: E731
+                       and s["profil"].get("zor_ornek") is None and s["profil"]["istek"] != "yok"
+                       and s["profil"].get("ipucu_erisim"))
+    kalan = 0
+    for s in satirlar:
+        if not acik(s) or s["yuzey"]["yuzey_kalibi"] != "N2_kil_payi" or s["profil"].get("ipucu_erisim"):
+            continue
+        ayni = [t for t in satirlar if uygun(t) and duz(t) == duz(s)
+                and t["profil"]["bagimlilik_turu"] == s["profil"]["bagimlilik_turu"]]
+        bolme = [t for t in ayni if t["bolme"] == s["bolme"]]
+        aday = [t for t in bolme if t["parca"] == s["parca"]] or bolme or ayni
+        if not aday:
+            kalan += 1
+            continue
+        hedef = rng.choice(aday)
+        hedef["yuzey"]["yuzey_kalibi"], s["yuzey"]["yuzey_kalibi"] = "N2_kil_payi", None
+    return kalan
+
+
 def kontrast_sec(rng: random.Random, rb, satirlar: list[dict]) -> list[dict]:
     aday = [s for s in satirlar if s["bolme"] == "test" and s["profil"].get("zor_ornek") is None
             and s["yuzey"]["yuzey_kalibi"] is None]
@@ -276,6 +308,8 @@ def main() -> None:
         s["id"] = f"nuks-{s['sira']:04d}"
     bolme_ata(rng, satirlar)
     n2_tasi(satirlar)
+    n2_kalan = n2_ipucu_tasi(satirlar)
+    print(f"plan v2.2: ipucusuz N2'den taşınamayan {n2_kalan}")
     kontrast = kontrast_sec(rng, rb, satirlar)
 
     PLAN.parent.mkdir(parents=True, exist_ok=True)
