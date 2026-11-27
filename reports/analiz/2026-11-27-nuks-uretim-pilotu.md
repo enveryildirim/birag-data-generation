@@ -120,7 +120,7 @@ Ajan başına bildirilen token (kesintisiz koşular): Sonnet A ~100k / parça (3
 parça (daha çok tur). Kesintiye uğrayan koşuların sayıları eksik olabilir; maliyet oranı kaba bir tahmindir.
 
 **Karar (pilot için):** pilot Sonnet A koluyla sürdü; Haiku v2 çıktıları `data/candidates/nuks/pilot-v2-haiku/`.
-**Üretim modeli kullanıcı kararıdır** (öneri: Sonnet).
+**Üretim modeli: Sonnet** (kullanıcı kararı, 2026-11-27).
 
 ## 4. B — Haiku, kör (`prompts/nuks-B.v1.md`)
 
@@ -173,7 +173,7 @@ Pilot kayıtları sürüm değişmeden önce birleştirildi (A v2 · B v1 · C v
 
 - **Pilot kayıtları arşivde** (`data/candidates/nuks/pilot-v2/`); veri seti tek sürümle üretilsin diye parça 1–2
   T10'da v3 ile yeniden üretilir (+2 parça).
-- **A üretim modeli — kullanıcı kararı bekliyor.** Öneri Sonnet: Haiku'nun tarif yankısı kalıp tavanıyla
+- **A üretim modeli: Sonnet** (kullanıcı kararı, 2026-11-27). Gerekçe: Haiku'nun tarif yankısı kalıp tavanıyla
   kovalanabilir bir sorun değil (tavan her yeni tarifte yeni sözlük üretir); ayrıca kriz taslağı yazdı.
 - **Kapasite:** pilotun A koşuları sürerken 5 saatlik kullanım sınırına takılındı (3 ajan yarıda kaldı, sonra
   sürdürüldü). T10 = 120 parça × (A + B + C) + 4 kontrast parçası × D = **364 ajan koşusu**; birden çok sınır

@@ -2,7 +2,7 @@
 """Nüks karar modeli — üretim hattının TEK aracı (ajanlar yalnız bunu çağırır). Plan §4, T8–T11.
 
 Aşamalar (parça = 25 satır; data/plan/nuks.jsonl · kontrast data/plan/nuks-kontrast.jsonl):
-  A  (Haiku)   gizli profilden KULLANICI turlarını yazar          → A/parcaNNN.jsonl  {"sira", "kullanici": [...]}
+  A  (Sonnet)  gizli profilden KULLANICI turlarını yazar          → A/parcaNNN.jsonl  {"sira", "kullanici": [...]}
   B  (Haiku)   BıRAG turlarını yazar. ⛔ Profili GÖRMEZ: b-girdi
                yalnız kullanıcı turlarını verir (yapısal körleme)  → B/parcaNNN.jsonl  {"sira", "birag": [...]}
   birlestir    A + B → konuşma, kapılar                          → kayit/parcaNNN.AB.jsonl
@@ -37,7 +37,7 @@ PLAN = VERI / "data/plan/nuks.jsonl"
 KONTRAST = VERI / "data/plan/nuks-kontrast.jsonl"
 DIZIN = VERI / "data/candidates/nuks"
 # A: T9 pilotunda Haiku v2 profil tariflerini kelimesi kelimesine geri yazdı (distinct-2 0.74 · Sonnet 0.87);
-# pilot kayıtları Sonnet A ile sürdü. Üretim kararı kullanıcıda (rapor 2026-11-27-nuks-uretim-pilotu §3).
+# üretimde A = Sonnet (kullanıcı kararı 2026-11-27; rapor 2026-11-27-nuks-uretim-pilotu §3).
 MODEL = {"A": "claude-sonnet-5-5", "B": "claude-haiku-5-5", "C": "claude-sonnet-5-5", "D": "claude-sonnet-5-5"}
 PROMPT = {"A": "prompts/nuks-A.v3.md", "B": "prompts/nuks-B.v2.md", "C": "prompts/nuks-C.v2.md",
           "D": "prompts/nuks-D.v2.md"}      # T9 pilotu sonrası (pilot kayıtları: A v2 · B v1 · C v2 — meta.prompt)
