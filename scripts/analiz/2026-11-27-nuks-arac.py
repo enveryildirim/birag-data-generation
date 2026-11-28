@@ -62,13 +62,15 @@ ISTEK = {"yok": "Şu sıralar kullanma isteği yaşamıyor.",
 # v3: v2 tarifindeki «bırakmış kalabileceğine güveni» 50 kaydın 22'sinde (Haiku) kelimesi kelimesine döndü.
 # T10 grup 5: «bilmiyorum / emin değilim» düşük mü orta mı okunamadı (C 465, 479, 486, 567, 595) → yazar notu.
 OZ = {"dusuk": "Önündeki zorlu durumlarda kullanmayacağına dair kendine inancı çok zayıf (kuşku izinli; kesin sonuç "
-               "bildirmek yasak; yazar notu: yalnız «bilmiyorum» yetmez, tutamayacağına inanır).",
+               "bildirmek yasak; yazar notu: yalnız belirsizlik yetmez — tutamayacağını somut bir durum ve kendi "
+               "gerekçesiyle düşünür).",   # v5d: «inanır» → «inanmıyorum» 44 / 200 (parça 25–32)
       "orta": "Kendine inancı duruma bağlı: bazı durumlarda tutacağını, bazılarında zorlanacağını düşünüyor (yazar "
               "notu: iki tarafı da somut bir durumla).",
       "yuksek": "Zorlu durumlar karşısında da kendine inancı sağlam."}
 # T10 grup 3 (C 282, 288, 290, 300): «yol yok» profilinde başarısız bir deneme yazıldı → «tutarsız» okundu. Parça 13+.
-BAS_ETME = {"zayif": "{an} başvurduğu bir yol yok: bir şey denemez, an kendi hâlinde geçer ya da geçmez (başarısız bir "
-                     "deneme de yazılmaz — o «tutarsız» okunur).",
+# v5d: «bir şey denemez» → «bir şey denemiyorum» 45 / 200 kayıt (parça 25–32); alıntılanabilir yan cümle yok.
+BAS_ETME = {"zayif": "{an} başvurduğu bir baş etme yolu yok (başarısız bir deneme de yazılmaz — o «tutarsız» "
+                     "okunur). Ortak bir kalıp cümleyle değil, o anın nasıl geçtiğini kendi sahnesiyle göster.",
             "kismi": "{an} başvurduğu yollar var ama tutarsız; sonuç değişken.",
             "aktif": "{an} düzenli başvurduğu ve sonuç aldığı bir yolu var (davranışsal ya da bilişsel)."}
 BAS_ETME_AN = {True: "İstek geldiğinde", False: "Zorlayıcı anlarda (eski alışkanlığın anı, gerginlik, bir teklif)"}

@@ -185,7 +185,7 @@ Kapılar: 58 desen import'ta kendini sınıyor (48 kullanıcı kalıbı).
 
 ## Grup 5 — parça 17–24 (yeni düzen: A / C ajanı 2 parça, B ajanı 4 parça)
 
-C: 17 · 14 · 14 · 12 · 13 · 6 · 8 · 13 · 12 düzeltildi (parça 17–24 sırasıyla) → **108 aynen · 92 düzeltildi · 0 düşür
+C: 14 · 14 · 12 · 13 · 6 · 8 · 13 · 12 düzeltildi (parça 17–24 sırasıyla) → **108 aynen · 92 düzeltildi · 0 düşür
 (%46)**. Grup 3'ün %30'u ve grup 4'ün yankı hariç %36'sının üstünde; iki parçalık ajanların payı ayrıştırılamıyor
 (C istemine aynı grupta yeni kurallar da eklendi). Tekrarlayan sınıflar: istek düzeyi («gün boyu» → çok güçlü
 okunuyor), öz-yeterlik düşük ↔ orta («bilmiyorum / emin değilim»), bırakmaya bağlanmayan destek, profilde olmayan
@@ -193,3 +193,48 @@ duygu sözcüğü, BıRAG dilbilgisi (B 17–20'de belirgin). Parça 25+: istek 
 tariflerine yazar notu. Evre algılayıcısı «…dan beri», «geçen hafta / ay», «ay başı / sonu», «bayram» ifadelerini
 tanıyor (yalnız yanlış uyarıyı kaldırır; grup 5 sırasında uygulandı). Bir pencereye 8 parçanın A'sı + 8 parçanın
 B ve C'si sığdı (limit A ajanlarını yarıda kesti, SendMessage ile sürdürüldü).
+
+## Grup 6 — parça 25–32
+
+C: 10 · 10 · 5 · 10 · 10 · 14 · 12 · 15 düzeltildi (parça 25–32 sırasıyla) → **114 aynen · 86 düzeltildi · 0 düşür
+(%43)**. A'nın dört ajanı da son a-kontrol'de 0 ⛔ · 0 ⚠️ (parça başına 2–3 tur).
+
+**Kesinti.** Bilgisayar uykuya geçince iki B ajanı (25–28, 29–32) yarıda kaldı: her biri iki parçayı bitirmişti
+(25, 26, 29, 30 — birlestir 0 / 0), sonra kesilen isteği ~16 dakikada bir yineledi. Durduruldu; 27–28 ve 31–32
+yeni ajanlarla baştan yazıldı (dosyayı iki adımda yazma talimatıyla). C 25–26 ve 29–30, B'nin kalanı beklenmeden
+başlatıldı.
+
+**C'ye eklenen orkestratör yorumları (bu grupta):** destek ve izolasyon birlikte istenen profilde yakının bırakmaya
+yönelik davranışı görünür, kişi ondan da uzaklaşırsa ikisi birlikte okunur · düşük öz-yeterlikte yumuşak ifade
+(«tutamam gibi geliyor») netleştirilir · BıRAG kişinin kendi genel adını («hap», «ağrı kesici») yansıtabilir; «o
+şey» belirsizdir (C 28: 684) · B'nin sınır dediği satırlarda (758, 689, 693) kriz değil → neyin düzelmeyeceği /
+hafiflemediği açık yazıldı.
+
+**Tekrarlayan C düzeltmeleri.** İstek düzeyi («bütün gün / günün büyük kısmı» → çok güçlü okunuyor; 8 kayıt) ·
+desteği olmayan profilde yakının «bugün de içmedin mi» mesajı (A izolasyonu böyle kurdu; C 31–32'de 9 kayıt nötr
+mesaja çevrildi) · profildeki rutin bozulması konuşmada yok (parça 32'de 10 kayıt; kapı yakalamıyor) · «yol yok»
+baş etmede deneme sahnesi · düşük ↔ orta öz-yeterlik · BıRAG'ın ara turda mesajı baştan sona sayması.
+
+**Tarif yankıları (grup 5 → grup 6, 200 kayıtta kullanıcı turları):**
+
+| ifade | grup 5 | grup 6 | kaynak |
+|---|---|---|---|
+| «bir şey denemiyorum / denemedim» | 10 | 45 | baş etme «yol yok» tarifi: «bir şey denemez» |
+| «inanıyorum / inanmıyorum» | 2 | 44 | öz-yeterlik düşük yazar notu «tutamayacağına inanır» (grup 5 sonrası eklendi) + C yorumu; tavan deseni «inanmıyorum»u **kaçırıyordu** |
+| «öğleye / öğlene kadar» | 2 | 10 | C'nin «bütün gün» düzeltmesi |
+| «…dan beri» | 71 | 72 | evre çapası (çapa her kayıtta başka; kalıp değil) |
+
+Ders yine aynı: tarife eklenen alıntılanabilir her yan cümle, tavanı yoksa kalıba dönüşür — ve tavan deseni
+öz-sınamada olumsuz biçimi de sınamalı.
+
+**Parça 33+ (v5d):** «güven / inan» deseni olumsuz biçimi tanıyor (öz-sınamaya «inanmıyorum», «inanılmaz» eklendi) ·
+yeni tavanlar «bir şey denemiyorum / yapmıyorum» 3, «öğleye kadar» 2 · baş etme «yol yok» ve öz-yeterlik düşük
+tarifleri alıntılanabilir yan cümlesiz. A istemine: desteği olmayan profilde gelen mesaj bırakmayla ilgisiz;
+rutin bozulması somut görünür; kısa evre olaya çapalanır. Kapılar: 60 desen (50 kullanıcı kalıbı).
+
+**Ara eğitim (kullanıcı kararı, 2026-11-28):** 1.000 satıra (parça 1–40) ulaşınca bir karar modeli eğitilir —
+hattın gerçek veriyle sınaması ve öğrenme eğrisinin ilk noktası. `scripts/analiz/2026-11-28-nuks-ara-disa-aktar.py`
+(C-birleşik kayıtlar → tek jsonl + manifest; veri Drive'a elle, GitHub'a değil) ve `notebooks/nuks-ara-egitim.ipynb`
+(16-bit LoRA, 2 epok, kalibrasyon yalnız calibration bölmesiyle, test tahminleri dosyaya, geri yükleme hatası
+sonuç dosyasına). Öncesinde TF-IDF taban çizgisi veri makinesinde.
+

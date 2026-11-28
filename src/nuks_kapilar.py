@@ -126,8 +126,8 @@ KULLANICI_KALIP = [
     ("«çay»", r"\bcay\w*", 5, ["çay demledim", "çayımı içtim"], ["kayık", "acaba"]),
     ("«pencere / balkon»", r"\b(pencere|balkon)\w*", 4, ["pencerenin önünde", "balkona çıktım"], ["perde", "kapı önü"]),
     ("«istek» sözcüğü", r"\biste[kg]\w*", 6, ["istek sık geliyor", "isteğim yok"], ["istemiyorum", "isterim"]),
-    ("«güveniyorum / inanıyorum»", r"\bguven(iyorum|im|imi|ebil)\w*|\binan(iyorum|cim|amiyorum|mak)\w*", 4,
-     ["güveniyorum", "inancım yok", "kendime güvenim var"], ["güvenlik"]),                                     # 19 / 17
+    ("«güveniyorum / inanıyorum»", r"\bguven(iyorum|im|imi|ebil)\w*|\binan(iyor|mi|ami|cim|mak|ir)\w*", 4,   # v5d: «inanmıyorum» kaçıyordu
+     ["güveniyorum", "inancım yok", "kendime güvenim var", "inanmıyorum", "inanırım"], ["güvenlik", "inanılmaz"]),                                     # 19 / 17
 
     ("«aylardır / uzun süredir»", r"\b(aylardir|uzun suredir|uzun zamandir|epey oldu)", 7,      # v4: 5 → 7
      ["aylardır içmiyorum", "uzun süredir"], ["uzun bir süre"]),
@@ -147,6 +147,10 @@ KULLANICI_KALIP = [
     ("«bir kerelik»", r"\bbir kereli[kg]\w*", 4, ["bir kerelik içsem", "bir kereliğine"], ["bir kere oldu"]),
     ("«beni (hep) toparlıyor / düzene sokuyor»", r"beni (hep |her seferinde )?(toparl|duzene sok|kendime getir)\w*", 2,
      ["bu beni hep toparlıyor", "beni düzene sokuyor"], ["odamı toparladım"]),
+    # v5d (parça 33+): grup 6 yankıları
+    ("«bir şey denemiyorum / yapmıyorum»", r"\b(bir|hicbir) sey (denem|yapm(iyor|adim|am))\w*", 3,
+     ["bir şey denemiyorum", "hiçbir şey denemedim", "bir şey yapmıyorum"], ["bir şey denedim", "bir şey yapmadan"]),
+    ("«öğleye kadar»", r"\bogle(ye|ne) kadar", 2, ["öğleye kadar sürüyor", "öğlene kadar"], ["öğleden sonra"]),
     ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
