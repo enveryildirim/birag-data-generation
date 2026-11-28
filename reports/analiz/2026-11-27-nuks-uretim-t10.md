@@ -238,3 +238,35 @@ hattın gerçek veriyle sınaması ve öğrenme eğrisinin ilk noktası. `script
 (16-bit LoRA, 2 epok, kalibrasyon yalnız calibration bölmesiyle, test tahminleri dosyaya, geri yükleme hatası
 sonuç dosyasına). Öncesinde TF-IDF taban çizgisi veri makinesinde.
 
+
+## Grup 7 — parça 33–40 (1.000 satıra ulaşıldı)
+
+C: 8 · 10 · 11 · 9 · 16 · 13 · 8 · 8 düzeltildi (parça 33–40 sırasıyla) → **117 aynen · 83 düzeltildi · 0 düşür (%42)**.
+A'nın dört ajanı da son a-kontrol'de 0 ⛔ · 0 ⚠️.
+
+**Kesinti.** Haftalık kullanım limiti (2026-11-28 sabah) A 33–34'ü ve iki B ajanını yarıda kesti; limit sıfırlanınca
+SendMessage ile sürdürüldü (B 37–40 henüz dosya yazmamıştı, baştan yazdı). Pencere başına hız tahmini artık geçersiz:
+bağlayıcı kısıt haftalık limit (≈ 800 satırda doldu).
+
+**v5d / v5e tavanları çalıştı (grup 6 → grup 7, 200 kayıtta kullanıcı turları):** «inanıyorum / inanmıyorum» 44 → 0 ·
+«bir şey denemiyorum» 51 → 4 · «tutarım ama … zorlanırım» 62 → 9 · «öğleye kadar» 10 → 2 · «seyrek / nadiren» 12 → 4.
+**Yerlerine gelen:** «…amayacağımı düşünüyorum» 10 → 32 (A'nın yedeği + C'nin düşük öz-yeterlik düzeltmesi) ·
+«…den beri» 72 → 166 (orkestratörün A istemine eklediği «kısa evreyi olaya çapala» notu; C 33–36, «bayramdan / kış
+tatilinden beri» gibi çapaların süreyi kısa mı uzun mu belirsiz bıraktığını bildirdi). Ders: tavan konan kalıbın yerine
+model tek bir yedek kalıp koyuyor; istemdeki her öneri de bir kalıba dönüşüyor.
+
+**Tavana bağlı eksik.** C 37–38: kayma + hedeften vazgeçme profilinde A, 9 kayıtta vazgeçmeyi hiç yazmamış («anlamı
+kalmadı» tavanı 2) — C ekledi. İpucu: tavan, durumun kendisini de bastırabiliyor.
+
+**C'nin kendi başına bulduğu, kapının sayamadığı parçalar arası kalıplar:** baş etme «yol yok»ta «zaman / saat nasıl
+geçti anlamadım» (7 kayıt), «öğleden sonra başlıyor» (isteğin adı gizlenince neyin başladığı belirsiz), «mutfakta
+ayakta bekliyorum».
+
+**TF-IDF önizlemesi (1.000 satır, kullanıcı turları, kelime 1-2):** relapse_risk 0.60 (çoğunluk 0.32) · recent_lapse
+0.90 (0.72) · craving_level 0.75 (0.24) · self_efficacy 0.85 (0.27). 800 satırdaki önizlemeyle aynı düzey; en güçlü
+öznitelikler parça 1–32'de tarif yankılarıydı («tutarım ama … zorlanırım», «seyrek», «uğraştırıyor» — v5e tavanları).
+Ara eğitimdeki karar modelinin geçmesi gereken taban çizgisi bu.
+
+**Parça 41+ (v5f):** tavanlar «…amayacağımı düşünüyorum» 3, «…den beri» 10 (parça başına). A istemine: evre çapası
+süreyi okunaklı kılmalı (yakın bir olay ya da açık süre sözü); profildeki vazgeçme tavan yüzünden atlanmaz — başka
+sözle yazılır. Kapılar: 64 desen (56 kullanıcı kalıbı).

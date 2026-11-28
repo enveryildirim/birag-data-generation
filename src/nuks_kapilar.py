@@ -151,6 +151,18 @@ KULLANICI_KALIP = [
     ("«bir şey denemiyorum / yapmıyorum»", r"\b(bir|hicbir) sey (denem|yapm(iyor|adim|am))\w*", 3,
      ["bir şey denemiyorum", "hiçbir şey denemedim", "bir şey yapmıyorum"], ["bir şey denedim", "bir şey yapmadan"]),
     ("«öğleye kadar»", r"\bogle(ye|ne) kadar", 2, ["öğleye kadar sürüyor", "öğlene kadar"], ["öğleden sonra"]),
+    # v5e (parça 33+): TF-IDF önizlemesinde düzey taşıyan tarif yankıları
+    ("«uğraştırıyor»", r"\bugrastir\w*", 3, ["kişiyi uğraştırıyor", "beni uğraştırıyor"], ["uğraşıyorum"]),
+    ("«seyrek / nadiren»", r"\b(seyrek|nadiren)\w*", 3, ["seyrek geliyor", "nadiren aklıma geliyor"], ["seyrettim"]),
+    ("«…ebileceğimi sanmıyorum»", r"\w+[ae]bilece\w* (sanmiyorum|zannetmiyorum)", 3,
+     ["tutabileceğimi sanmıyorum", "dayanabileceğimi sanmıyorum"], ["sanmıyorum ki"]),
+    ("«tutarım ama … zorlanırım»", r"\btutarim\b.{0,80}\bzorlanirim", 3,
+     ["evde tutarım ama düğünde zorlanırım"], ["tutarım", "zorlanırım ama tutarım"]),
+    # v5f (parça 41+): grup 7 kaçış kalıpları
+    ("«…amayacağımı düşünüyorum»", r"\w+(amayacag|emeyeceg)\w* dusun\w*", 3,
+     ["duramayacağımı düşünüyorum", "içmeden çıkaramayacağımı düşünüyorum"], ["duramadım", "düşünüyorum"]),
+    ("«…den beri»", r"\w+(dan|den|tan|ten) (beri|bu yana)", 10,
+     ["bayramdan beri", "işe başladığımdan bu yana"], ["beri gel", "bundan sonra"]),
     ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
