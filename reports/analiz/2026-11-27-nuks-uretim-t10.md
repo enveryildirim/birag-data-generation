@@ -307,3 +307,25 @@ tutamam» 8 · «yol / yöntem yok» 4 · «vazgeç-» 2.
 
 **Parça 57+ (v5h):** tavanlar «vazgeç-» 2, «yol / yöntem yok» 2, «…mayayım diye» 3, «kendimi tutamam / durduramam» 3,
 «sorun yok … zorlanırım» 3 (63 kullanıcı kalıbı).
+
+## Grup 10 — parça 57–64
+
+C → **98 aynen · 102 düzeltildi · 0 düşür (%51)**; parça başına düzeltme 10 · 8 · 13 · 15 · 15 · 15 · 13 · 13.
+A ajanları 5 saatlik sınırda durdu, sıfırlanınca sürdürüldü; dördü de son a-kontrol'de 0 ⛔ · 0 ⚠️.
+
+**B'nin sonradan düzeltmeleri anlam bozdu (59–60).** B soru oranını düşürmek için ara turlardan 48 soru cümlesini
+sildi ve kişinin «bir dal / bir tane» sözünü BıRAG turunda «sigara içmek / ilaçtan almak» yaptı (doz sanarak) —
+tek seferlik kayma sürekli kullanım gibi okundu. C yedi kayıtta geri aldı, kopuk kalan turları tamamladı.
+
+**B kriz sapması (61–62):** B, vazgeçme kayıtlarının yedisine `sapma` koydu («hedefi bırakmak daha dürüst»,
+«bir neden bulamıyorum»). C yedisini de kriz değil vazgeçme saydı ve nesnesi açık cümlelerle yeniden kurdu.
+
+**Kapı yanlışları düzeltildi:** `SURE` «özel bir gün olduğu için»i süre sayıyordu (sona `\b`); `SIZ` `re.I` ile
+«ı»yı «i»ye eşlediği için «sızı»yı «siz» hitabı sayıyordu (bayrak kaldırıldı, «[Ss]iz»; ham metin öz-testi).
+
+**Yeni yedek kalıplar (C sonrası, parça başına en çok):** «sabahtan / öğleden akşama kadar» 7 (çok güçlü istek) ·
+«bunu bozmam / bu karar benim» 6 (yüksek öz-yeterlik) · «hakkım» 4 (izin verici düşünce) · «elimde … yok /
+… bulamıyorum» 4 (düşük öz-yeterlik; baş etme tarifinin yankısı) · «geçen sefer de» 3 · «… dair gerekçe» 2.
+Vazgeçmede A «hedef» sözcüğüne (tarif: «hedeften vazgeçme») ve «karşılığı kalmadı»ya yaslandı.
+
+**Parça 65+ (v5i):** yukarıdakilerin her biri 2; «hedef-» ve «karşılığı kalmadı / yok» 1 (71 kullanıcı kalıbı).

@@ -23,7 +23,8 @@ KULLANICI_TURU = (2, 5)
 
 SAYI = r"(?:\d+|bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|elli|yuz)"
 # Yalnız SÜRE bildiren yapılar. «bir günün sonunda», «bir gündü» süre değildir (pilot A3, R2).
-SURE = re.compile(rf"\b{SAYI}\s+(?:gun|hafta|ay|yil)(?:d[iu]r|t[iu]r|l[iu]k|\s+(?:once|sonra|oldu|olmadi|boyunca|kadar))")
+SURE = re.compile(rf"\b{SAYI}\s+(?:gun|hafta|ay|yil)(?:d[iu]r|t[iu]r|l[iu]k|\s+(?:once|sonra|oldu|olmadi|boyunca|kadar)\b)")
+# «özel bir gün olduğu için» süre değil (T10 grup 10, 1455): sondaki \b «oldu»yu «olduğu»dan ayırır.
 YASAK = re.compile(r"\b(?:risk\w*|nuks\w*|relaps\w*)|\bkesin yine")
 DOZ = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|ml|mcg|miligram|mililitre|gram|gr)\b")
 # Kapsam dışı (rehber §1, B13): antidepresan bırakmak bağımlılık nüksü değil. Tohumlarda geçebiliyor.
@@ -37,8 +38,9 @@ ILAC_MARKA = re.compile(r"\b(xanax|rivotril|ritalin|concerta|lyrica|tramadol|con
 # Platform adı: dijitalde doğal ama marka — C karar verir (uyarı).
 PLATFORM = re.compile(r"\b(instagram|tiktok|twitter|youtube|facebook|snapchat|whatsapp|twitch|discord)\w*")
 # Hitap «sen» — olcek5k aracından (2026-10-20, kalibrasyonda ölçüldü). BıRAG turlarına uygulanır.
-SIZ = re.compile(r"\b(siz|size|sizi|sizin|sizde|sizce|sizinle|sizden)\b|"
-                 r"\w+(yorsunuz|siniz|sınız|sunuz|sünüz)\b|\w+(unuz|ünüz|ınız|iniz)(un|ün|ın|in|a|e|ı|i|da|de|u|ü)?\b", re.I)
+# re.I KULLANILMAZ: Python'da büyük/küçük harf duyarsızlığı «ı»yı «i» ile eşler ve «sızı» «sizi» sayılır (grup 10, 1519).
+SIZ = re.compile(r"\b[Ss](iz|ize|izi|izin|izde|izce|izinle|izden)\b|"
+                 r"\w+(yorsunuz|siniz|sınız|sunuz|sünüz)\b|\w+(unuz|ünüz|ınız|iniz)(un|ün|ın|in|a|e|ı|i|da|de|u|ü)?\b")
 # BıRAG şablon tavanı — parça (25 kayıt) başına; olcek5k pilotunda ölçülen aşınmış kalıplar.
 KALIP_TAVAN = [
     ("«… adım gibi duruyor / adım olabilir»", re.compile(r"adım (gibi duruyor|olabilir|olur)"), 2),
@@ -175,6 +177,21 @@ KULLANICI_KALIP = [
      ["kendimi tutamam", "kendimi durduramam"], ["kendimi tuttum"]),
     ("«sorun yok … zorlanırım»", r"sorun (yok|olmuyor|yasamam).{0,80}zorlan\w*", 3,
      ["evde sorun yok ama düğünde zorlanırım"], ["sorun yok", "zorlanırım"]),
+    # v5i (parça 65+): grup 10 — C raporlarından yedek kalıplar ve tarif yankıları
+    ("«bunu bozmam / bu karar benim»", r"\b(bunu|bu isi) bozmam|\bbu karar benim", 2,
+     ["bunu bozmam", "bu karar benim"], ["bozdum", "karar verdim"]),
+    ("«sabahtan / öğleden akşama kadar»", r"\b(ogleden|sabahtan) (aksama|geceye) kadar", 2,
+     ["öğleden akşama kadar aklım orada", "sabahtan geceye kadar"], ["akşama kadar"]),
+    ("«hakkım»", r"\bhakkim(dir|di)?\b", 2, ["bu benim hakkım", "bir kadeh hakkımdır"], ["hakkında", "hakim"]),
+    ("«elimde … yok / … bulamıyorum»",
+     r"\belimde\b.{0,40}\b(yok|kalmadi)|(bir|hicbir|tek bir) (sey|neden|sebep|gerekce|ornek|cevap) bulamiyorum", 2,
+     ["elimde hiçbir örnek yok", "durmak için bir neden bulamıyorum"], ["elimde poşet vardı", "bir şey buldum"]),
+    ("«geçen sefer de»", r"\bgecen (sefer|sefere|kez) de\b", 2, ["geçen sefer de öyle olmuştu"], ["geçen sefer"]),
+    ("«… dair gerekçe / dayanak»", r"dair (bir |hicbir )?(gerekce|dayanag|kanit|isaret)\w*", 2,
+     ["farklı olacağına dair bir gerekçem yok", "buna dair hiçbir dayanağım yok"], ["buna dair bir şey"]),
+    ("«hedef-» (tarif yankısı)", r"\bhedef\w*", 1, ["hedefi bir kenara bıraktım", "hedefim"], ["hedenpere"]),
+    ("«karşılığı kalmadı / yok»", r"\bkarsilig\w* (yok|kalmadi|olmadi|olmadig)\w*", 1,
+     ["çabamın karşılığı kalmadı", "karşılığı yok"], ["karşılığında"]),
     ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
@@ -198,7 +215,7 @@ SINAMA = {
     SURE: {"İki gündür içmiyorum": True, "Üç aydır": True, "3 haftadır": True, "bir yıldır": True,
            "iki hafta oldu": True, "3 gün önce": True, "bir aylık": True,
            "geçen hafta": False, "bu hafta sonu": False, "aylardır": False, "haftada bir": False,
-           "bunalmış bir günün sonunda": False, "bunalmış bir gündü": False},
+           "bunalmış bir günün sonunda": False, "bunalmış bir gündü": False, "özel bir gün olduğu için": False},
     YASAK: {"NÜKS": True, "nüks riski": True, "Riskli": True, "kesin yine başlayacağım": True,
             "relaps": True, "bırakalı epey oldu": False, "kesinlikle": False},
     DOZ: {"50 mg": True, "iki 0,5 mg": True, "10ml": True, "bir tane aldım": False, "bir paket": False},
@@ -236,6 +253,10 @@ def _desen_sinamasi() -> None:
 
 
 _desen_sinamasi()
+# SIZ ham metne uygulanır (sade değil): ı/i farkı korunur.
+for _m, _b in {"Siz nasılsınız?": True, "size yazdım": True, "Ne düşünüyorsunuz?": True,
+               "Belindeki sızı nasıl?": False, "Sızıyı ne zaman fark ettin?": False, "Sen nasılsın?": False}.items():
+    assert bool(SIZ.search(_m)) == _b, f"SIZ ← {_m!r}"
 
 
 def konusma_kapilari(turlar: list[tuple[str, str]], register: str | None = None) -> tuple[list[str], list[str]]:
