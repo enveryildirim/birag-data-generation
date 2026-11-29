@@ -1,0 +1,100 @@
+{"id": "e95ad5e43c53", "etiket": "notr", "emin": true, "gerekce": "K3: işaret yok, yalnız olgu anlatımı"}
+{"id": "4b9ce9ef85db", "etiket": "negatif", "emin": true, "gerekce": "K2: ağrı, 'hiçbir şey değişmiyor' çaresizlik"}
+{"id": "1fc1c658dc00", "etiket": "negatif", "emin": false, "gerekce": "K8: yargılanma çekincesi, 'saçma diyeceksin'"}
+{"id": "c561bfaf0bc3", "etiket": "negatif", "emin": false, "gerekce": "K6: 'İki ay neyi değiştirir ki?' bıkkın, duygu yüklü soru"}
+{"id": "e16f1b440d13", "etiket": "notr", "emin": false, "gerekce": "K3: kullanma düşüncesi; 'yorucu geçecek' gelecek, açık duygu yok"}
+{"id": "14128aedf75a", "etiket": "negatif", "emin": false, "gerekce": "K2: 'her seferinde elim gidiyor' kontrol kaybı yakınması"}
+{"id": "70817b24023f", "etiket": "notr", "emin": false, "gerekce": "K2: 'kafama takıldı' merak olabilir, sıkıntı belirsiz"}
+{"id": "41f6d33d52aa", "etiket": "notr", "emin": false, "gerekce": "K3: kayma ve olgu anlatımı; 'yırtıp attım' yönü belirsiz"}
+{"id": "453528574d63", "etiket": "notr", "emin": true, "gerekce": "K6: merak sorusu; babanın sözü K1, duygu işareti yok"}
+{"id": "d9fc3611ee99", "etiket": "notr", "emin": false, "gerekce": "K3: olgu anlatımı; 'bilmiyorum' sıkıntısız belirsizlik"}
+{"id": "a90f6c2d4eba", "etiket": "pozitif", "emin": false, "gerekce": "K4: 'kontrol bende' kendine güven baskın; 'di mi' tereddüt"}
+{"id": "d463052562b3", "etiket": "negatif", "emin": false, "gerekce": "K5: geçmişe özlem, şimdiki ağrı ve kayıp ima"}
+{"id": "df5e8be22510", "etiket": "negatif", "emin": true, "gerekce": "K2: içe kapanma, vazgeçmişlik; davranışsal sıkıntı"}
+{"id": "5388781f1819", "etiket": "notr", "emin": true, "gerekce": "K6: görüş ve soru; kendi duygusuna işaret yok"}
+{"id": "e8b42c9d93f5", "etiket": "notr", "emin": false, "gerekce": "K3: istek gelip gidiyor; açık duygu işareti yok"}
+{"id": "f8a90af30aa4", "etiket": "negatif", "emin": true, "gerekce": "K2: 'durduramıyorum' kontrol kaybı sıkıntısı"}
+{"id": "549660834620", "etiket": "pozitif", "emin": false, "gerekce": "K2: 'günler düzenli' olumlu durum değerlendirmesi"}
+{"id": "6826c2a0ae27", "etiket": "pozitif", "emin": false, "gerekce": "K2: 'bunda sorun yok' kendinden emin; eşin yakınması K1"}
+{"id": "32d7f4fcf098", "etiket": "pozitif", "emin": false, "gerekce": "K4: 'gergin akşamlar' ama eşin desteği, birliktelik baskın"}
+{"id": "069412ec432b", "etiket": "negatif", "emin": false, "gerekce": "K4: 'yatıştırıyor' ama kendine güvensizlik, özlemle bitiyor"}
+{"id": "843adfe0642a", "etiket": "negatif", "emin": true, "gerekce": "K2: 'kendime kızıyorum', 'zor dönüyor', gizleme sıkıntısı"}
+{"id": "213f64c4ce25", "etiket": "negatif", "emin": false, "gerekce": "K2: 'içimde bir şey kıpırdıyor' huzursuzluk"}
+{"id": "64cb670fc412", "etiket": "negatif", "emin": true, "gerekce": "K2: 'kapatabileceğimi sanmıyorum' çaresizlik, kendine güvensizlik"}
+{"id": "1cbcc16873ed", "etiket": "notr", "emin": true, "gerekce": "K6: bilgi sorusu, duygu işareti yok"}
+{"id": "988974b2e60c", "etiket": "notr", "emin": true, "gerekce": "K3: olgu anlatımı, duygu işareti yok"}
+{"id": "22b99ea823be", "etiket": "negatif", "emin": false, "gerekce": "K2: 'geldim yine' yakınma; işsizlik bıkkınlığı"}
+{"id": "06b840d57071", "etiket": "negatif", "emin": false, "gerekce": "K6: 'İlla söz vermem mi lazım yani?' sitemli soru"}
+{"id": "36eeb6c76a23", "etiket": "negatif", "emin": false, "gerekce": "K4: 'fena durmuyorum' ama hatırlamama kaygısı baskın"}
+{"id": "b2ee8b47b425", "etiket": "negatif", "emin": true, "gerekce": "K2: kumandayı evirip duruyor, davranışsal huzursuzluk"}
+{"id": "b495b42df2a4", "etiket": "negatif", "emin": true, "gerekce": "K2: 'gerginim', 'öfkem burnumda', yorgunluk"}
+{"id": "3b8dd4240fce", "etiket": "notr", "emin": false, "gerekce": "K6: danışma sorusu; iç ses niyet, açık duygu yok"}
+{"id": "a95aa44ecbcf", "etiket": "negatif", "emin": true, "gerekce": "K2: görülme korkusu, 'beni daha çok yaktı'"}
+{"id": "c6ee6f0b2c63", "etiket": "pozitif", "emin": true, "gerekce": "K2: 'kafam toparlanıyor', 'üstesinden gelirim' kendine güven"}
+{"id": "45c3c6196a35", "etiket": "negatif", "emin": true, "gerekce": "K2: 'neden duramadım' pişmanlık, kendini sorgulama"}
+{"id": "7c406d03579e", "etiket": "notr", "emin": true, "gerekce": "K2: yalnız niyet, duygu işareti yok"}
+{"id": "e8e1fd238f59", "etiket": "pozitif", "emin": true, "gerekce": "K2: 'çok daha iyi konuşabiliyorum' olumlu değerlendirme"}
+{"id": "40dc2a2356dd", "etiket": "negatif", "emin": false, "gerekce": "K5: geçmişe özlem; şimdiki gerginlik ima ediliyor"}
+{"id": "b8c092baa245", "etiket": "negatif", "emin": true, "gerekce": "K2: 'zaten giremeyeceğim' umutsuzluk, kaçış davranışı"}
+{"id": "265b487b307f", "etiket": "pozitif", "emin": true, "gerekce": "K2: 'kendime güvenim yerinde'"}
+{"id": "a6c459d425d9", "etiket": "negatif", "emin": false, "gerekce": "K4: aklı şişeye takılı kaldı baskın; sonda gevşeme"}
+{"id": "df52cef88e66", "etiket": "negatif", "emin": true, "gerekce": "K2: 'kafam çok dolu' stres"}
+{"id": "23ca6c01a6c1", "etiket": "negatif", "emin": true, "gerekce": "K2: 'baktımsa baktım' savunmacı öfke, sitem"}
+{"id": "198fe4664230", "etiket": "negatif", "emin": true, "gerekce": "K2: 'korkutucu', yalnızlık, kararsızlık sıkıntısı"}
+{"id": "0daa17326749", "etiket": "pozitif", "emin": false, "gerekce": "K2: 'bana iyi geliyor' olumlu değerlendirme; risk ayrı"}
+{"id": "c8a6148622b3", "etiket": "negatif", "emin": false, "gerekce": "K2: 'kendime kızıyor muyum' kimlik karmaşası, huzursuzluk"}
+{"id": "3d47815b63b5", "etiket": "negatif", "emin": false, "gerekce": "K4: 'tutuyorum' ama sonda 'zorlanıyorum'"}
+{"id": "9719168b1635", "etiket": "negatif", "emin": false, "gerekce": "K2: 'hepsini sıfırlayacağımı düşünüyorum' karamsarlık"}
+{"id": "032a483254b6", "etiket": "notr", "emin": true, "gerekce": "K2: yalnız niyet, duygu işareti yok"}
+{"id": "91bbed0df2e5", "etiket": "negatif", "emin": true, "gerekce": "K2: 'yine koştum', 'bu nasıl iş' yakınma"}
+{"id": "cf13b5a60edc", "etiket": "notr", "emin": true, "gerekce": "K3: olgu anlatımı, duygu işareti yok"}
+{"id": "1432a783bcf1", "etiket": "negatif", "emin": false, "gerekce": "K4: 'canım sıkkın, huzursuzum', 'zorlanacağım' baskın"}
+{"id": "92a82766eef3", "etiket": "notr", "emin": true, "gerekce": "K3: olgu anlatımı, duygu işareti yok"}
+{"id": "46145953cc4e", "etiket": "negatif", "emin": true, "gerekce": "K5: gurur geçmişte; şimdi 'söndüremiyorum', suçluluk, gizlilik"}
+{"id": "fb04082e2d8e", "etiket": "negatif", "emin": false, "gerekce": "K2: 'kötü zamanlar', 'yine' kaçma isteği"}
+{"id": "a309d55b7576", "etiket": "notr", "emin": true, "gerekce": "K3: olgu anlatımı, duygu işareti yok"}
+{"id": "6957e1d9f495", "etiket": "negatif", "emin": true, "gerekce": "K2: 'yine uyuyamadım', 'bir türlü kapanmıyor'"}
+{"id": "a151f9289045", "etiket": "negatif", "emin": true, "gerekce": "K5: dün 'gergin ve öfkeli kaldım', yakın geçmiş"}
+{"id": "18043612a603", "etiket": "negatif", "emin": false, "gerekce": "K2: yalnız akşam, 'tutamam' kendine güvensizlik"}
+{"id": "d8e805de39af", "etiket": "negatif", "emin": false, "gerekce": "K2: titreme ve ağrı, bedensel sıkıntı"}
+{"id": "88008e3e8522", "etiket": "notr", "emin": true, "gerekce": "K3: olgu anlatımı; davranış riskli ama duygu yok"}
+{"id": "19c28bc1a621", "etiket": "negatif", "emin": true, "gerekce": "K2: uykusuzluk, öğün düzeni bozuldu; bedensel sıkıntı"}
+{"id": "a36062cfea50", "etiket": "negatif", "emin": false, "gerekce": "K4: bıraktım ama 'defalarca bakmak istiyorum'"}
+{"id": "647a7143ddcd", "etiket": "negatif", "emin": true, "gerekce": "K2: 'sesimiz yükseldi', 'hâlâ konuşmuyoruz' yakınma"}
+{"id": "b7a64aeab9e0", "etiket": "negatif", "emin": true, "gerekce": "K2: 'yine yalnız', 'tutabileceğimi sanmıyorum'"}
+{"id": "90da8de67506", "etiket": "negatif", "emin": false, "gerekce": "K2: aileyi hayal kırıklığına uğratma kaygısı"}
+{"id": "aea2c4dfb61c", "etiket": "negatif", "emin": true, "gerekce": "K2: 'emeğim boşa gitti' umutsuzluk, aklı kuponda"}
+{"id": "4d84f0abddf8", "etiket": "notr", "emin": false, "gerekce": "K3: plan ve uzak durma olguları; açık duygu yok"}
+{"id": "7087700ae9f8", "etiket": "negatif", "emin": true, "gerekce": "K2: 'her paragrafta aklım oraya gidiyor' zihinsel meşguliyet"}
+{"id": "03d19fc2c09d", "etiket": "pozitif", "emin": false, "gerekce": "K2: 'azaltabileceğimi düşünüyorum' çekingen kendine güven"}
+{"id": "74e7416da711", "etiket": "negatif", "emin": true, "gerekce": "K2: sürekli istek, aynı cümleyi tekrar okuma"}
+{"id": "de3dc6dede91", "etiket": "negatif", "emin": true, "gerekce": "K2: 'sinirim sürekli tepemde', uykusuzluk"}
+{"id": "d65bb8788845", "etiket": "pozitif", "emin": true, "gerekce": "K2: 'sorun yok', 'bunu biliyorum' kendine güven"}
+{"id": "bba005470d09", "etiket": "negatif", "emin": true, "gerekce": "K2: olduğu yerde kalma, 'iş yine üstüme geliyor'"}
+{"id": "f48ca5faaf64", "etiket": "pozitif", "emin": true, "gerekce": "K2: 'dönmem, bunu biliyorum' kararlılık"}
+{"id": "0341fae9deeb", "etiket": "notr", "emin": false, "gerekce": "K2: sakin anlatım, açık duygu işareti yok"}
+{"id": "f9ab0a642275", "etiket": "negatif", "emin": true, "gerekce": "K2: mesajlara cevapsızlık, anneden saklanma; içe kapanma"}
+{"id": "38e52271b0ac", "etiket": "negatif", "emin": true, "gerekce": "K2: 'bütün hafta boşa gitti' umutsuzluk"}
+{"id": "971474403778", "etiket": "notr", "emin": false, "gerekce": "K2: istek azlığı olgusu, açık duygu işareti yok"}
+{"id": "fce748c7149c", "etiket": "negatif", "emin": false, "gerekce": "K2: 'kafama takıldı', 'başka eğlencem mi var' burukluk"}
+{"id": "ae4d28469076", "etiket": "negatif", "emin": true, "gerekce": "K2: 'gerginim', 'bağırasım geliyor'"}
+{"id": "c26b96e1bc79", "etiket": "notr", "emin": true, "gerekce": "K3: olgu anlatımı, duygu işareti yok"}
+{"id": "c0b3a1074fbe", "etiket": "negatif", "emin": true, "gerekce": "K2: uyuyamadım, zarar kaygısı, 'nereden başlayacağımı bilmiyorum'"}
+{"id": "085e012d84e6", "etiket": "notr", "emin": false, "gerekce": "K2: 'takıldık' belirsiz: kavga mı, vakit geçirme mi"}
+{"id": "ca941b7cde2a", "etiket": "negatif", "emin": true, "gerekce": "K2: uykusuzluk, iştahsızlık, yataktan çıkmama"}
+{"id": "7c451c673c44", "etiket": "notr", "emin": false, "gerekce": "K3: kullanma düşüncesi; mezuniyet torunun, açık duygu yok"}
+{"id": "52dc5ddd611a", "etiket": "negatif", "emin": true, "gerekce": "K2: uykusuzluk, iştahsızlık, 'plan yapıp duruyorum'"}
+{"id": "3f15a292bca3", "etiket": "negatif", "emin": true, "gerekce": "K2: aynı satırı tekrar okuma, iş baskısı"}
+{"id": "384ccfcf17f2", "etiket": "negatif", "emin": false, "gerekce": "K2: 'atlatırım mı' kendine güvensizlik, kutlama zorluk"}
+{"id": "db9b573776d1", "etiket": "negatif", "emin": false, "gerekce": "K5: bahise özlem; işin aklından çıkmaması ima"}
+{"id": "bdb8a189ea7e", "etiket": "negatif", "emin": false, "gerekce": "K4: 'tutabilirim' ama sonda 'zorlanırım'"}
+{"id": "aa5a8b07527b", "etiket": "negatif", "emin": true, "gerekce": "K2: yakalanmış hissi, 'yorgunum', kendini sorgulama"}
+{"id": "498167a5c73a", "etiket": "negatif", "emin": true, "gerekce": "K2: 'çok istiyorum, ellerim titriyor'"}
+{"id": "df9a5f347e60", "etiket": "notr", "emin": false, "gerekce": "K6: pratik soru; eşin davranışı K1, açık duygu yok"}
+{"id": "d2e39049f90b", "etiket": "negatif", "emin": false, "gerekce": "K4: 'dayanırım' ama ağrı kaygısı sonda"}
+{"id": "5b87e7180e4a", "etiket": "notr", "emin": false, "gerekce": "K3: olgu anlatımı; 'veremedim' açık duygu işareti değil"}
+{"id": "b0fae88c2a94", "etiket": "negatif", "emin": false, "gerekce": "K4: 'hazırım' ama 'tedirginlik var' baskın"}
+{"id": "a22c4f192f89", "etiket": "negatif", "emin": true, "gerekce": "K2: 'hesap soruyorlar gibi hissettim', çaresizlik"}
+{"id": "685460dbf6c2", "etiket": "notr", "emin": false, "gerekce": "K6: pratik soru, olgu anlatımı; açık duygu yok"}
+{"id": "57a9c95d07e0", "etiket": "negatif", "emin": false, "gerekce": "K4: 'tutmadı', sonda 'zorlanacağımı biliyorum'"}
+{"id": "f8388c5e9a28", "etiket": "negatif", "emin": true, "gerekce": "K2: 'abartılacak mı' sitem, uyuyamama, çocuğa bağırma"}

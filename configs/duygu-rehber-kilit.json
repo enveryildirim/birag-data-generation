@@ -1,0 +1,9 @@
+{
+  "surum": "v2",
+  "tarih": "2026-11-29",
+  "dosyalar": {
+    "docs/duygu/etiket-rehberi.md": "764f79cf3c04a71e3b1e79372f08afca5cf24fa33dcc2b9bdea4f1f755a954f9",
+    "prompts/duygu-etiket.v2.md": "7fa3e331373b9d585a5cd43f8495e5e72978503d2734758fd7f0a9788f74191a"
+  },
+  "dayanak": "reports/analiz/2026-11-29-duygu-pilot.md (pilot-02: Fleiss κ 0,858, oy birliği 89/100)"
+}
