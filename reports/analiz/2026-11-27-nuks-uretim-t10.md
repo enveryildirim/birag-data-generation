@@ -371,7 +371,7 @@ Kullanıcı kararı: üretim park edildi, gerekirse devam edilecek. **Commit'li 
   verilen «1641'i üniversiteye çevir» notu da aynı hatadandı (1641 `ergen`); yaş etiket değil, geri alınmadı.
 
 **Devam etmek için**
-1. `rm data/candidates/nuks/C/parca073.jsonl data/candidates/nuks/C/parca077.jsonl` (yarım dosyalar).
+1. `git rm data/candidates/nuks/C/parca073.jsonl data/candidates/nuks/C/parca077.jsonl` (yarım, sınanmamış dosyalar — kullanıcı isteğiyle commit edildi).
 2. C 73–80'i dört ajanla koş (Sonnet, `c_sablon` + grup 12 özel notları: `ergen` kayıtlarının lise bağlamı;
    1946 «maket bıçaklarını bileyleme» belirsiz imgesi; 1967 / 1968 çekmecedeki hap; 1844 bel ağrısı yoksunluk gibi mi;
    vazgeçmede «sürdürmek …» kalıbı; «uyandığım andan yatana kadar» çok güçlü istek kalıbı).
