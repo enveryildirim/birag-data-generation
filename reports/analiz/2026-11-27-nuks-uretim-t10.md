@@ -329,3 +329,11 @@ tek seferlik kayma sürekli kullanım gibi okundu. C yedi kayıtta geri aldı, k
 Vazgeçmede A «hedef» sözcüğüne (tarif: «hedeften vazgeçme») ve «karşılığı kalmadı»ya yaslandı.
 
 **Parça 65+ (v5i):** yukarıdakilerin her biri 2; «hedef-» ve «karşılığı kalmadı / yok» 1 (71 kullanıcı kalıbı).
+
+## Ara — 1.600 satırda eğitim molası (2026-11-29)
+
+Kullanıcı kararı: üretim parça 64'te (1.600 satır) durduruldu, ara eğitim Colab'da koşulacak, sonra devam.
+Dışa aktarım `nuks-ara-p064.jsonl` (sha `79ba1166be63a2f0`; train 1.154 · calibration 158 · test 288).
+Grup 11'in A dosyaları (parça 65–72) bitti ve a-kontrol'den 0 ⛔ geçti — commit'te; B aşaması durdurulduğu
+için B / C dosyası yok, devamda B'den başlanır. Evre algılayıcısı «geçen perşembe bıraktım» türü gün adı
+çapalarını da tanıyor (A raporları: 1713 ve parça 71–72'de boş uyarı).

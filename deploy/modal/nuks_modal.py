@@ -27,7 +27,7 @@ from pathlib import Path
 
 import modal
 
-HF_REPO = "yildirim34/birag-nuks-ara-p056-gemma4-e4b-merged"   # defterdeki HF_REPO_MERGED (özel depo)
+HF_REPO = "yildirim34/birag-nuks-ara-p064-gemma4-e4b-merged"   # defterdeki HF_REPO_MERGED (özel depo)
 MODEL_DIR = "/models"
 MODEL_YOLU = f"{MODEL_DIR}/{HF_REPO.split('/')[-1]}"
 GPU = "L4"              # 24 GB; E4B 16-bit çıkarımına yeter (T7 eğitim tepesi 17.9 GB)
