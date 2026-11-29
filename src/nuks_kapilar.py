@@ -166,6 +166,15 @@ KULLANICI_KALIP = [
     # v5g (parça 49+): grup 8 (43–48, 150 kayıt) — «geçen X bıraktım» 26, «tek başıma» 16
     ("«geçen X bıraktım»", r"\bgecen \w+ birak\w*", 4, ["geçen cuma bıraktım", "geçen kış bırakmıştım"], ["geçen cuma gittim", "bıraktım"]),
     ("«tek başıma»", r"\btek basima\b", 3, ["tek başıma kalınca", "evde tek başıma"], ["tek başına", "başıma geldi"]),
+    # v5h (parça 57+): grup 9 — tarif / etiket yankıları ve yedek kalıplar
+    ("«vazgeç-»", r"\bvazgec\w*", 2, ["bırakmaktan vazgeçmeyi düşünüyorum", "vazgeçmek geliyor içimden"], ["vaz geldi"]),
+    ("«yol / yöntem yok»", r"\b(yol|yontem|care)\w* (yok|kalmadi|bilmiyorum)", 2,
+     ["başka bir yolum yok", "bir yöntemim yok", "çarem kalmadı"], ["yolda kaldım", "yoldan geçtim"]),
+    ("«…mayayım diye»", r"\w+(mayayim|meyeyim) diye", 3, ["içmeyeyim diye", "bahse girmeyeyim diye"], ["içeyim diye"]),
+    ("«kendimi tutamam / durduramam»", r"kendimi (tutamam|durduramam|tutamayacag)\w*", 3,
+     ["kendimi tutamam", "kendimi durduramam"], ["kendimi tuttum"]),
+    ("«sorun yok … zorlanırım»", r"sorun (yok|olmuyor|yasamam).{0,80}zorlan\w*", 3,
+     ["evde sorun yok ama düğünde zorlanırım"], ["sorun yok", "zorlanırım"]),
     ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]

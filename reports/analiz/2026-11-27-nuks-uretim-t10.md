@@ -288,3 +288,22 @@ bıraktım» 4, «tek başıma» 3 (58 kullanıcı kalıbı). Parça 41–42'nin
 **C'nin yorum kararları:** izolasyonlu profilde kayma sahnesinin toplumsal bağlamı (düğün) izolasyonu bozuyorsa
 izolasyon öncelenir (1033) · «yol / yöntem yok» umutsuzluk gibi okunduğu için olayla değiştirildi (1043, 1050) ·
 kişi bir ad söylemişken BıRAG'ın «bu şey» demesi düzeltildi.
+
+## Grup 9 — parça 49–56
+
+C → **76 aynen · 124 düzeltildi · 0 düşür (%62)**. A'nın dört ajanı da son a-kontrol'de 0 ⛔ · 0 ⚠️.
+
+**Yeni bulgu — B'de ileri bilgi.** `b-girdi` B'ye bir kaydın bütün kullanıcı mesajlarını birden verir; B brifi de
+ara soruyu sıradaki mesajın cevaplayacağı biçimde istediği için B ileriye bakar. Sorun, sorunun henüz söylenmemiş bir
+**olguyu** (kişi, olay, yer) önceden anması: C 53–54'te ~23 kayıtta düzeltildi («Kızının nişanı ne zaman?» nişan
+anılmadan). Sözcük kökü sezgisi (5 harf) düşük isabetli çıktı (çoğu fiil / gün dilimi) — kapı yerine B istemine kural
+eklendi: soru sıradaki mesajın konusuna yönelebilir ama henüz geçmemiş kişi / olay / yer adını anmaz.
+
+**Tarif ve etiket yankıları:** A, «yol yok» baş etmede «bir yöntemim yok / başka bir yolum yok» (tarifin «yol»
+sözcüğü; C 51–52'de 7 kayıt), vazgeçmede «bırakmaktan vazgeçmeyi düşünüyorum» (etiket adının kendisi; parça 53'te 5
+kayıt) yazdı — C hepsini kaldırdı. C'nin kendi yedekleri: desteği bırakmaya bağlamak için «…mayayım diye» (12 kayıt).
+C sonrası sayım (200 kayıt): «sorun yok … zorlanırım» 16 · «geçen X bıraktım» 16 · «…mayayım diye» 12 · «kendimi
+tutamam» 8 · «yol / yöntem yok» 4 · «vazgeç-» 2.
+
+**Parça 57+ (v5h):** tavanlar «vazgeç-» 2, «yol / yöntem yok» 2, «…mayayım diye» 3, «kendimi tutamam / durduramam» 3,
+«sorun yok … zorlanırım» 3 (63 kullanıcı kalıbı).
