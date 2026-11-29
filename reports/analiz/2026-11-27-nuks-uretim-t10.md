@@ -356,3 +356,31 @@ C'nin kendi düzeltmeleri parça 66'da çıplak «duramam / tutamam»ı 8 kayda 
 
 **Parça 73+ (v5j):** «şüphem yok / ne olursa olsun» 2 · «duramam / tutamam» (çıplak) 3 · «gece ikiye / sabaha kadar» 2 ·
 «açıp kapadım / kanalları gezdim» 2 · «inkâr edemem» 1 · «ayrıca bir şey yapmıyorum» 1 (77 kullanıcı kalıbı).
+
+## Grup 12 (parça 73–80) — yarım; iş PARK edildi (2026-11-29, 23:00)
+
+Kullanıcı kararı: üretim park edildi, gerekirse devam edilecek. **Commit'li ve tamam: 1.800 satır (parça 1–72).**
+
+**Grup 12 durumu**
+- A (parça 73–80): bitti, a-kontrol 0 ⛔ — commit'te.
+- B (parça 73–80): bitti, birlestir 0 hata · 0 uyarı — commit'te (`kayit/parca07x.AB.jsonl` dahil).
+- C: dört ajan 5 saatlik limite takıldı. `C/parca073.jsonl` ve `C/parca077.jsonl` yarım ve sınanmamış — **commit'e
+  alınmadı**; devamda silinip C 73–80 baştan koşulur.
+- A brifine bu grupta yanlış bir not girdi («kişi yetişkindir, okul değil») — plan tasarımında satırların %13,5'i
+  `yas_grubu: ergen`. Ajanlara düzeltme gönderildi, `ergen` kayıtları lise bağlamına çevrildi. Grup 11'de C'ye
+  verilen «1641'i üniversiteye çevir» notu da aynı hatadandı (1641 `ergen`); yaş etiket değil, geri alınmadı.
+
+**Devam etmek için**
+1. `rm data/candidates/nuks/C/parca073.jsonl data/candidates/nuks/C/parca077.jsonl` (yarım dosyalar).
+2. C 73–80'i dört ajanla koş (Sonnet, `c_sablon` + grup 12 özel notları: `ergen` kayıtlarının lise bağlamı;
+   1946 «maket bıçaklarını bileyleme» belirsiz imgesi; 1967 / 1968 çekmecedeki hap; 1844 bel ağrısı yoksunluk gibi mi;
+   vazgeçmede «sürdürmek …» kalıbı; «uyandığım andan yatana kadar» çok güçlü istek kalıbı).
+3. `t10_ozet.py 73-80` ile say, kalıp sayımını yap, gerekirse v5k tavanları, günlüğe yaz, commit.
+4. Sonraki gruplar: parça 81–120 (5 grup, 1.000 satır), ardından D v2 karşıtlık (parça 121–124; brif A v5 / B v4'e
+   güncellenmeli), sonra T11 (birleştirme, kapılar, TF-IDF denetimi, dondurma, Data Card).
+5. A talimatı için güncel kurallar: v5j tavanları (77 kalıp) + yaş grubu kuralı («kişinin hayatı `yas_grubu`na
+   uyar»). B şablonuna «bir dal doz değildir» ve «vazgeçme tek başına `sapma` değildir» eklendi.
+
+**Ara eğitim (1.600 satır, gemma4-e2b):** test 288 — relapse_risk macro-F1 0.668 · recent_lapse 0.988 ·
+craving_level 0.872 · self_efficacy 0.969. Model Modal'da yayında (`deploy/modal/nuks_modal.py`, doküman
+`deploy/modal/NUKS-API.md`).
