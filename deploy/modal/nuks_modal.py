@@ -27,10 +27,10 @@ from pathlib import Path
 
 import modal
 
-HF_REPO = "yildirim34/birag-nuks-ara-p064-gemma4-e4b-merged"   # defterdeki HF_REPO_MERGED (özel depo)
+HF_REPO = "yildirim34/birag-nuks-ara-p064-gemma4-e2b-merged"   # defterdeki HF_REPO_MERGED (özel depo)
 MODEL_DIR = "/models"
 MODEL_YOLU = f"{MODEL_DIR}/{HF_REPO.split('/')[-1]}"
-GPU = "L4"              # 24 GB; E4B 16-bit çıkarımına yeter (T7 eğitim tepesi 17.9 GB)
+GPU = "L4"              # 24 GB; E2B 16-bit için bol (eğitim tepesi T4te 12.95 GB)
 YUKLE_4BIT = False      # D7 sonucuna göre True (bitsandbytes 4-bit) yapılabilir — kalibrasyon yeniden ölçülmeli
 IDLE_SECONDS = 300
 URL_LABEL = "birag-nuks-serve"   # -> https://<kullanici>--birag-nuks-serve.modal.run

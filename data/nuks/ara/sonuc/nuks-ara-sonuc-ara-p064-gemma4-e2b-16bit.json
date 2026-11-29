@@ -1,0 +1,297 @@
+{
+ "etiket": "ara-p064-gemma4-e2b-16bit",
+ "model_kisa": "gemma4-e2b",
+ "model": "unsloth/gemma-4-E2B-it",
+ "yukle_4bit": false,
+ "max_seq": 8192,
+ "gpu": "Tesla T4",
+ "gpu_gb": 14.6,
+ "surumler": {
+  "unsloth": "2026.11.12",
+  "unsloth_zoo": "2026.11.12",
+  "transformers": "5.17.0",
+  "torch": "2.14.1+cu130",
+  "peft": "0.21.2",
+  "trl": "1.15.0"
+ },
+ "bf16": false,
+ "veri": {
+  "dosya": "nuks-ara-p064.jsonl",
+  "satir": 1600,
+  "sha256_16": "79ba1166be63a2f0"
+ },
+ "bolme": {
+  "train": 1154,
+  "calibration": 158,
+  "test": 288
+ },
+ "n_item": {
+  "train": 1154,
+  "calibration": 158,
+  "test": 288
+ },
+ "build_rapor": {
+  "train": {
+   "total": 4616,
+   "skipped": 0,
+   "reason": null,
+   "truncated": 0
+  },
+  "calibration": {
+   "total": 632,
+   "skipped": 0,
+   "reason": null,
+   "truncated": 0
+  },
+  "test": {
+   "total": 1152,
+   "skipped": 0,
+   "reason": null,
+   "truncated": 0
+  }
+ },
+ "state_token": {
+  "min": 128,
+  "ortanca": 318.0,
+  "max": 569
+ },
+ "prompt_token": {
+  "min": 937,
+  "ortanca": 1127.0,
+  "max": 1378
+ },
+ "test_once": {
+  "accuracy": 0.2890625,
+  "ece": 0.07715382802093194,
+  "loss": 1.0704113641857274,
+  "record_accuracy": 0.013888888888888888
+ },
+ "egitim_sn": 3798.8,
+ "tepe_bellek_gb": 12.95,
+ "hiper": {
+  "epok": 2,
+  "batch": 4,
+  "ga": 2,
+  "lr": 0.0002,
+  "lora_r": 16,
+  "tohum": 3407,
+  "isinma_adim": 14
+ },
+ "kayip": [
+  {
+   "loss": 1.0724729537963866,
+   "learning_rate": 0.00012857142857142858,
+   "epoch": 0.06920415224913495,
+   "step": 10
+  },
+  {
+   "loss": 1.0549915313720704,
+   "learning_rate": 0.00019983808974196753,
+   "epoch": 0.1384083044982699,
+   "step": 20
+  },
+  {
+   "loss": 1.0653159141540527,
+   "learning_rate": 0.00019854595177171968,
+   "epoch": 0.20761245674740483,
+   "step": 30
+  },
+  {
+   "loss": 1.0533514022827148,
+   "learning_rate": 0.00019597839911327476,
+   "epoch": 0.2768166089965398,
+   "step": 40
+  },
+  {
+   "loss": 1.0098527908325194,
+   "learning_rate": 0.00019216866189242097,
+   "epoch": 0.3460207612456747,
+   "step": 50
+  },
+  {
+   "loss": 1.021942138671875,
+   "learning_rate": 0.00018716604700327514,
+   "epoch": 0.41522491349480967,
+   "step": 60
+  },
+  {
+   "loss": 0.963495922088623,
+   "learning_rate": 0.0001810352999619574,
+   "epoch": 0.4844290657439446,
+   "step": 70
+  },
+  {
+   "loss": 0.7293321132659912,
+   "learning_rate": 0.00017385576694845325,
+   "epoch": 0.5536332179930796,
+   "step": 80
+  },
+  {
+   "loss": 0.7060420036315918,
+   "learning_rate": 0.00016572036788179727,
+   "epoch": 0.6228373702422145,
+   "step": 90
+  },
+  {
+   "loss": 0.5462299823760987,
+   "learning_rate": 0.00015673439381938366,
+   "epoch": 0.6920415224913494,
+   "step": 100
+  },
+  {
+   "loss": 0.41687707901000975,
+   "learning_rate": 0.00014701414424486353,
+   "epoch": 0.7612456747404844,
+   "step": 110
+  },
+  {
+   "loss": 0.3671936750411987,
+   "learning_rate": 0.00013668542188130566,
+   "epoch": 0.8304498269896193,
+   "step": 120
+  },
+  {
+   "loss": 0.36665658950805663,
+   "learning_rate": 0.00012588190451025207,
+   "epoch": 0.8996539792387543,
+   "step": 130
+  },
+  {
+   "loss": 0.35625884532928465,
+   "learning_rate": 0.00011474341486913145,
+   "epoch": 0.9688581314878892,
+   "step": 140
+  },
+  {
+   "loss": 0.2834355354309082,
+   "learning_rate": 0.00010341411101859679,
+   "epoch": 1.0346020761245676,
+   "step": 150
+  },
+  {
+   "loss": 0.2986259460449219,
+   "learning_rate": 9.204062060065914e-05,
+   "epoch": 1.1038062283737025,
+   "step": 160
+  },
+  {
+   "loss": 0.3114918231964111,
+   "learning_rate": 8.077014313467273e-05,
+   "epoch": 1.1730103806228374,
+   "step": 170
+  },
+  {
+   "loss": 0.24885447025299073,
+   "learning_rate": 6.974854491189243e-05,
+   "epoch": 1.2422145328719723,
+   "step": 180
+  },
+  {
+   "loss": 0.30445940494537355,
+   "learning_rate": 5.911847114511497e-05,
+   "epoch": 1.3114186851211072,
+   "step": 190
+  },
+  {
+   "loss": 0.208951997756958,
+   "learning_rate": 4.901749980659617e-05,
+   "epoch": 1.3806228373702423,
+   "step": 200
+  },
+  {
+   "loss": 0.2754157543182373,
+   "learning_rate": 3.9576361047890554e-05,
+   "epoch": 1.4498269896193772,
+   "step": 210
+  },
+  {
+   "loss": 0.24709889888763428,
+   "learning_rate": 3.091724524647861e-05,
+   "epoch": 1.519031141868512,
+   "step": 220
+  },
+  {
+   "loss": 0.24479293823242188,
+   "learning_rate": 2.315222157700797e-05,
+   "epoch": 1.5882352941176472,
+   "step": 230
+  },
+  {
+   "loss": 0.21114330291748046,
+   "learning_rate": 1.638178757452894e-05,
+   "epoch": 1.6574394463667819,
+   "step": 240
+  },
+  {
+   "loss": 0.23038091659545898,
+   "learning_rate": 1.0693568461762238e-05,
+   "epoch": 1.726643598615917,
+   "step": 250
+  },
+  {
+   "loss": 0.27584195137023926,
+   "learning_rate": 6.161183074141319e-06,
+   "epoch": 1.7958477508650519,
+   "step": 260
+  },
+  {
+   "loss": 0.2729015350341797,
+   "learning_rate": 2.843291060205855e-06,
+   "epoch": 1.8650519031141868,
+   "step": 270
+  },
+  {
+   "loss": 0.29109303951263427,
+   "learning_rate": 7.82833688798934e-07,
+   "epoch": 1.934256055363322,
+   "step": 280
+  },
+  {
+   "loss": 0.20678977966308593,
+   "learning_rate": 6.478088794448223e-09,
+   "epoch": 2.0,
+   "step": 290
+  }
+ ],
+ "test_kalibrasyon_once": {
+  "accuracy": 0.875,
+  "ece": 0.03039752340151205,
+  "loss": 0.27615722785903546,
+  "record_accuracy": 0.5555555555555556
+ },
+ "kalibrasyon": {
+  "accuracy": 0.8955696202531646,
+  "ece": 0.016228610861904955,
+  "loss": 0.2805720436675194,
+  "record_accuracy": 0.6265822784810127,
+  "fitted_types": [
+   1,
+   2
+  ]
+ },
+ "test_kalibrasyon_sonra": {
+  "accuracy": 0.875,
+  "ece": 0.030865510770430135,
+  "loss": 0.2791120140801632,
+  "record_accuracy": 0.5555555555555556
+ },
+ "tahmin": {
+  "dosya": "/content/drive/MyDrive/birag-nuks/nuks-ara-tahmin-ara-p064-gemma4-e2b-16bit.jsonl",
+  "satir": 288,
+  "sn": 143.3
+ },
+ "kayit": {
+  "drive": "/content/drive/MyDrive/birag-nuks/ara-p064-gemma4-e2b-16bit/adapter",
+  "merged": "/content/ara-p064-gemma4-e2b-16bit-merged",
+  "hf": "https://huggingface.co/yildirim34/birag-nuks-ara-p064-gemma4-e2b",
+  "hf_merged": "https://huggingface.co/yildirim34/birag-nuks-ara-p064-gemma4-e2b-merged"
+ },
+ "yeniden_yukleme_merged": {
+  "durum": "ok",
+  "max_fark": 0.0030999999999999917
+ },
+ "yeniden_yukleme_adapter": {
+  "durum": "ok",
+  "max_fark": 0.0006999999999999229
+ }
+}
