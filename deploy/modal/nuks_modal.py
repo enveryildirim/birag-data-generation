@@ -12,13 +12,15 @@ Sohbet modelinden (birag_modal.py, llama.cpp + GGUF) farkı: Gemma backbone'lu k
 - Sorular modelle birlikte gelir: defterin model klasörüne yazdığı `nuks-servis.json` (eğitimdeki metinlerin aynısı).
 - İstek yoksa GPU kapanır (scale-to-zero).
 
-Bir kerelik hazırlık:
-    modal secret create huggingface HF_TOKEN=<okuma yetkili token>     # depo ÖZEL; token koda yazılmaz
+Model deposu herkese açık: token gerekmez, yerelde hiçbir şey indirilmez. Model Modal volume'unda yoksa konteyner
+ilk açılışta HF'den indirir (ilk istek birkaç dakika sürer). Depo özel olursa: `modal secret create huggingface
+HF_TOKEN=<token>` ve aşağıdaki HF_SECRET'i True yap.
+
 Adımlar (proje klasöründe):
     1. PAKETLER'i defterin son hücresinin yazdırdığı sürümlerle güncelle (eğitimle aynı Unsloth sürümü şart)
-    2. modal run deploy/modal/nuks_modal.py::download     # modeli volume'a indirir (HF_REPO değişince yeniden)
-    3. modal deploy deploy/modal/nuks_modal.py            # API'yi yayınlar
-    4. uv run deploy/modal/nuks_test_client.py            # deneme isteği
+    2. modal deploy deploy/modal/nuks_modal.py            # API'yi yayınlar
+    3. uv run deploy/modal/nuks_test_client.py            # deneme isteği
+    (isteğe bağlı) modal run deploy/modal/nuks_modal.py::download   # modeli önceden indirir → ilk istek hızlanır
 """
 
 import json
@@ -27,7 +29,8 @@ from pathlib import Path
 
 import modal
 
-HF_REPO = "yildirim34/birag-nuks-ara-p064-gemma4-e2b-merged"   # defterdeki HF_REPO_MERGED (özel depo)
+HF_REPO = "yildirim34/birag-nuks-ara-p064-gemma4-e2b-merged"   # defterdeki HF_REPO_MERGED (herkese açık)
+HF_SECRET = False       # depo özelse True + `modal secret create huggingface HF_TOKEN=...`
 MODEL_DIR = "/models"
 MODEL_YOLU = f"{MODEL_DIR}/{HF_REPO.split('/')[-1]}"
 GPU = "L4"              # 24 GB; E2B 16-bit için bol (eğitim tepesi T4te 12.95 GB)
@@ -63,26 +66,34 @@ server_image = (
 )
 
 
-@app.function(image=download_image, volumes={MODEL_DIR: models},
-              secrets=[modal.Secret.from_name("huggingface")], timeout=60 * 60)
-def download():
+HF_SECRETS = [modal.Secret.from_name("huggingface")] if HF_SECRET else []
+
+
+def _indir() -> Path:
+    """HF'den volume'a indirir (açık depoda token yok). Konteyner içinde çalışır."""
     from huggingface_hub import snapshot_download
 
-    path = snapshot_download(repo_id=HF_REPO, local_dir=MODEL_YOLU, token=os.environ["HF_TOKEN"])
+    path = Path(snapshot_download(repo_id=HF_REPO, local_dir=MODEL_YOLU, token=os.environ.get("HF_TOKEN")))
     models.commit()
-    servis = Path(path) / "nuks-servis.json"
-    if not servis.exists():
+    if not (path / "nuks-servis.json").exists():
         raise SystemExit("⛔ nuks-servis.json yok — model defterin 8. hücresiyle kaydedilmeli")
-    print(f"Model hazır: {path}\n", servis.read_text(encoding="utf-8")[:600])
+    return path
+
+
+@app.function(image=download_image, volumes={MODEL_DIR: models}, secrets=HF_SECRETS, timeout=60 * 60)
+def download():
+    path = _indir()
+    print(f"Model hazır: {path}\n", (path / "nuks-servis.json").read_text(encoding="utf-8")[:600])
 
 
 @app.cls(
     image=server_image,
     gpu=GPU,
     volumes={MODEL_DIR: models},
-    secrets=[modal.Secret.from_name("birag-api-key")],
+    secrets=[modal.Secret.from_name("birag-api-key"), *HF_SECRETS],
     scaledown_window=IDLE_SECONDS,
     timeout=10 * 60,
+    startup_timeout=30 * 60,   # ilk açılışta model indirme + yükleme
     max_containers=1,   # test amaçlı: aynı anda en fazla 1 GPU
 )
 class NuksModel:
@@ -90,6 +101,9 @@ class NuksModel:
     def yukle(self):
         from unsloth import FastDecisionModel
 
+        if not Path(MODEL_YOLU, "nuks-servis.json").exists():
+            print("model volume'da yok — HF'den indiriliyor:", HF_REPO)
+            _indir()
         self.servis = json.loads(Path(MODEL_YOLU, "nuks-servis.json").read_text(encoding="utf-8"))
         self.model, self.tokenizer = FastDecisionModel.from_pretrained(
             model_name=MODEL_YOLU, max_seq_length=self.servis.get("max_seq", 8192), load_in_4bit=YUKLE_4BIT)
