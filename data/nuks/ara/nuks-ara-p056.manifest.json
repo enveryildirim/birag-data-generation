@@ -1,0 +1,31 @@
+{
+ "dosya": "nuks-ara-p056.jsonl",
+ "parca": [
+  1,
+  56
+ ],
+ "satir": 1400,
+ "sha256_16": "4821e92cf0e0bb34",
+ "bolme": {
+  "train": 1020,
+  "test": 246,
+  "calibration": 134
+ },
+ "bolme_x_relapse_risk": {
+  "calibration/0": 48,
+  "calibration/1": 39,
+  "calibration/2": 47,
+  "test/0": 83,
+  "test/1": 79,
+  "test/2": 84,
+  "train/0": 339,
+  "train/1": 343,
+  "train/2": 338
+ },
+ "brif_surumleri": {
+  "A v3 · B v3 · C v3": 100,
+  "A v4 · B v3 · C v3": 75,
+  "A v5 · B v4 · C v4": 1225
+ },
+ "not": "Ara dışa aktarım (T10 sürerken). Dondurulmuş veri seti değil — T11 kapıları ve TF-IDF denetimi yok."
+}
