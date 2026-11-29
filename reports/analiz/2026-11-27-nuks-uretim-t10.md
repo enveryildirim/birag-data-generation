@@ -337,3 +337,22 @@ Dışa aktarım `nuks-ara-p064.jsonl` (sha `79ba1166be63a2f0`; train 1.154 · ca
 Grup 11'in A dosyaları (parça 65–72) bitti ve a-kontrol'den 0 ⛔ geçti — commit'te; B aşaması durdurulduğu
 için B / C dosyası yok, devamda B'den başlanır. Evre algılayıcısı «geçen perşembe bıraktım» türü gün adı
 çapalarını da tanıyor (A raporları: 1713 ve parça 71–72'de boş uyarı).
+
+## Grup 11 — parça 65–72 (ara eğitimden sonra devam)
+
+C → **72 aynen · 128 düzeltildi · 0 düşür (%64)**; parça başına düzeltme 14 · 18 · 17 · 17 · 15 · 15 · 15 · 17.
+A eğitim molasından önce bitmişti (0 ⛔); B ve C molada durdurulup 2026-11-29 akşamı yeniden koşuldu. B şablonuna iki
+kural eklendi: «bir dal / bir tane» doz değildir (başka fiile çevrilmez) ve vazgeçme tek başına `sapma` değildir —
+B bu grupta hiç `sapma` koymadı, «bir dal» çevirisi görülmedi.
+
+**C'nin bulduğu yeni sorunlar:** yüksek öz-yeterlik nesnesiz («bunu bozmayacağım» — neyi?) ya da «şüphem yok /
+ne olursa olsun / kafam yatıyor» ailesinde (parça 69–70'te 11 kayıt); baş etme «yol yok» sahneleri «açıp kapadım /
+kanalları gezdim / oturup kalktım»a ve tarif cümlesine («ne bir şey denedim ne bir şeye baktım», «ayrıca bir şey
+yapmıyorum») yığıldı; rutin bozulması iş yükü sahnelerinde «gece ikiye / sabaha kadar» ile istenmeden geldi; destek
+«yakın şişeleri / kutuları götürdü» ile maddeyi sahneye taşıdı; «aylardır dokunmuyorum» tek kaymayı eskitti.
+Parça 66'da (1641) okul / okul psikoloğu reşit olmayan biri gibi okunuyordu — C üniversiteye çevirdi.
+C'ler arasında tutarsızlık: biri «ayrıca yaptığım bir şey yok» ekledi (1717), öbürü aynı tarifi çıkardı.
+C'nin kendi düzeltmeleri parça 66'da çıplak «duramam / tutamam»ı 8 kayda çıkardı.
+
+**Parça 73+ (v5j):** «şüphem yok / ne olursa olsun» 2 · «duramam / tutamam» (çıplak) 3 · «gece ikiye / sabaha kadar» 2 ·
+«açıp kapadım / kanalları gezdim» 2 · «inkâr edemem» 1 · «ayrıca bir şey yapmıyorum» 1 (77 kullanıcı kalıbı).

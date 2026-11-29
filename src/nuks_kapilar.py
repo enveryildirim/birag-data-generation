@@ -192,6 +192,18 @@ KULLANICI_KALIP = [
     ("«hedef-» (tarif yankısı)", r"\bhedef\w*", 1, ["hedefi bir kenara bıraktım", "hedefim"], ["hedenpere"]),
     ("«karşılığı kalmadı / yok»", r"\bkarsilig\w* (yok|kalmadi|olmadi|olmadig)\w*", 1,
      ["çabamın karşılığı kalmadı", "karşılığı yok"], ["karşılığında"]),
+    # v5j (parça 73+): grup 11 — C raporlarından yedek kalıplar
+    ("«şüphem yok / ne olursa olsun»", r"\bsuphem yok|ne olursa olsun|kafam yatiyor|ne yasarsam yasayayim", 2,
+     ["bırakacağımdan şüphem yok", "ne olursa olsun tutacağım", "buna kafam yatıyor"], ["şüphem var"]),
+    ("«duramam / tutamam» (çıplak)", r"\b(duramam|tutamam)\b", 3, ["orada duramam", "o akşam tutamam"],
+     ["duramadım", "tutamamıştım"]),
+    ("«gece ikiye / sabaha kadar»", r"\b(gece (ikiye|uce|yarisina)|sabaha) kadar", 2,
+     ["gece ikiye kadar ayaktaydım", "sabaha kadar uyumadım"], ["akşama kadar"]),
+    ("«inkâr edemem»", r"\bink[aâ]r edemem", 1, ["bunu inkâr edemem"], ["inkâr ettim"]),
+    ("«açıp kapadım / kanalları gezdim»", r"\bacip kapa\w*|kanal\w* (gezdim|degistirdim)", 2,
+     ["televizyonu açıp kapadım", "kanalları gezdim"], ["kapıyı açtım"]),
+    ("«ayrıca bir şey yapmıyorum» (tarif)", r"\bayrica (yaptigim |bir sey )?(bir sey )?(yok|yapmiyorum|yapmadim)", 1,
+     ["ayrıca yaptığım bir şey yok", "ayrıca bir şey yapmıyorum"], ["ayrıca yürüdüm"]),
     ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
