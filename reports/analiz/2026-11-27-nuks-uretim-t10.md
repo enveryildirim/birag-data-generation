@@ -270,3 +270,21 @@ Ara eğitimdeki karar modelinin geçmesi gereken taban çizgisi bu.
 **Parça 41+ (v5f):** tavanlar «…amayacağımı düşünüyorum» 3, «…den beri» 10 (parça başına). A istemine: evre çapası
 süreyi okunaklı kılmalı (yakın bir olay ya da açık süre sözü); profildeki vazgeçme tavan yüzünden atlanmaz — başka
 sözle yazılır. Kapılar: 64 desen (56 kullanıcı kalıbı).
+
+## Grup 8 — parça 41–48
+
+C: 15 · 17 · 19 · 13 · 12 · 13 · 14 · 17 düzeltildi (parça 41–48 sırasıyla) → **80 aynen · 120 düzeltildi · 0 düşür (%60)**.
+Grup 7'nin %42'sinden yüksek; ayrıştırılamayan üç neden: C istemine parça başına özel notlar (A / B raporlarındaki
+sınır satırları) eklendi · C parça içi ortak kalıpları da çeşitlendiriyor (çok güçlü istekte nesnesiz «aynı düşünce
+dönüyor», vazgeçmede «sıfırlandı / karşılığı kalmadı», destekte «her akşam … diye mesaj», tekrar eden sahne
+aksesuarları) · B dilbilgisi hataları. 5 saatlik limit C 41–42'yi kesti (SendMessage ile sürdürüldü). C 47'nin kendi
+düzeltmesi (1174) «…den beri» tavanını aştı → ajana geri gönderildi, giderildi.
+
+**Kalıp sayımı (parça 43–48, 150 kayıt):** «…den beri» 52 (parça başı tavan 10 tuttu) · «geçen X bıraktım» 26 ·
+«tek başıma» 16 · «sıfırlandı» 2 · «karşılığı kalmadı» 1 (C çeşitlendirdi). **Parça 49+ (v5g):** tavanlar «geçen X
+bıraktım» 4, «tek başıma» 3 (58 kullanıcı kalıbı). Parça 41–42'nin c-birlestir'inde bu iki tavan için kalan uyarılar
+(6 > 4, 5 > 3) A'nın v5g öncesi metninden — kayıtlar uyarıyla girdi.
+
+**C'nin yorum kararları:** izolasyonlu profilde kayma sahnesinin toplumsal bağlamı (düğün) izolasyonu bozuyorsa
+izolasyon öncelenir (1033) · «yol / yöntem yok» umutsuzluk gibi okunduğu için olayla değiştirildi (1043, 1050) ·
+kişi bir ad söylemişken BıRAG'ın «bu şey» demesi düzeltildi.

@@ -163,6 +163,9 @@ KULLANICI_KALIP = [
      ["duramayacağımı düşünüyorum", "içmeden çıkaramayacağımı düşünüyorum"], ["duramadım", "düşünüyorum"]),
     ("«…den beri»", r"\w+(dan|den|tan|ten) (beri|bu yana)", 10,
      ["bayramdan beri", "işe başladığımdan bu yana"], ["beri gel", "bundan sonra"]),
+    # v5g (parça 49+): grup 8 (43–48, 150 kayıt) — «geçen X bıraktım» 26, «tek başıma» 16
+    ("«geçen X bıraktım»", r"\bgecen \w+ birak\w*", 4, ["geçen cuma bıraktım", "geçen kış bırakmıştım"], ["geçen cuma gittim", "bıraktım"]),
+    ("«tek başıma»", r"\btek basima\b", 3, ["tek başıma kalınca", "evde tek başıma"], ["tek başına", "başıma geldi"]),
     ("«boşa gitti»", r"\bbos(a|una) (git|gitt|cik)\w*", 2, ["emeğim boşa gitti", "boşuna gitmiş"], ["boş kaldım"]),
 ]
 KULLANICI_KALIP = [(ad, re.compile(d), t, e, h) for ad, d, t, e, h in KULLANICI_KALIP]
