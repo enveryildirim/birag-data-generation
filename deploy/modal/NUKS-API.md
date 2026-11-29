@@ -3,8 +3,13 @@
 BıRAG sohbetlerini okuyup kişinin **nüks (yeniden kullanıma dönme) uyarı işaretlerini** dört soru üzerinden değerlendiren
 karar modelinin test API'si. Model metin üretmez; her soru için **olasılık** döner.
 
-Sohbet modeliyle ([API.md](API.md)) birlikte kullanılmak üzere tasarlandı: BıRAG'a gönderdiğiniz `messages` dizisinin
-**aynısını** bu API'ye gönderirsiniz.
+Bu API, **BıRAG sohbet API'sine ([API.md](API.md)) ek olarak** çalışır. Sohbet entegrasyonunda **hiçbir şeyi
+değiştirmeniz gerekmez**:
+
+- **Aynı API anahtarı** kullanılır (`BIRAG_API_KEY`). Yeni anahtar yoktur.
+- **Aynı mesaj biçimi** kullanılır (`{"role": "user" | "assistant", "content": "..."}`). Sohbet için zaten tuttuğunuz
+  geçmişi olduğu gibi gönderirsiniz.
+- Tek yeni iş: oturum bittiğinde arka planda **bir** HTTP isteği atıp sonucu dahili kayda yazmak.
 
 > ⚠️ **Araştırma prototipidir, klinik karar aracı değildir.**
 > - Model **sentetik** (yapay olarak üretilmiş) sohbetlerle eğitildi. Gerçek nüks sonuçlarını değil, konuşmadaki uyarı
@@ -14,20 +19,36 @@ Sohbet modeliyle ([API.md](API.md)) birlikte kullanılmak üzere tasarlandı: B�
 
 ---
 
+## Entegrasyon özeti
+
+Uygulanacak adımların tamamı:
+
+1. **Backend'de** (mobil uygulamada değil) bir arka plan işi ekleyin: `nuks_degerlendir(oturum_mesajlari)`.
+2. Oturum bittiğinde bu işi kuyruğa atın (bkz. [Ne zaman çağırmalı](#ne-zaman-çağırmalı)). Sohbet akışı bu işi
+   **beklememeli**.
+3. İş, oturumun mesajlarını `POST /v1/nuks` adresine gönderir (bkz. [Hangi mesajlar gönderilir](#hangi-mesajlar-gönderilir)).
+4. Cevaptaki `model`, `etiket`, `cevap` (olasılıklar dahil) ve `girdi` alanlarını, oturum kimliği ve zamanla birlikte
+   **dahili bir tabloya** yazın.
+5. Sonucu **mobil uygulamaya / kullanıcıya göndermeyin**.
+6. Zaman aşımı **en az 600 sn**; zaman aşımı ve `5xx` hatalarında tekrar deneyin, `400` / `401`'de denemeyin
+   (bkz. [Hata kodları](#hata-kodları)).
+
+---
+
 ## Bağlantı bilgileri
 
 | | |
 |---|---|
 | **Base URL** | `https://yildirim-developer34--birag-nuks-serve.modal.run` |
 | **Uç nokta** | `POST /v1/nuks` |
-| **Kimlik doğrulama** | `Authorization: Bearer <API_KEY>` (anahtar size ayrıca iletilir) |
-| **Girdi sınırı** | Konuşma için yaklaşık 6.900 token; aşan kısımda **en eski** turlar otomatik atılır |
+| **Kimlik doğrulama** | `Authorization: Bearer <API_KEY>`: **sohbet API'siyle aynı anahtar** (`BIRAG_API_KEY`) |
+| **Girdi sınırı** | Konuşma için yaklaşık 6.900 token; aşan kısımda **en eski** turları sunucu kendisi atar |
 | **Biçim** | JSON (UTF-8) |
 
-API anahtarını kodun içine yazmayın, ortam değişkeninde tutun:
+Sohbet API'si için tanımladığınız ortam değişkeni yeterlidir:
 
 ```bash
-export BIRAG_NUKS_KEY="..."
+export BIRAG_API_KEY="..."   # sohbet API'siyle aynı değer
 ```
 
 ---
@@ -42,15 +63,17 @@ import requests
 
 URL = "https://yildirim-developer34--birag-nuks-serve.modal.run/v1/nuks"
 
+# Sohbet API'sine gönderdiğiniz biçimle aynı; BıRAG'ın son cevabı dahil oturumun tamamı
 messages = [
     {"role": "user", "content": "Geçen bahar içkiyi bıraktım ama bu hafta iş yerinde kutlama vardı, bir kadeh içtim."},
     {"role": "assistant", "content": "Kutlamada bir kadeh içtin. Sonrasında neler hissettin?"},
     {"role": "user", "content": "Ertesi gün kendime kızdım. Eşim yanımda, akşamları birlikte yürüyoruz; yine de cuma akşamları aklıma geliyor."},
+    {"role": "assistant", "content": "Cuma akşamları zorlayıcı oluyor. O saatler için neler planlayabiliriz?"},
 ]
 
 resp = requests.post(
     URL,
-    headers={"Authorization": f"Bearer {os.environ['BIRAG_NUKS_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['BIRAG_API_KEY']}"},
     json={"messages": messages},
     timeout=600,
 )
@@ -66,7 +89,7 @@ print(sonuc["relapse_risk"]["answer"], sonuc["relapse_risk"]["probabilities"])
 const resp = await fetch("https://yildirim-developer34--birag-nuks-serve.modal.run/v1/nuks", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.BIRAG_NUKS_KEY}`,
+    Authorization: `Bearer ${process.env.BIRAG_API_KEY}`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({ messages }),
@@ -81,7 +104,7 @@ console.log(cevap.relapse_risk.answer, cevap.relapse_risk.probabilities);
 
 ```bash
 curl https://yildirim-developer34--birag-nuks-serve.modal.run/v1/nuks \
-  -H "Authorization: Bearer $BIRAG_NUKS_KEY" \
+  -H "Authorization: Bearer $BIRAG_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "messages": [
@@ -96,19 +119,29 @@ curl https://yildirim-developer34--birag-nuks-serve.modal.run/v1/nuks \
 
 ## İstek
 
-Gövdede **`messages`** gönderin. Biçim OpenAI / BıRAG sohbet API'siyle aynıdır.
+Gövde: `{"messages": [...]}`. Biçim, sohbet API'sindeki `messages` ile aynıdır.
 
 | Alan | Durum | Açıklama |
 |---|---|---|
-| `messages` | **Zorunlu** | `[{"role": "user" \| "assistant" \| "system", "content": "..."}]` — sohbet sırasıyla |
-| `state` | Alternatif | `messages` yerine hazır metin: `"Kullanıcı: …\nBıRAG: …"` (her tur yeni satırda) |
+| `messages` | **Zorunlu** | `[{"role": "user" \| "assistant" \| "system", "content": "..."}]`, sohbet sırasıyla (eskiden yeniye) |
 
-Kurallar:
+### Hangi mesajlar gönderilir
+
+- **Bir oturumun tamamı:** oturumun ilk kullanıcı mesajından **BıRAG'ın son cevabına kadar** bütün `user` /
+  `assistant` mesajları.
+- `assistant` mesajlarında **yalnız BıRAG'ın cevap metni** (sohbet API'sindeki `message.content`) olmalı. Düşünme
+  metnini (`reasoning_content`) saklıyorsanız bu API'ye **göndermeyin**.
+- Elinizde tam geçmiş varsa **kırpmadan** gönderin; sınır aşılırsa sunucu en eski turları kendisi atar. Sohbet API'si
+  için geçmişi kısaltıyorsanız ve yalnız kısaltılmış hali saklıyorsanız onu göndermeniz de geçerlidir.
+- **Birden çok oturumu birleştirmeyin.** Her oturumu ayrı istekle değerlendirin.
+
+### Kurallar
+
 - **En az bir `user` mesajı** olmalı.
-- `system` mesajları **yok sayılır**. BıRAG'ın sistem promptunu göndermeniz gerekmez, gönderirseniz de zararı yok.
+- `system` mesajları **yok sayılır**. Sohbet API'sine kendi `system` mesajınızı gönderiyorsanız dizide kalabilir.
 - Yalnız `user`, `assistant` ve `system` rolleri kabul edilir. `tool` gibi başka roller `400` döner.
 - `content` düz metin ya da OpenAI içerik parçaları (`[{"type": "text", "text": "..."}]`) olabilir. Boş mesajlar atlanır.
-- API **durumsuzdur** (stateless): her istekte o ana kadarki sohbetin tamamını gönderin.
+- API **durumsuzdur** (stateless) ve **yan etkisizdir**: aynı isteği tekrar göndermek güvenlidir.
 
 ---
 
@@ -147,16 +180,52 @@ Kurallar:
 
 (Biçim örneğidir: `legend` metinleri kısaltıldı, `girdi` ve `sure_sn` değerleri temsilîdir.)
 
+### Tip tanımı (TypeScript)
+
+```ts
+type ScoreSonuc = {
+  type: "score";
+  answer: number;                         // en olası seviye: 0, 1, 2 (craving_level'da 3'e kadar)
+  score: number;                          // beklenen seviye (olasılık ağırlıklı ortalama)
+  confidence: number;                     // answer'ın olasılığı
+  probabilities: Record<string, number>;  // anahtarlar metin: "0", "1", ...
+  legend: Record<string, string>;
+};
+
+type NoulSonuc = {
+  type: "noul";
+  answer: boolean;
+  noul: number;                           // true olasılığı
+  probabilities: { true: number; false: number };
+};
+
+type NuksCevap = {
+  model: string;
+  etiket: string;
+  cevap: {
+    relapse_risk: ScoreSonuc;
+    recent_lapse: NoulSonuc;
+    craving_level: ScoreSonuc;
+    self_efficacy: ScoreSonuc;
+  };
+  girdi: { tur: number; atilan_eski_tur: number; state_token: number };
+  sure_sn: number;
+  uyari: string;
+};
+```
+
+Cevapta ileride ek alanlar olabilir; tanımadığınız alanları yok sayın.
+
 ### Alanlar
 
 | Alan | Açıklama |
 |---|---|
 | `cevap.<soru>.answer` | En olası seviye. `score` sorularında tam sayı (`0`, `1`, …), `recent_lapse`'te `true` / `false` |
-| `cevap.<soru>.probabilities` | Her seviyenin olasılığı (toplam 1). **Kararı buna göre verin**, yalnız `answer`'a değil |
+| `cevap.<soru>.probabilities` | Her seviyenin olasılığı (toplam 1). Anahtarlar **metin** (`"0"`, `"true"`). **Kararı buna göre verin**, yalnız `answer`'a değil |
 | `cevap.<soru>.confidence` | `answer`'ın olasılığı (yalnız `score` tipinde) |
 | `cevap.<soru>.score` | Beklenen seviye, yani olasılıklarla ağırlıklı ortalama (ör. `0.46`: "düşük ile orta arası, düşüğe yakın") |
 | `cevap.<soru>.noul` | `true` olasılığı (yalnız `recent_lapse`) |
-| `cevap.<soru>.legend` | Seviyelerin Türkçe açıklaması; arayüzde etiket olarak kullanılabilir |
+| `cevap.<soru>.legend` | Seviyelerin Türkçe açıklaması (yalnız `score` tipinde); dahili arayüzde etiket olarak kullanılabilir |
 | `girdi.tur` | Modelin okuduğu tur sayısı |
 | `girdi.atilan_eski_tur` | Sınır aşıldığı için atılan en eski tur sayısı (genelde `0`) |
 | `model`, `etiket` | Hangi model sürümünün cevap verdiği; kayıtlarınıza yazın |
@@ -176,23 +245,27 @@ Seviye açıklamalarının tam metni her cevabın `legend` alanında gelir.
 
 ---
 
-## Entegrasyon önerileri
+## Entegrasyon ayrıntıları
 
 ### Ne zaman çağırmalı
 - En uygun an **oturum sonu**: kişi BıRAG ile konuşmayı bitirdiğinde bütün sohbeti bir kez gönderin.
 - Her mesajda çağırmayın. Model tek bir oturumun bütününü okuyacak şekilde eğitildi; çok kısa konuşmalarda sonuç zayıftır.
-- Çağrıyı kullanıcının beklemediği arka planda yapın (kuyruk / iş). Cevap sohbet akışını bekletmemeli.
+- Her oturum için **bir** değerlendirme yapılır. Oturumda hiç kullanıcı mesajı yoksa çağırmayın.
 
 ### Sonucu nasıl kullanmalı
-- Sonucu **dahili kayda** yazın (`model`, `etiket`, zaman ve `probabilities` ile birlikte). Kişiye göstermeyin.
+- Sonucu **dahili kayda** yazın: oturum kimliği, zaman, `model`, `etiket`, her sorunun `probabilities` değerleri ve
+  `girdi`. Ham JSON'u (`cevap` alanının tamamı) saklamak en basit yoldur.
+- Kişiye **göstermeyin**; mobil uygulamaya geri göndermeyin.
 - `answer` yerine **olasılıkları** saklayın. Eşik koyacaksanız (ör. `relapse_risk` için `P(2) ≥ 0.5`), eşiği sizin
   ekibiniz belirlemeli; bu API klinik eşik önermez.
 - En güvenilir sorular `recent_lapse`, `self_efficacy` ve `craving_level`. `relapse_risk` diğerlerinden daha zayıf
-  (aşağıdaki tabloya bakın).
+  (bkz. [Model ve başarı](#model-ve-başarı)).
 
-### Uzun sohbetler
-Konuşma sınırı aşarsa sunucu **en eski** turları atar ve `girdi.atilan_eski_tur` ile bildirir. Modelin eğitildiği
-konuşmalar tek oturumluk ve kısadır; birden çok oturumu art arda birleştirip göndermeyin, her oturumu ayrı değerlendirin.
+### Tekrar deneme
+- Zaman aşımı, bağlantı hatası, `500`, `502`, `503`, `504`: **2 kez** daha deneyin (ör. 30 sn ve 120 sn sonra).
+  İstek yan etkisizdir, tekrar göndermek güvenlidir.
+- `400`, `401`: tekrar denemeyin; isteği / anahtarı düzeltin ve hatayı loglayın.
+- Denemeler tükenirse oturumu "değerlendirilemedi" olarak işaretleyin; sohbet akışını etkilemesin.
 
 ### Python yardımcı fonksiyonu
 
@@ -233,7 +306,8 @@ def ozet(cevap: dict) -> dict:
 | `self_efficacy` | 0.969 | 0.969 | QWK 0.954 |
 
 Bu sayılar **sentetik** test verisinde ölçüldü. Gerçek kullanıcı sohbetlerinde başarı daha düşük olabilir. Model ara
-sürümdür; veri seti tamamlandığında yeni sürüm yayınlanacak ve `model` / `etiket` alanları değişecektir.
+sürümdür; veri seti tamamlandığında yeni sürüm aynı adreste yayınlanacak ve `model` / `etiket` alanları değişecektir.
+Adres, istek ve cevap biçimi değişirse önceden bildirilir.
 
 ---
 
@@ -241,14 +315,18 @@ sürümdür; veri seti tamamlandığında yeni sürüm yayınlanacak ve `model` 
 
 ### Sağlık kontrolü
 `GET /health` anahtar istemez; model yüklüyse `{"durum": "ok", "model": "...", "etiket": "..."}` döner.
+Sunucu kapalıysa bu istek de sunucuyu açar ve model yüklenene kadar bekler.
 
 ### İlk istek yavaş olabilir (soğuk başlangıç)
-Sunucu kullanılmadığında 5 dakika sonra kapanır. Uzun aradan sonraki ilk istek, model yüklenirken **1–3 dakika**
-sürebilir; sunucu açıkken sonraki istekler hızlıdır. İstemci zaman aşımını **en az 600 saniye** yapın.
+Sunucu son istekten **5 dakika** sonra kapanır; sonraki ilk istek, model yüklenirken **1–3 dakika** sürebilir.
+Bu API oturum başına bir kez çağrıldığı için **çağrıların çoğu soğuk başlangıca denk gelir**. Bu normaldir; çağrıyı
+arka planda yapın ve istemci zaman aşımını **en az 600 saniye** tutun. Sunucu açıkken istekler birkaç saniye içinde
+cevaplanır.
 
 ### Kapasite
 Bu bir **test sunucusudur**: tek GPU üzerinde aynı anda bir istek işlenir, diğerleri sıraya girer. Yük testi veya
-toplu (batch) çağrı yapmayın; toplu değerlendirme gerekiyorsa proje sahibiyle görüşün.
+toplu (batch) çağrı yapmayın. Birikmiş oturumları değerlendirecekseniz istekleri **sırayla** (biri bitmeden diğerini
+göndermeden) yapın; toplu değerlendirme gerekiyorsa proje sahibiyle görüşün.
 
 ---
 
@@ -256,10 +334,13 @@ toplu (batch) çağrı yapmayın; toplu değerlendirme gerekiyorsa proje sahibiy
 
 | Kod | Anlamı | Ne yapmalı |
 |---|---|---|
-| `401` | API anahtarı eksik / hatalı (`geçersiz API anahtarı`) | `Authorization: Bearer <API_KEY>` başlığını kontrol edin |
-| `400` | Geçersiz konuşma: kullanıcı mesajı yok, desteklenmeyen rol, boş konuşma ya da `state` biçimi hatalı | `detail` alanındaki mesaja göre isteği düzeltin |
-| `500` | Gövde geçerli JSON değil ya da sunucu hatası | JSON'u kontrol edin; sürerse proje sahibine bildirin |
-| Zaman aşımı | Soğuk başlangıç | Zaman aşımını artırın (≥ 600 sn) ve tekrar deneyin |
+| `401` | API anahtarı eksik / hatalı (`geçersiz API anahtarı`) | `Authorization: Bearer <API_KEY>` başlığını kontrol edin. Tekrar denemeyin |
+| `400` | Geçersiz konuşma: kullanıcı mesajı yok, desteklenmeyen rol ya da boş konuşma | `detail` alanındaki mesaja göre isteği düzeltin. Tekrar denemeyin |
+| `500` | Gövde geçerli JSON değil, `messages` dizi değil ya da sunucu hatası | JSON'u kontrol edin; geçerliyse tekrar deneyin, sürerse proje sahibine bildirin |
+| `502` / `503` / `504` | Sunucu açılıyor ya da geçici hata | Tekrar deneyin |
+| Zaman aşımı | Soğuk başlangıç | Zaman aşımını ≥ 600 sn tutun ve tekrar deneyin |
+
+`400` ve `401` hatalarının gövdesi `{"detail": "..."}` biçimindedir; `5xx` gövdesi düz metin olabilir.
 
 ---
 
