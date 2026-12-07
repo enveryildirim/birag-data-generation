@@ -1,0 +1,181 @@
+"""
+BıRAG bilgi tabanı ajanı (RAG v0) -> Modal serverless API (CPU)
+
+İlk sürüm: sistemi uçtan uca kurmak için küçük bir korpus (`data/rag/v0/korpus.jsonl`, A katmanı: ALO 191,
+denetimli serbestlik, YEDAM, Yeşilay KVKK — 12 resmi sayfa, 38 pasaj). Bilgi tabanı zamanla büyüyecek; korpus
+dosyası değişince yeniden deploy yeterli. ⚠️ RAG modülü İP3'ün işi: bu servis K17 bağlam sözleşmesini uygulayan
+bir yer tutucudur; İP3'ün modülü aynı ucun arkasına geçebilir.
+
+Sözleşme (sohbet modelinin eğitimdeki biçimi, `datasets/v0.2.1` RAG dilimleri):
+    <context kaynak="KISA KAYNAK ADI">\\nPASAJ\\n</context>\\n\\nKULLANICI MESAJI
+Eğitimde her zaman TEK blok vardı → servis en iyi TEK pasajı döner. Benzerlik ESIK altındaysa bağlam dönmez
+(terapötik mesajlara alakasız bağlam eklenmesin).
+
+- Uç: POST <URL>/v1/bilgi
+  · {"soru": "..."}  ya da  {"messages": [...]} (son kullanıcı mesajı)
+  · cevap: {"bulundu", "context", "mesaj" (context + kullanıcı mesajı, sohbet API'sine hazır), "skor", "adaylar"}
+- Kimlik: "Authorization: Bearer <API_KEY>" (birag-api-key)
+
+    modal run deploy/modal/bilgi_modal.py::degerlendir    # kontrol seti: hit@1/@3, eşik taraması (iki model)
+    modal deploy deploy/modal/bilgi_modal.py
+"""
+
+import json
+import os
+from pathlib import Path
+
+import modal
+
+EMBED_MODEL = "BAAI/bge-m3"   # degerlendir sonucuna göre seçildi (bkz. reports/analiz/2026-12-07-rag-v0.md)
+ADAYLAR = ["intfloat/multilingual-e5-base", "BAAI/bge-m3"]
+ESIK = 0.575                  # bge-m3 eşik taraması: 28/33 doğru bağlam · terapötik 0/12 · kapsam dışı 0/8
+CACHE = "/cache"
+URL_LABEL = "birag-bilgi-serve"
+KOK = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/root")   # konteynerde dosya /root altında
+
+app = modal.App("birag-bilgi")
+cache = modal.Volume.from_name("birag-bilgi-cache", create_if_missing=True)
+image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .pip_install("torch==2.14.1", index_url="https://download.pytorch.org/whl/cpu")
+    .pip_install("transformers==5.17.0", "huggingface_hub", "numpy", "fastapi[standard]")
+    .env({"HF_HOME": CACHE})
+    .add_local_file(KOK / "data/rag/v0/korpus.jsonl", "/root/korpus.jsonl")
+    .add_local_file(KOK / "data/rag/v0/degerlendirme.jsonl", "/root/degerlendirme.jsonl")
+)
+
+
+class Gomucu:
+    """E5: mean pooling + «query: / passage: » önekleri · BGE-M3: CLS pooling. İkisi de L2 normalize."""
+
+    def __init__(self, ad: str):
+        import torch
+        from transformers import AutoModel, AutoTokenizer
+
+        torch.set_num_threads(2)
+        self.torch, self.ad = torch, ad
+        self.e5 = "e5" in ad
+        self.tok = AutoTokenizer.from_pretrained(ad)
+        self.model = AutoModel.from_pretrained(ad).eval()
+
+    def __call__(self, metinler: list[str], sorgu: bool):
+        import numpy as np
+
+        if self.e5:
+            metinler = [("query: " if sorgu else "passage: ") + m for m in metinler]
+        out = []
+        with self.torch.no_grad():
+            for i in range(0, len(metinler), 16):
+                g = self.tok(metinler[i:i + 16], padding=True, truncation=True, max_length=512, return_tensors="pt")
+                h = self.model(**g).last_hidden_state
+                if self.e5:
+                    m = g["attention_mask"].unsqueeze(-1).float()
+                    v = (h * m).sum(1) / m.sum(1)
+                else:
+                    v = h[:, 0]
+                out.append(self.torch.nn.functional.normalize(v, dim=-1).numpy())
+        return np.concatenate(out)
+
+
+def korpus() -> list[dict]:
+    return [json.loads(l) for l in open("/root/korpus.jsonl", encoding="utf-8")]
+
+
+def blok(p: dict) -> str:
+    return f'<context kaynak="{p["kaynak"]}">\n{p["metin"]}\n</context>'
+
+
+@app.function(image=image, cpu=4.0, memory=8192, volumes={CACHE: cache}, timeout=30 * 60)
+def degerlendir():
+    import numpy as np
+
+    K = korpus()
+    S = [json.loads(l) for l in open("/root/degerlendirme.jsonl", encoding="utf-8")]
+    for ad in ADAYLAR:
+        g = Gomucu(ad)
+        cache.commit()
+        P = g([p["metin"] for p in K], sorgu=False)
+        Q = g([s["soru"] for s in S], sorgu=True)
+        skor = Q @ P.T
+        pos = [i for i, s in enumerate(S) if s["tur"] == "pozitif"]
+        hit1 = hit3 = 0
+        for i in pos:
+            sira = np.argsort(-skor[i])
+            belgeler = [K[j]["belge_id"] for j in sira[:3]]
+            hit1 += belgeler[0] in S[i]["beklenen"]
+            hit3 += any(b in S[i]["beklenen"] for b in belgeler)
+        en = skor.max(1)
+        print(f"\n## {ad}\n  hit@1 {hit1}/{len(pos)} · hit@3 {hit3}/{len(pos)}")
+        for tur in ("pozitif", "negatif-terapotik", "negatif-kapsam-disi"):
+            v = sorted(en[i] for i, s in enumerate(S) if s["tur"] == tur)
+            print(f"  en yüksek skor · {tur:<20} min {v[0]:.3f} · medyan {v[len(v) // 2]:.3f} · max {v[-1]:.3f}")
+        print("  eşik → pozitifte bağlam döner (ve top-1 doğru) · terapötikte döner · kapsam dışında döner")
+        for e in np.arange(0.30, 0.86, 0.025):
+            dogru = sum(en[i] >= e and K[int(np.argmax(skor[i]))]["belge_id"] in S[i]["beklenen"] for i in pos)
+            ter = sum(en[i] >= e for i, s in enumerate(S) if s["tur"] == "negatif-terapotik")
+            kd = sum(en[i] >= e for i, s in enumerate(S) if s["tur"] == "negatif-kapsam-disi")
+            print(f"  {e:.3f}: {dogru:>2}/{len(pos)} · {ter:>2}/12 · {kd}/8")
+        print("  ıskalar (top-1 yanlış):")
+        for i in pos:
+            j = int(np.argmax(skor[i]))
+            if K[j]["belge_id"] not in S[i]["beklenen"]:
+                print(f"   - {S[i]['soru'][:70]} → {K[j]['belge_id']} ({skor[i, j]:.3f})")
+
+
+@app.cls(image=image, cpu=2.0, memory=4096, volumes={CACHE: cache},
+         secrets=[modal.Secret.from_name("birag-api-key")], scaledown_window=600, timeout=60)
+class Bilgi:
+    @modal.enter()
+    def yukle(self):
+        self.K = korpus()
+        self.g = Gomucu(EMBED_MODEL)
+        cache.commit()
+        self.P = self.g([p["metin"] for p in self.K], sorgu=False)
+
+    @modal.asgi_app(label=URL_LABEL)
+    def api(self):
+        import time
+
+        import numpy as np
+        from fastapi import FastAPI, HTTPException, Request
+
+        web = FastAPI(title="BıRAG bilgi tabanı (RAG v0)")
+
+        @web.get("/health")
+        def health():
+            return {"durum": "ok", "korpus": "rag-v0", "pasaj": len(self.K), "model": EMBED_MODEL, "esik": ESIK}
+
+        @web.post("/v1/bilgi")
+        async def bilgi(req: Request):
+            if req.headers.get("authorization") != f"Bearer {os.environ['API_KEY']}":
+                raise HTTPException(401, "geçersiz API anahtarı")
+            govde = await req.json()
+            if isinstance(govde.get("soru"), str):
+                soru = govde["soru"]
+            elif isinstance(govde.get("messages"), list):
+                k = [m.get("content", "") for m in govde["messages"] if m.get("role") == "user"]
+                if not k:
+                    raise HTTPException(400, "messages içinde kullanıcı mesajı yok")
+                soru = k[-1]
+            else:
+                raise HTTPException(400, "gövde 'soru' ya da 'messages' içermeli")
+            soru = soru.strip()
+            if not soru:
+                raise HTTPException(400, "boş soru")
+            t0 = time.perf_counter()
+            s = (self.g([soru], sorgu=True) @ self.P.T)[0]
+            sira = np.argsort(-s)[:3]
+            en = self.K[int(sira[0])]
+            bulundu = bool(s[sira[0]] >= ESIK)
+            ctx = blok(en) if bulundu else None
+            return {
+                "bulundu": bulundu,
+                "context": ctx,
+                "mesaj": f"{ctx}\n\n{soru}" if bulundu else soru,
+                "skor": round(float(s[sira[0]]), 4),
+                "adaylar": [{"id": self.K[j]["id"], "belge_id": self.K[j]["belge_id"], "skor": round(float(s[j]), 4),
+                             "kaynak": self.K[j]["kaynak"], "kaynak_url": self.K[j]["kaynak_url"]} for j in sira],
+                "esik": ESIK, "model": EMBED_MODEL, "sure_ms": round((time.perf_counter() - t0) * 1000, 1),
+            }
+
+        return web

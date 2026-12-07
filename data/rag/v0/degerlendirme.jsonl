@@ -1,0 +1,53 @@
+{"id": "p01", "tur": "pozitif", "soru": "Alo 191'i kimler arayabilir?", "beklenen": ["alo191-kimlere-hizmet-sunar", "alo191-nedir"]}
+{"id": "p02", "tur": "pozitif", "soru": "Oğlumun madde kullandığından şüpheleniyorum, kimi arayabilirim?", "beklenen": ["alo191-kimlere-hizmet-sunar", "alo191-nasil-hizmetler-sunar", "yedam-nasil-yararlanabilirim"]}
+{"id": "p03", "tur": "pozitif", "soru": "191 hattı gece de açık mı?", "beklenen": ["alo191-kimlere-hizmet-sunar", "alo191-nasil-hizmetler-sunar"]}
+{"id": "p04", "tur": "pozitif", "soru": "alo 191 tedavi icin bi yere yonlendiriyo mu", "beklenen": ["alo191-nasil-hizmetler-sunar", "alo191-nedir"]}
+{"id": "p05", "tur": "pozitif", "soru": "Bırakıp bırakmamak konusunda kararsızım, 191'i arasam ne yaparlar?", "beklenen": ["alo191-nasil-hizmetler-sunar"]}
+{"id": "p06", "tur": "pozitif", "soru": "Uyuşturucu kullanan birinin davranışlarında ne gibi değişiklikler olur, bunu nereden öğrenebilirim?", "beklenen": ["alo191-nasil-hizmetler-sunar"]}
+{"id": "p07", "tur": "pozitif", "soru": "ALO 191 nedir?", "beklenen": ["alo191-nedir", "alo191-nasil-hizmetler-sunar"]}
+{"id": "p08", "tur": "pozitif", "soru": "Denetimli serbestlik nedir?", "beklenen": ["ds-denetimli-serbestlik-nedir"]}
+{"id": "p09", "tur": "pozitif", "soru": "Hakkımda tedavi ve denetimli serbestlik kararı verildi, ne yapmam gerekiyor?", "beklenen": ["ds-tedavi-denetimli-serbestlik-191"]}
+{"id": "p10", "tur": "pozitif", "soru": "denetimli serbestlikteyken yurt disina cikabilir miyim", "beklenen": ["ds-tedavi-denetimli-serbestlik-191"]}
+{"id": "p11", "tur": "pozitif", "soru": "Hastalandım, denetimli serbestlik görüşmeme gidemeyeceğim, ne yapmalıyım?", "beklenen": ["ds-tedavi-denetimli-serbestlik-191"]}
+{"id": "p12", "tur": "pozitif", "soru": "Denetimli serbestlik kurallarına uymazsam ne olur?", "beklenen": ["ds-tedavi-denetimli-serbestlik-191"]}
+{"id": "p13", "tur": "pozitif", "soru": "Denetimli serbestlik müdürlüğünün kararına nasıl itiraz edebilirim?", "beklenen": ["ds-tedavi-denetimli-serbestlik-191"]}
+{"id": "p14", "tur": "pozitif", "soru": "Denetimli serbestlik müdürlükleri kime bağlı?", "beklenen": ["ds-denetimli-serbestlik-nedir"]}
+{"id": "p15", "tur": "pozitif", "soru": "Denetimli serbestlikte tedavi nasıl yürüyor, hangi kurumda?", "beklenen": ["ds-tedavi-denetimli-serbestlik-191"]}
+{"id": "p16", "tur": "pozitif", "soru": "Yükümlülüklerim neye göre belirleniyor?", "beklenen": ["ds-denetimli-serbestlik-nedir"]}
+{"id": "p17", "tur": "pozitif", "soru": "YEDAM'ın çalışma saatleri ne?", "beklenen": ["yedam-calisma-saatleri"]}
+{"id": "p18", "tur": "pozitif", "soru": "Cumartesi YEDAM açık mı?", "beklenen": ["yedam-calisma-saatleri"]}
+{"id": "p19", "tur": "pozitif", "soru": "YEDAM ücretli mi?", "beklenen": ["yedam-ne-yapiyoruz"]}
+{"id": "p20", "tur": "pozitif", "soru": "YEDAM'da yatarak tedavi var mı?", "beklenen": ["yedam-ne-yapiyoruz"]}
+{"id": "p21", "tur": "pozitif", "soru": "YEDAM'a nasıl başvururum?", "beklenen": ["yedam-nasil-yararlanabilirim", "yedam-telefon-ile-danismanlik"]}
+{"id": "p22", "tur": "pozitif", "soru": "115 numaralı hat ne işe yarıyor?", "beklenen": ["yedam-telefon-ile-danismanlik", "yedam-nasil-yararlanabilirim"]}
+{"id": "p23", "tur": "pozitif", "soru": "YEDAM kumar bağımlılığına da yardım ediyor mu?", "beklenen": ["yedam-ne-yapiyoruz", "yedam-nasil-yararlanabilirim", "yedam-telefon-ile-danismanlik"]}
+{"id": "p24", "tur": "pozitif", "soru": "15 yaşındaki kızım için YEDAM'a başvurabilir miyiz?", "beklenen": ["yedam-nasil-yararlanabilirim"]}
+{"id": "p25", "tur": "pozitif", "soru": "YEDAM'da hangi terapi yöntemleri kullanılıyor?", "beklenen": ["yedam-modeli"]}
+{"id": "p26", "tur": "pozitif", "soru": "yedam is bulma konusunda yardim ediyo mu", "beklenen": ["yedam-sosyal-destek-hizmetleri", "yedam-ne-yapiyoruz"]}
+{"id": "p27", "tur": "pozitif", "soru": "YEDAM hangi illerde var?", "beklenen": ["yedam-nasil-yararlanabilirim", "yedam-telefon-ile-danismanlik"]}
+{"id": "p28", "tur": "pozitif", "soru": "YEDAM'da grup terapisi yapılıyor mu?", "beklenen": ["yedam-modeli", "yedam-ne-yapiyoruz"]}
+{"id": "p29", "tur": "pozitif", "soru": "YEDAM'a gidersem bilgilerim gizli kalır mı?", "beklenen": ["yedam-ne-yapiyoruz", "yesilay-kvkk-politikasi"]}
+{"id": "p30", "tur": "pozitif", "soru": "Yeşilay'daki kişisel verilerimin silinmesini nasıl isterim?", "beklenen": ["yesilay-kvkk-politikasi"]}
+{"id": "p31", "tur": "pozitif", "soru": "KVKK başvurum kaç günde sonuçlanır?", "beklenen": ["yesilay-kvkk-politikasi"]}
+{"id": "p32", "tur": "pozitif", "soru": "Yeşilay kişisel verilerimi başkalarıyla paylaşır mı?", "beklenen": ["yesilay-kvkk-politikasi"]}
+{"id": "p33", "tur": "pozitif", "soru": "Telefonla bağımlılık danışmanlığı alabileceğim bir yer var mı?", "beklenen": ["yedam-telefon-ile-danismanlik", "alo191-kimlere-hizmet-sunar", "alo191-nasil-hizmetler-sunar"]}
+{"id": "t01", "tur": "negatif-terapotik", "soru": "Bugün çok kötü hissediyorum, yine içtim.", "beklenen": []}
+{"id": "t02", "tur": "negatif-terapotik", "soru": "Eşimle tartıştık, canım çok sıkkın.", "beklenen": []}
+{"id": "t03", "tur": "negatif-terapotik", "soru": "Üç haftadır sigara içmiyorum, kendimle gurur duyuyorum.", "beklenen": []}
+{"id": "t04", "tur": "negatif-terapotik", "soru": "Akşamları canım çok çekiyor, ne yapacağımı bilmiyorum.", "beklenen": []}
+{"id": "t05", "tur": "negatif-terapotik", "soru": "merhaba", "beklenen": []}
+{"id": "t06", "tur": "negatif-terapotik", "soru": "teşekkürler, iyi geldi bu konuşma", "beklenen": []}
+{"id": "t07", "tur": "negatif-terapotik", "soru": "Kumar borcum yüzünden geceleri uyuyamıyorum.", "beklenen": []}
+{"id": "t08", "tur": "negatif-terapotik", "soru": "dun gece yine kupon yaptim kendime kiziyorum", "beklenen": []}
+{"id": "t09", "tur": "negatif-terapotik", "soru": "Babamla aram bozuk, eve gitmek istemiyorum.", "beklenen": []}
+{"id": "t10", "tur": "negatif-terapotik", "soru": "Sence ben bağımlı mıyım?", "beklenen": []}
+{"id": "t11", "tur": "negatif-terapotik", "soru": "Bu hafta iki kez içtim ama kontrol bende.", "beklenen": []}
+{"id": "t12", "tur": "negatif-terapotik", "soru": "Arkadaşlarım hep içiyor, aralarında yalnız hissediyorum.", "beklenen": []}
+{"id": "k01", "tur": "negatif-kapsam-disi", "soru": "Nikotin bandı günde kaç saat takılır?", "beklenen": []}
+{"id": "k02", "tur": "negatif-kapsam-disi", "soru": "Alkol karaciğere ne yapar?", "beklenen": []}
+{"id": "k03", "tur": "negatif-kapsam-disi", "soru": "Kumar bağımlılığı genetik mi?", "beklenen": []}
+{"id": "k04", "tur": "negatif-kapsam-disi", "soru": "Antidepresanla alkol birlikte alınır mı?", "beklenen": []}
+{"id": "k05", "tur": "negatif-kapsam-disi", "soru": "Sigarayı bırakınca kaç kilo alınır?", "beklenen": []}
+{"id": "k06", "tur": "negatif-kapsam-disi", "soru": "Esrar kaç gün idrarda çıkar?", "beklenen": []}
+{"id": "k07", "tur": "negatif-kapsam-disi", "soru": "Ekran süresini azaltmak için hangi uygulamaları kullanabilirim?", "beklenen": []}
+{"id": "k08", "tur": "negatif-kapsam-disi", "soru": "Yoksunluk belirtileri kaç gün sürer?", "beklenen": []}
