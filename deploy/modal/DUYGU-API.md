@@ -32,7 +32,7 @@ Bu API, [sohbet API'si](API.md) ve [nüks API'si](NUKS-API.md) ile aynı düzend
 
 | | |
 |---|---|
-| **Base URL** | `https://<kullanici>--birag-duygu-serve.modal.run` (yayınlanınca kesinleşir) |
+| **Base URL** | `https://yildirim-developer34--birag-duygu-serve.us-east.modal.run` |
 | **Uç nokta** | `POST /v1/duygu` · sağlık: `GET /health` |
 | **Kimlik** | `Authorization: Bearer <BIRAG_API_KEY>` |
 | **Girdi sınırı** | mesaj başına 256 token (uzun kısım kesilir); toplu istekte en çok 64 metin |
@@ -62,7 +62,7 @@ Bu API, [sohbet API'si](API.md) ve [nüks API'si](NUKS-API.md) ile aynı düzend
 {
   "etiket": "pozitif",
   "olasiliklar": {"pozitif": 0.91, "notr": 0.07, "negatif": 0.02},
-  "model": "<hf-deposu>",
+  "model": "yildirim34/birag-duygu-berturk",
   "sure_ms": 38.2
 }
 ```
@@ -82,7 +82,7 @@ Toplu istekte: `{"sonuclar": [{"etiket": …, "olasiliklar": {…}}, …], "mode
 ```python
 import os, requests
 
-URL = "https://<kullanici>--birag-duygu-serve.modal.run/v1/duygu"
+URL = "https://yildirim-developer34--birag-duygu-serve.us-east.modal.run/v1/duygu"
 
 def duygu(metin: str) -> dict | None:
     try:

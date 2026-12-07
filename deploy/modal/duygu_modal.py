@@ -15,7 +15,7 @@ Adımlar (proje klasöründe):
     1. Defterin 6. hücresiyle modeli HF'ye gönder; HF_REPO'yu doldur
     2. modal deploy deploy/modal/duygu_modal.py
     3. curl -H "Authorization: Bearer $BIRAG_API_KEY" -H "Content-Type: application/json" \\
-            -d '{"metin": "Bugün çok iyi geçti"}' https://<kullanici>--birag-duygu-serve.modal.run/v1/duygu
+            -d '{"metin": "Bugün çok iyi geçti"}' https://yildirim-developer34--birag-duygu-serve.us-east.modal.run/v1/duygu
 """
 
 import os
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import modal
 
-HF_REPO = ""            # ör. "yildirim34/birag-duygu-berturk-v0.1" — defterin push_to_hub hedefi
+HF_REPO = "yildirim34/birag-duygu-berturk"   # duygu-v0.1.1 ile eğitilen model (test acc 0,897)
 HF_SECRET = False       # depo özelse True + `modal secret create huggingface HF_TOKEN=...`
 MODEL_DIR = "/models"
 MAX_LEN = 256           # defterle aynı

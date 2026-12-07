@@ -113,7 +113,7 @@ Brif: [`prompts/duygu-etiket.v1.md`](../../prompts/duygu-etiket.v1.md) · uyum:
 | D-T4 | Locked test etiketleme (Sonnet · Haiku · Opus, çoğunluk oyu) | ✅ Fleiss κ 0,78 · gold 18 / 108 / 174 · hakem 0 |
 | D-T5 | Eğitim havuzu etiketleme + pozitif tamamlama | ✅ 3.000 doğal (Sonnet) + 978/1.000 üretim; `datasets/duygu-v0.1.0` ([rapor](../../reports/analiz/2026-11-30-duygu-egitim-ve-uretim.md)) |
 | D-T6 | Colab defteri: BERTurk + baz çizgiler | ✅ v0.1.1: test acc **0,897** · macro-F1 0,887 [0,83–0,93] · ECE 0,034 · CPU p50 81 ms (v0.1.0: 0,82). Qwen zero-shot baz çizgisi açık |
-| D-T7 | Modal servisi + DUYGU-API.md + LangGraph düğüm örneği | ◐ `deploy/modal/duygu_modal.py` (CPU) + `DUYGU-API.md` hazır; HF_REPO eğitimden sonra |
+| D-T7 | Modal servisi + DUYGU-API.md + LangGraph düğüm örneği | ◐ yayında (2026-12-07): `yildirim34/birag-duygu-berturk`, CPU; /health 200, soğuk açılış ~29 sn (ilk indirme), sıcak istek ~0,5 sn (Türkiye→us-east). Anahtarlı uç denemesi ve LangGraph örneği açık |
 
 ---
 
