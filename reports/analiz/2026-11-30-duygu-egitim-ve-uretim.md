@@ -113,3 +113,58 @@ test ile yinelenen metin yok, rehber SHA'sı tutuyor.
 
 Dev ve test doğal dağılımda olduğu için pozitif F1 küçük örneklemle (15 / 18) ölçülür; güven aralığı
 raporlanmalı.
+
+---
+
+## 4. İlk eğitim sonucu (D-T6) — BERTurk, Colab T4
+
+Defter `notebooks/duygu-berturk-egitim.ipynb` (`585e545`), `dbmdz/bert-base-turkish-cased`, 4 epoch, lr 2e-5,
+dev macro-F1 ile model seçimi. Sayılar Colab çıktısından (kullanıcı 2026-12-07 aktardı).
+
+| locked test (n=300) | değer |
+|---|---|
+| accuracy | **0,820** (çoğunluk sınıfı baz çizgisi 0,58) |
+| macro-F1 | **0,810** · %95 GA [0,740 – 0,864] |
+| pozitif F1 | 0,789 (15/18 yakalandı) · %95 GA [0,615 – 0,909] |
+| nötr F1 / negatif F1 | 0,806 / 0,835 |
+| BıRAG / nüks | acc 0,820 / 0,820 · macro-F1 0,755 / 0,836 |
+| oy birliği olan / olmayan | acc 0,863 (n=248) / 0,615 (n=52) |
+| ECE | 0,046 |
+| CPU gecikmesi (2 iş parçacığı) | p50 81 ms · p95 127 ms · max 382 ms |
+
+Karışıklık (satır gold, sütun tahmin; pozitif · nötr · negatif):
+
+```
+pozitif   15    2    1
+notr       1  102    5
+negatif    4   41  129
+```
+
+- **Baskın hata: negatif → nötr (41/174, negatiflerin %24'ü).** Negatif recall 0,74, nötr precision 0,70.
+  Hataların çoğu örtük sıkıntı ve kaygı: *«…orada zorlanırım»*, *«aklım hep orada»*, *«ödeyemiyorum, son
+  uyarı geldi»*, *«iki gündür hiç uyumadım»*. Rehber bunları `negatif` sayıyor (P4, P5, bedensel sıkıntı)
+  ama eğitim etiketçisi Sonnet çoğunu `notr` etiketlemişti (§1 kayma denetimi: sabit nötr eğilimi).
+  Model bu eğilimi öğrenmiş.
+- Pozitif ve kalibrasyon iyi; gecikme form hedefinin (< 1 sn) çok altında.
+- **Form hedefi %90'ın altında.** Tavan: eğitim etiketçisi Sonnet'in gold'la uyumu %94.
+
+---
+
+## 5. Hedefli yeniden etiketleme → `duygu-v0.1.1`
+
+`uv run python scripts/analiz/2026-12-07-duygu-yeniden-etiket.py girdi|kur`. Test değişmedi.
+
+- **Eğitim:** Sonnet'in `notr` + `emin: false` dediği 530 doğal mesajı Opus kör etiketledi; Opus'un etiketi
+  geçer. Sonuç: nötr 344 · **negatif 164** · pozitif 22. ⚠️ Yalnız bu sınıf seçildi (bilinen eğilimin
+  yeri); Sonnet'in `negatif` / `pozitif` etiketlerine dokunulmadı.
+- **Dev:** 303 mesaj, Sonnet (mevcut) + Haiku + Opus → çoğunluk; 23 etiket değişti (nötr→negatif 14,
+  nötr→pozitif 5, negatif→nötr 4), üçü farklı 1 (Opus'un etiketi).
+- Bir Haiku etiketçisi dev'de `860fc6713889`'u kriz sınırında bildirdi (ilaç saklama); etiket `negatif`.
+
+| bölme | pozitif | nötr | negatif |
+|---|---|---|---|
+| train (v0.1.0 → v0.1.1) | 681 → 703 | 1.422 → 1.236 | 1.572 → 1.736 |
+| dev (v0.1.0 → v0.1.1) | 15 → 20 | 123 → 108 | 165 → 175 |
+| test (değişmez) | 18 | 108 | 174 |
+
+Dev dağılımı artık test gold'una çok yakın.

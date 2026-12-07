@@ -1,0 +1,45 @@
+{
+  "surum": "duygu-v0.1.1",
+  "temel": "duygu-v0.1.0",
+  "betik": "scripts/analiz/2026-12-07-duygu-yeniden-etiket.py",
+  "duzelt": {
+    "n": 530,
+    "opus_sonucu": {
+      "notr": 344,
+      "negatif": 164,
+      "pozitif": 22
+    }
+  },
+  "dev": {
+    "n": 303,
+    "degisen": 23,
+    "gecisler": {
+      "notr→pozitif": 5,
+      "notr→negatif": 14,
+      "negatif→notr": 4
+    },
+    "ucu_farkli": 1
+  },
+  "bolmeler": {
+    "train": {
+      "pozitif": 703,
+      "notr": 1236,
+      "negatif": 1736
+    },
+    "dev": {
+      "pozitif": 20,
+      "notr": 108,
+      "negatif": 175
+    },
+    "test": {
+      "pozitif": 18,
+      "notr": 108,
+      "negatif": 174
+    }
+  },
+  "dosyalar": {
+    "dev.jsonl": "b4405077a35d63ae5c73a4f1563ce0289378e01a2812e3648b51aaf00ca096cb",
+    "test.jsonl": "0a5dcb2e827bf3a5ed8915bb2ded15a20acf00d10bfcf9f2ea93797144125016",
+    "train.jsonl": "bf0581bb63675f3fdd849e1f6ec0ed2b7e11d1c929839a20d90a28df621b8ac3"
+  }
+}
