@@ -1,5 +1,9 @@
 # BıRAG Duygu Analizi API
 
+> 🔀 **Uygulamanın bu API'yi çağırması gerekmez:** [koordinatör](KOORDINATOR-API.md) her kullanıcı mesajında
+> çağırır ve sonucu `birag.duygu` alanında döner. Bu doküman etiketlerin anlamı ve ruh hali takibi için
+> referanstır. Giriş: [README.md](README.md).
+
 Kullanıcının yazdığı bir mesajın **duygu tonunu** `pozitif` · `notr` · `negatif` olarak sınıflar ve üç sınıfın
 olasılığını döner. Ruh hali takibinin girdisidir (öneri formu İP4: duygu analizi ajanı).
 

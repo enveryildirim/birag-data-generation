@@ -1,5 +1,9 @@
 # BıRAG API
 
+> 🔀 **Uygulamalar artık [koordinatör](KOORDINATOR-API.md) üzerinden bağlanır** (2026-12-07). Bu doküman sohbet
+> parametrelerinin referansıdır; **adres olarak** `https://yildirim-developer34--birag-koordinator-serve.us-east.modal.run/v1`
+> kullanın. Bu sayfadaki `birag-api-serve` adresini doğrudan çağırmak **kriz katmanını atlar**. Giriş: [README.md](README.md).
+
 Bağımlılıkla mücadele eden kişilere destek olmak üzere ince ayar yapılmış **BıRAG** modelinin (Gemma 4 26B tabanlı) test API'si.
 API **OpenAI uyumludur**: OpenAI SDK'sı veya OpenAI destekleyen herhangi bir kütüphane (LangChain, LlamaIndex, Vercel AI SDK…) ile çalışır.
 

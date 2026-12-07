@@ -1,5 +1,9 @@
 # BıRAG Nüks Karar Modeli API
 
+> 🔀 **Artık [koordinatörün `/v1/oturum-kapat` ucu](KOORDINATOR-API.md#post-v1oturum-kapat--nüks) üzerinden çağrılır**
+> (2026-12-07; gövde ve cevap biçimi aynı). Bu doküman sonucun anlamı, ne zaman çağrılacağı ve kaydı için
+> referanstır; aşağıdaki `birag-nuks-serve/v1/nuks` adresini doğrudan çağırmanız gerekmez. Giriş: [README.md](README.md).
+
 BıRAG sohbetlerini okuyup kişinin **nüks (yeniden kullanıma dönme) uyarı işaretlerini** dört soru üzerinden değerlendiren
 karar modelinin test API'si. Model metin üretmez; her soru için **olasılık** döner.
 
