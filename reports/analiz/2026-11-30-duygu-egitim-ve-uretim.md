@@ -168,3 +168,25 @@ negatif    4   41  129
 | test (değişmez) | 18 | 108 | 174 |
 
 Dev dağılımı artık test gold'una çok yakın.
+
+## 6. İkinci eğitim (v0.1.1) — Colab T4, aynı defter ve hiperparametreler
+
+| locked test (n=300) | v0.1.0 | **v0.1.1** |
+|---|---|---|
+| accuracy | 0,820 | **0,897** |
+| macro-F1 (%95 GA) | 0,810 [0,740–0,864] | **0,887 [0,832–0,929]** |
+| pozitif F1 (%95 GA) | 0,789 [0,615–0,909] | 0,872 [0,743–0,966] |
+| nötr F1 / negatif F1 | 0,806 / 0,835 | 0,873 / 0,915 |
+| negatif recall | 0,741 | 0,897 |
+| BıRAG / nüks macro-F1 | 0,755 / 0,836 | 0,837 / 0,906 |
+| oy birliği olan / olmayan acc | 0,863 / 0,615 | **0,931** / 0,731 |
+| ECE | 0,046 | 0,034 |
+
+Karışıklık v0.1.1 (satır gold; pozitif · nötr · negatif): `[[17,0,1],[2,96,10],[2,16,156]]`.
+
+- Negatif → nötr 41 → 16. Hatalar artık iki yönlü (16 negatif→nötr, 10 nötr→negatif); kalanların çoğu
+  etiketçilerin de bölündüğü mesajlar (oy birliği olmayan 52 mesajda acc 0,73).
+- **Form hedefi (ruh hali modülü doğruluğu ≥ %90):** 0,897, güven aralığı %90'ı içeriyor ⇒ hedef düzeyinde.
+  Ölçüt Claude etiketleri (çoğunluk oyu); insan doğrulaması yok — makalede sınırlılık.
+- Gecikme v0.1.0 ile aynı mimari (CPU p50 ~81 ms).
+- Sonraki: modeli HF'ye gönder → `deploy/modal/duygu_modal.py` `HF_REPO` → `modal deploy`.
