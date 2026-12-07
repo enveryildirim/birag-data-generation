@@ -1,0 +1,60 @@
+{
+  "surum": "duygu-v0.1.0",
+  "betik": "scripts/analiz/2026-11-30-duygu-veri-seti.py",
+  "tohum": 20261130,
+  "rehber": {
+    "docs/duygu/etiket-rehberi.md": "764f79cf3c04a71e3b1e79372f08afca5cf24fa33dcc2b9bdea4f1f755a954f9",
+    "prompts/duygu-etiket.v2.md": "7fa3e331373b9d585a5cd43f8495e5e72978503d2734758fd7f0a9788f74191a"
+  },
+  "girdiler": {
+    "data/duygu/havuz.jsonl": "68e53d25b831a89249d6ea93cdfa725558313aefd571f5d33d21970d1a74c4c0",
+    "data/duygu/test.gold.jsonl": "b885414b402c020cf0118c6406e60af7ac12d2c0cbe4e6084da92070e5c5d283",
+    "data/duygu/uretim/kabul.jsonl": "7d9e448843c7bf348264fb2b72636369f40c56da79313d44341129b433bf541b"
+  },
+  "bolmeler": {
+    "train": {
+      "n": 3675,
+      "etiket": {
+        "pozitif": 681,
+        "notr": 1422,
+        "negatif": 1572
+      },
+      "kaynak": {
+        "birag-v0.2.1": 1350,
+        "nuks": 1347,
+        "uretim/cift": 200,
+        "uretim/sohbet": 285,
+        "uretim/yoklama": 493
+      }
+    },
+    "dev": {
+      "n": 303,
+      "etiket": {
+        "pozitif": 15,
+        "notr": 123,
+        "negatif": 165
+      },
+      "kaynak": {
+        "birag-v0.2.1": 150,
+        "nuks": 153
+      }
+    },
+    "test": {
+      "n": 300,
+      "etiket": {
+        "pozitif": 18,
+        "notr": 108,
+        "negatif": 174
+      },
+      "kaynak": {
+        "birag-v0.2.1": 150,
+        "nuks": 150
+      }
+    }
+  },
+  "dosyalar": {
+    "dev.jsonl": "8c3e17cf11eb1f8ba2ed76a5722a5b7da2ba4bd60f401197580bd129763b4e8c",
+    "test.jsonl": "0a5dcb2e827bf3a5ed8915bb2ded15a20acf00d10bfcf9f2ea93797144125016",
+    "train.jsonl": "0dac3a2d2e3f673f74b0f8e367555b683eef374891c1f907a7e9b4120c8718f0"
+  }
+}

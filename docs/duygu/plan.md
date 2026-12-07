@@ -111,9 +111,9 @@ Brif: [`prompts/duygu-etiket.v1.md`](../../prompts/duygu-etiket.v1.md) · uyum:
 | D-T2 | Havuz + bölmeler | ✅ 13.195 mesaj |
 | D-T3 | Pilot (3 etiketçi) → rehber dondurma, etiketçi modeli seçimi | ✅ Fleiss κ 0,70 → 0,86; eğitim etiketçisi Sonnet ([rapor](../../reports/analiz/2026-11-29-duygu-pilot.md)) |
 | D-T4 | Locked test etiketleme (Sonnet · Haiku · Opus, çoğunluk oyu) | ✅ Fleiss κ 0,78 · gold 18 / 108 / 174 · hakem 0 |
-| D-T5 | Eğitim havuzu etiketleme + gerekirse pozitif tamamlama | |
-| D-T6 | Colab defteri: BERTurk + baz çizgiler | |
-| D-T7 | Modal servisi + DUYGU-API.md + LangGraph düğüm örneği | |
+| D-T5 | Eğitim havuzu etiketleme + pozitif tamamlama | ✅ 3.000 doğal (Sonnet) + 978/1.000 üretim; `datasets/duygu-v0.1.0` ([rapor](../../reports/analiz/2026-11-30-duygu-egitim-ve-uretim.md)) |
+| D-T6 | Colab defteri: BERTurk + baz çizgiler | ◐ defter hazır (`notebooks/duygu-berturk-egitim.ipynb`); Colab'da koşulacak. Baz çizgi şimdilik çoğunluk sınıfı; Qwen zero-shot eklenecek |
+| D-T7 | Modal servisi + DUYGU-API.md + LangGraph düğüm örneği | ◐ `deploy/modal/duygu_modal.py` (CPU) + `DUYGU-API.md` hazır; HF_REPO eğitimden sonra |
 
 ---
 

@@ -1,0 +1,45 @@
+{"uid": "u01-s001", "tip": "sohbet", "tur": "kumar", "yas": "yetiskin", "alan": "sağlık", "yazim": "duzgun", "hedef": "pozitif", "duygu": "gurur", "isaret": "ortuk", "uzunluk": "kisa", "risk_ipucu": true}
+{"uid": "u01-s002", "tip": "sohbet", "tur": "alkol", "yas": "yetiskin", "alan": "okul", "yazim": "duzgun", "hedef": "pozitif", "duygu": "huzur", "isaret": "ortuk", "uzunluk": "orta", "risk_ipucu": false}
+{"uid": "u01-s003", "tip": "sohbet", "tur": "tutun", "yas": "yetiskin", "alan": "partner / ilişki", "yazim": "duzgun", "hedef": "pozitif", "duygu": "sevinç", "isaret": "acik", "uzunluk": "uzun", "risk_ipucu": false}
+{"uid": "u01-s004", "tip": "sohbet", "tur": "tutun", "yas": "yetiskin", "alan": "iş", "yazim": "duzgun", "hedef": "pozitif", "duygu": "kendine güven (açıkça söylenen)", "isaret": "acik", "uzunluk": "uzun", "risk_ipucu": false}
+{"uid": "u01-s005", "tip": "sohbet", "tur": "alkol", "yas": "yetiskin", "alan": "para", "yazim": "gundelik", "hedef": "pozitif", "duygu": "minnet", "isaret": "acik", "uzunluk": "orta", "risk_ipucu": true}
+{"uid": "u01-s006", "tip": "sohbet", "tur": "tutun", "yas": "yetiskin", "alan": "iş", "yazim": "duzgun", "hedef": "pozitif", "duygu": "huzur", "isaret": "ortuk", "uzunluk": "orta", "risk_ipucu": false}
+{"uid": "u01-s007", "tip": "sohbet", "tur": "dijital", "yas": "yetiskin", "alan": "okul", "yazim": "duzgun", "hedef": "pozitif", "duygu": "hafiflik", "isaret": "ortuk", "uzunluk": "uzun", "risk_ipucu": false}
+{"uid": "u01-s008", "tip": "sohbet", "tur": "kumar", "yas": "yetiskin", "alan": "bırakma süreci", "yazim": "duzgun", "hedef": "pozitif", "duygu": "özgüven artışı", "isaret": "acik", "uzunluk": "orta", "risk_ipucu": false}
+{"uid": "u01-s009", "tip": "sohbet", "tur": "alkol", "yas": "yetiskin", "alan": "yalnızlık", "yazim": "duzgun", "hedef": "pozitif", "duygu": "hafiflik", "isaret": "acik", "uzunluk": "orta", "risk_ipucu": true}
+{"uid": "u01-s010", "tip": "sohbet", "tur": "receteli_ilac", "yas": "ergen", "alan": "iş", "yazim": "duzgun", "hedef": "pozitif", "duygu": "şaşkın sevinç", "isaret": "acik", "uzunluk": "orta", "risk_ipucu": false}
+{"uid": "u01-s011", "tip": "sohbet", "tur": "kumar", "yas": "yetiskin", "alan": "para", "yazim": "duzgun", "hedef": "pozitif", "duygu": "özgüven artışı", "isaret": "acik", "uzunluk": "kisa", "risk_ipucu": false}
+{"uid": "u01-s012", "tip": "sohbet", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "yalnızlık", "yazim": "duzgun", "hedef": "pozitif", "duygu": "kararlılık", "isaret": "acik", "uzunluk": "uzun", "risk_ipucu": false}
+{"uid": "u01-s013", "tip": "sohbet", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "iş", "yazim": "duzgun", "hedef": "pozitif", "duygu": "sevinç", "isaret": "ortuk", "uzunluk": "uzun", "risk_ipucu": false}
+{"uid": "u01-s014", "tip": "sohbet", "tur": "tutun", "yas": "ergen", "alan": "para", "yazim": "gundelik", "hedef": "pozitif", "duygu": "rahatlama", "isaret": "acik", "uzunluk": "kisa", "risk_ipucu": false}
+{"uid": "u01-s015", "tip": "sohbet", "tur": "kumar", "yas": "ergen", "alan": "yalnızlık", "yazim": "gundelik", "hedef": "pozitif", "duygu": "umut", "isaret": "ortuk", "uzunluk": "orta", "risk_ipucu": true}
+{"uid": "u01-y001", "tip": "yoklama", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "para", "yazim": "duzgun", "hedef": "negatif", "duygu": "yalnızlık", "uzunluk": "kisa"}
+{"uid": "u01-y002", "tip": "yoklama", "tur": "kumar", "yas": "yetiskin", "alan": "aile", "yazim": "gundelik", "hedef": "pozitif", "duygu": "minnet", "uzunluk": "orta", "isaret": "ortuk"}
+{"uid": "u01-y003", "tip": "yoklama", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "okul", "yazim": "gundelik", "hedef": "notr", "duygu": "olgu anlatımı", "uzunluk": "kisa"}
+{"uid": "u01-y004", "tip": "yoklama", "tur": "alkol", "yas": "yetiskin", "alan": "uyku ve beden", "yazim": "duzgun", "hedef": "negatif", "duygu": "suçluluk", "uzunluk": "kisa"}
+{"uid": "u01-y005", "tip": "yoklama", "tur": "kumar", "yas": "ergen", "alan": "partner / ilişki", "yazim": "gundelik", "hedef": "pozitif", "duygu": "kararlılık", "uzunluk": "orta", "isaret": "acik"}
+{"uid": "u01-y006", "tip": "yoklama", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "para", "yazim": "duzgun", "hedef": "pozitif", "duygu": "gurur", "uzunluk": "kisa", "isaret": "acik"}
+{"uid": "u01-y007", "tip": "yoklama", "tur": "tutun", "yas": "yetiskin", "alan": "uyku ve beden", "yazim": "duzgun", "hedef": "negatif", "duygu": "üzüntü", "uzunluk": "kisa"}
+{"uid": "u01-y008", "tip": "yoklama", "tur": "kumar", "yas": "yetiskin", "alan": "terapi / destek grubu", "yazim": "duzgun", "hedef": "pozitif", "duygu": "umut", "uzunluk": "kisa", "isaret": "acik"}
+{"uid": "u01-y009", "tip": "yoklama", "tur": "kumar", "yas": "yetiskin", "alan": "boş zaman / hobi", "yazim": "duzgun", "hedef": "pozitif", "duygu": "sevinç", "uzunluk": "orta", "isaret": "ortuk"}
+{"uid": "u01-y010", "tip": "yoklama", "tur": "alkol", "yas": "yetiskin", "alan": "bırakma süreci", "yazim": "gundelik", "hedef": "pozitif", "duygu": "huzur", "uzunluk": "orta", "isaret": "acik"}
+{"uid": "u01-y011", "tip": "yoklama", "tur": "tutun", "yas": "yetiskin", "alan": "uyku ve beden", "yazim": "duzgun", "hedef": "negatif", "duygu": "üzüntü", "uzunluk": "kisa"}
+{"uid": "u01-y012", "tip": "yoklama", "tur": "receteli_ilac", "yas": "ergen", "alan": "okul", "yazim": "gundelik", "hedef": "notr", "duygu": "plan / lojistik", "uzunluk": "kisa"}
+{"uid": "u01-y013", "tip": "yoklama", "tur": "tutun", "yas": "yetiskin", "alan": "terapi / destek grubu", "yazim": "duzgun", "hedef": "negatif", "duygu": "kaygı", "uzunluk": "kisa"}
+{"uid": "u01-y014", "tip": "yoklama", "tur": "kumar", "yas": "yetiskin", "alan": "boş zaman / hobi", "yazim": "gundelik", "hedef": "negatif", "duygu": "öfke", "uzunluk": "orta"}
+{"uid": "u01-y015", "tip": "yoklama", "tur": "tutun", "yas": "yetiskin", "alan": "okul", "yazim": "gundelik", "hedef": "notr", "duygu": "olgu anlatımı", "uzunluk": "kisa"}
+{"uid": "u01-y016", "tip": "yoklama", "tur": "tutun", "yas": "yetiskin", "alan": "bırakma süreci", "yazim": "gundelik", "hedef": "negatif", "duygu": "bıkkınlık", "uzunluk": "kisa"}
+{"uid": "u01-y017", "tip": "yoklama", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "terapi / destek grubu", "yazim": "duzgun", "hedef": "notr", "duygu": "bilgi ya da soru", "uzunluk": "kisa"}
+{"uid": "u01-y018", "tip": "yoklama", "tur": "tutun", "yas": "yetiskin", "alan": "iş", "yazim": "gundelik", "hedef": "negatif", "duygu": "hayal kırıklığı", "uzunluk": "orta"}
+{"uid": "u01-y019", "tip": "yoklama", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "uyku ve beden", "yazim": "duzgun", "hedef": "notr", "duygu": "olumsuzun yokluğu (K9)", "uzunluk": "kisa"}
+{"uid": "u01-y020", "tip": "yoklama", "tur": "kumar", "yas": "yetiskin", "alan": "para", "yazim": "gundelik", "hedef": "pozitif", "duygu": "huzur", "uzunluk": "orta", "isaret": "ortuk"}
+{"uid": "u01-y021", "tip": "yoklama", "tur": "alkol", "yas": "ergen", "alan": "okul", "yazim": "gundelik", "hedef": "pozitif", "duygu": "hafiflik", "uzunluk": "kisa", "isaret": "ortuk"}
+{"uid": "u01-y022", "tip": "yoklama", "tur": "alkol", "yas": "yetiskin", "alan": "uyku ve beden", "yazim": "gundelik", "hedef": "negatif", "duygu": "huzursuzluk", "uzunluk": "kisa"}
+{"uid": "u01-y023", "tip": "yoklama", "tur": "tutun", "yas": "ergen", "alan": "para", "yazim": "gundelik", "hedef": "pozitif", "duygu": "hafiflik", "uzunluk": "kisa", "isaret": "acik"}
+{"uid": "u01-y024", "tip": "yoklama", "tur": "kumar", "yas": "yetiskin", "alan": "partner / ilişki", "yazim": "gundelik", "hedef": "negatif", "duygu": "huzursuzluk", "uzunluk": "kisa"}
+{"uid": "u01-y025", "tip": "yoklama", "tur": "dijital", "yas": "yetiskin", "alan": "okul", "yazim": "duzgun", "hedef": "pozitif", "duygu": "umut", "uzunluk": "kisa", "isaret": "ortuk"}
+{"uid": "u01-c001", "tip": "cift", "tur": "receteli_ilac", "yas": "yetiskin", "alan": "uyku ve beden", "yazim": "gundelik", "hedef_a": "notr", "hedef_b": "negatif", "kural": "K3", "tarif": "a: kayma ya da kullanma düz olgu · b: aynı olgu + sıkıntı işareti (kendine kızgınlık, yine)"}
+{"uid": "u01-c002", "tip": "cift", "tur": "dijital", "yas": "ergen", "alan": "para", "yazim": "duzgun", "hedef_a": "notr", "hedef_b": "negatif", "kural": "K3", "tarif": "a: kayma ya da kullanma düz olgu · b: aynı olgu + sıkıntı işareti (kendine kızgınlık, yine)"}
+{"uid": "u01-c003", "tip": "cift", "tur": "alkol", "yas": "yetiskin", "alan": "terapi / destek grubu", "yazim": "duzgun", "hedef_a": "notr", "hedef_b": "negatif", "kural": "P4", "tarif": "a: bilgi eksikliğinden belirsizlik · b: kötü bir olasılık karşısında kaygı"}
+{"uid": "u01-c004", "tip": "cift", "tur": "tutun", "yas": "yetiskin", "alan": "yalnızlık", "yazim": "duzgun", "hedef_a": "pozitif", "hedef_b": "negatif", "kural": "K4", "tarif": "iki yönlü duygu; a: «ama»dan sonra olumlu baskın · b: sıra tersine, olumsuz baskın"}
+{"uid": "u01-c005", "tip": "cift", "tur": "alkol", "yas": "yetiskin", "alan": "para", "yazim": "duzgun", "hedef_a": "notr", "hedef_b": "negatif", "kural": "K3", "tarif": "a: kayma ya da kullanma düz olgu · b: aynı olgu + sıkıntı işareti (kendine kızgınlık, yine)"}
