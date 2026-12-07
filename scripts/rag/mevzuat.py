@@ -13,6 +13,7 @@ robots.txt yalnız Googlebot için noindex içeriyor; ≤ 1 istek/sn.
     uv run scripts/rag/mevzuat.py
 """
 import hashlib
+import html
 import json
 import re
 import time
@@ -31,6 +32,10 @@ AJAN = "BiRAG-akademik-arastirma/0.1 (universite projesi; ticari degil)"
 KANUNLAR = [
     ("5237", 1, 5, "Türk Ceza Kanunu (5237)", {"191", "192"}, ["madde"]),   # 192: etkin pişmanlık — tedaviye başvuran
     ("4207", 1, 5, "Tütün Ürünlerinin Zararlarının Önlenmesi ve Kontrolü Hakkında Kanun (4207)", None, ["tutun"]),
+    # Sağlık Bakanlığı yönetmeliği (RG 10.03.2019/30710): tanımlar, davranışsal bağımlılık hizmeti (27/3),
+    # kayıtların gizliliği ve KVKK (28), sosyal uyum merkezleri (29)
+    ("31311", 7, 5, "Bağımlılık Danışma, Arındırma ve Rehabilitasyon Merkezleri Hakkında Yönetmelik",
+     {"1", "4", "27", "28", "29"}, ["madde", "kumar", "dijital"]),
 ]
 # Başlık satırı bulunamayan / çok uzun maddeler için resmî madde başlığı (mevzuat.gov.tr metninden)
 BASLIK_ELLE = {("5237", "191"): "Kullanmak için uyuşturucu veya uyarıcı madde satın almak, kabul etmek, bulundurmak ya da kullanmak",
@@ -38,6 +43,17 @@ BASLIK_ELLE = {("5237", "191"): "Kullanmak için uyuşturucu veya uyarıcı madd
 MADDE = re.compile(r"^(Geçici\s+|Ek\s+)?(?:Madde|MADDE)\s+(\d+(?:/[A-Z])?)\s*[-–]", re.M | re.I)
 BASLIK_GIBI = lambda s: 0 < len(s.strip()) <= 110 and not re.match(r"^\s*(\(|[a-zçğıöşü]\)|\d)", s) \
     and not s.rstrip().endswith((".", ";", ","))
+
+
+def duz_metin(sayfa: str) -> str:
+    """Metin; trafilatura tablo içindeki <p>'leri tek satıra katarsa (yönetmelikler) <p> başına satır."""
+    metin = trafilatura.extract(sayfa, favor_recall=True) or ""
+    if len(MADDE.findall(metin)) >= 2:
+        return metin
+    govde = re.sub(r"(?is)<(script|style)\b.*?</\1>", "", sayfa)
+    satirlar = (re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+                for p in re.split(r"(?i)</p\s*>", govde))
+    return "\n".join(s for s in satirlar if s)
 
 
 def maddeler(metin: str):
@@ -55,6 +71,7 @@ def maddeler(metin: str):
         no = m.group(2)
         baslik = re.sub(r"\[\d+\]", "", satirlar[i - 1]).strip() if i > 0 and BASLIK_GIBI(satirlar[i - 1]) else ""
         govde = "\n".join(satirlar[i:son]).strip()
+        govde = re.split(r"\n[A-ZÇĞİÖŞÜ]+ BÖLÜM\n", govde + "\n")[0].strip()   # sonraki bölüm başlığı
         govde = re.sub(r"\[\d+\]", "", govde)                           # dipnot işaretleri
         govde = re.sub(r"(?<=[a-zçğıöşü.])\d{2,3}(?=\s|$)", "", govde)   # «artırılır.87» gibi yapışık dipnot
         yield no, baslik, govde
@@ -69,7 +86,7 @@ def main() -> None:
             r = c.get(url)
             r.raise_for_status()
             time.sleep(1)
-            metin = trafilatura.extract(r.text, favor_recall=True) or ""
+            metin = duz_metin(r.text)
             n = 0
             for mno, baslik, govde in maddeler(metin):
                 if secim and mno not in secim:

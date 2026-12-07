@@ -36,7 +36,7 @@ import modal
 
 EMBED_MODEL = "BAAI/bge-m3"   # degerlendir sonucuna göre seçildi (bkz. reports/analiz/2026-12-07-rag-v0.md)
 ADAYLAR = ["BAAI/bge-m3"]       # v0'da e5-base terapötik mesajları ayıramadı → elendi
-ESIK = 0.575                  # v1 (405 parça, 70 soru): doğru bağlam 54/70 · terapötik 4/12 (çoğu ilgili sayfa) · kapsam dışı 1/8
+ESIK = 0.575                  # v1 (535 parça, 76 soru): doğru bağlam 59/76 · terapötik 4/12 (çoğu ilgili sayfa) · kapsam dışı 1/8
 CACHE = "/cache"
 URL_LABEL = "birag-bilgi-serve"
 KOK = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/root")   # konteynerde dosya /root altında
@@ -134,6 +134,68 @@ def indeks_oku() -> tuple | None:
     ind = faiss.read_index(str(k / "faiss.index"))
     assert ind.ntotal == len(K) == m["pasaj"], "⛔ indeks ile pasaj sayısı tutmuyor"
     return ind, K, m
+
+
+class Siralayici:
+    """Cross-encoder reranker (soru + pasaj birlikte): FAISS'in ilk N adayını yeniden sıralar."""
+
+    def __init__(self, ad: str, threads: int = 2):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        torch.set_num_threads(threads)
+        self.torch = torch
+        self.tok = AutoTokenizer.from_pretrained(ad)
+        self.model = AutoModelForSequenceClassification.from_pretrained(ad).eval()
+
+    def __call__(self, soru: str, pasajlar: list[str]) -> list[float]:
+        with self.torch.no_grad():
+            g = self.tok([soru] * len(pasajlar), pasajlar, padding=True, truncation=True, max_length=384,
+                         return_tensors="pt")
+            return self.model(**g).logits.view(-1).float().tolist()
+
+
+RERANK_ADAYLAR = ["BAAI/bge-reranker-base", "BAAI/bge-reranker-v2-m3"]
+
+
+@app.function(image=image, cpu=2.0, memory=8192, volumes={CACHE: cache}, timeout=40 * 60)
+def rerank_degerlendir(aday_n: int = 10):
+    """Embedding (bge-m3) ilk N aday → reranker; hit@1 / hit@3 ve soru başına CPU gecikmesi (2 çekirdek = servis)."""
+    import time
+
+    import numpy as np
+
+    K = korpus()
+    S = [json.loads(l) for l in open("/root/degerlendirme.jsonl", encoding="utf-8")]
+    pos = [i for i, s in enumerate(S) if s["tur"] == "pozitif"]
+    tut = lambda i, j: any(b in K[j]["kaynak_url"] for b in S[i]["beklenen_url"])
+    g = Gomucu(EMBED_MODEL)
+    P = g([p["metin"] for p in K], sorgu=False)
+    Q = g([S[i]["soru"] for i in pos], sorgu=True)
+    skor = Q @ P.T
+    aday = {i: [int(j) for j in np.argsort(-skor[k])[:aday_n]] for k, i in enumerate(pos)}
+    h1 = sum(tut(i, aday[i][0]) for i in pos)
+    h3 = sum(any(tut(i, j) for j in aday[i][:3]) for i in pos)
+    hn = sum(any(tut(i, j) for j in aday[i]) for i in pos)
+    print(f"embedding: hit@1 {h1}/{len(pos)} · hit@3 {h3}/{len(pos)} · ilk {aday_n}'de var {hn}/{len(pos)}")
+    for ad in RERANK_ADAYLAR:
+        r = Siralayici(ad, threads=2)
+        cache.commit()
+        r(S[pos[0]]["soru"], [K[0]["metin"]])                      # ısınma
+        sureler, yeni = [], {}
+        for i in pos:
+            t0 = time.perf_counter()
+            sk = r(S[i]["soru"], [K[j]["metin"] for j in aday[i]])
+            sureler.append((time.perf_counter() - t0) * 1000)
+            yeni[i] = [aday[i][k] for k in np.argsort(-np.array(sk))]
+        r1 = sum(tut(i, yeni[i][0]) for i in pos)
+        r3 = sum(any(tut(i, j) for j in yeni[i][:3]) for i in pos)
+        duzelen = [S[i]["soru"][:55] for i in pos if tut(i, yeni[i][0]) and not tut(i, aday[i][0])]
+        bozulan = [S[i]["soru"][:55] for i in pos if not tut(i, yeni[i][0]) and tut(i, aday[i][0])]
+        print(f"\n## {ad}\n  hit@1 {r1}/{len(pos)} · hit@3 {r3}/{len(pos)} · CPU ms/soru p50 "
+              f"{np.percentile(sureler, 50):.0f} · p95 {np.percentile(sureler, 95):.0f}")
+        print("  düzelen:", duzelen)
+        print("  bozulan:", bozulan)
 
 
 def blok(p: dict) -> str:

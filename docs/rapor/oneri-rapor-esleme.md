@@ -87,7 +87,7 @@ Bu repo yalnızca şu arayüzleri sağlar (2026-12-07 güncellemesi: mobil ekip 
 
 | İP4 taahhüdü | Bu repodan katkı | Durum |
 |---|---|---|
-| İnce ayarlı LLM + RAG entegrasyonu | OpenAI-uyumlu uç nokta, RAG context sözleşmesi (K17); **RAG v0 yayında** (2026-12-07: 12 resmi sayfa, bge-m3 + FAISS, eşik 0,575) — bilgi tabanı büyütülecek (İP3) | ◐ |
+| İnce ayarlı LLM + RAG entegrasyonu | OpenAI-uyumlu uç nokta, RAG context sözleşmesi (K17); **RAG v1 yayında** (2026-12-08: 165 belge / 535 parça — ALO 191, ALO 171, Yeşilay, mevzuat, Aile Bakanlığı rehberleri; bge-m3 + FAISS, eşik 0,575, hit@1 62/76; CPU reranker denendi (v2-m3 +2 soru ama 8–13 sn), alınmadı) — B katmanı bekliyor (İP3) | ◐ |
 | Terapi rehberlik ajanı | İnce ayarlı model + kanonik system prompt (K19); ⚠️ üslup açık kalemi: meta-yansıtma ve somut yardımı reddetme (thinking düzeltmiyor) | ◐ |
 | Duygu analizi ajanı | **Yayında** (2026-12-07): BERTurk, locked test acc 0,897 · macro-F1 0,887, CPU ~81 ms | ✅ |
 | Risk değerlendirme ajanı | Nüks karar modeli — ara model yayında; veri üretimi parça 72'de park, final model açık | ◐ |

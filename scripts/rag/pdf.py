@@ -36,19 +36,32 @@ PDFLER = [
      "kurum": "T.C. Aile ve Sosyal Hizmetler Bakanlığı",
      "url": "https://www.aile.gov.tr/media/281221/kumar-bagimliligi-ve-aile-rehberi-17-2.pdf",
      "tur": ["kumar"], "lisans_durumu": "kamu-kurumu-telif-notu-yok-izinsiz-akademik"},
+    {"ad": "aile-dijital-ebeveyn-rehberi", "baslik": "Dijital Ebeveyn Rehberi",
+     "kurum": "T.C. Aile ve Sosyal Hizmetler Bakanlığı",
+     "url": "https://www.aile.gov.tr/media/210313/di-ji-tal_ebeveyn-rehberi_flipbook-1.pdf",
+     "tur": ["dijital"], "lisans_durumu": "kamu-kurumu-telif-notu-yok-izinsiz-akademik", "yayilim": True,
+     "tek_sozcuk_baslik": False},
 ]
+MADDE_IMI = "•▪●"
 SON_NOKTA = (".", "!", "?", ":", "…")
 
 
-def satirlar(doc) -> list[tuple[str, float, int]]:
-    """(metin, yazı boyutu, sayfa) — her görsel satır."""
+def satirlar(doc, yayilim: bool = False) -> list[tuple[str, float, int]]:
+    """(metin, yazı boyutu, sayfa) — her görsel satır. `yayilim`: PDF sayfası iki kitap sayfası (flipbook); satırlar
+    sol/sağ yarıya ayrılıp yukarıdan aşağı sıralanır (bu PDF'lerde başlık blokları akışta gövdeden sonra geliyor)."""
     out = []
     for pno, page in enumerate(doc):
+        sayfa = []
         for blok in page.get_text("dict")["blocks"]:
             for satir in blok.get("lines", []):
                 metin = "".join(s["text"] for s in satir["spans"]).strip()
                 if metin:
-                    out.append((metin, max(s["size"] for s in satir["spans"]), pno))
+                    x0, y0 = satir["bbox"][:2]
+                    sayfa.append(((x0 >= page.rect.width / 2, round(y0), x0), metin,
+                                  max(s["size"] for s in satir["spans"])))
+        if yayilim:
+            sayfa.sort(key=lambda t: t[0])
+        out += [(m, b, pno) for _, m, b in sayfa]
     return out
 
 
@@ -60,13 +73,14 @@ def tr_baslik(s: str) -> str:
     return " ".join(w[:1].replace("i", "İ").upper() + w[1:] if w[:1] != "i" else "İ" + w[1:] for w in kucuk.split())
 
 
-def baslik_mi(metin: str, boy: float, govde_boyu: float) -> bool:
+def baslik_mi(metin: str, boy: float, govde_boyu: float, tek_sozcuk: bool = True) -> bool:
     m = metin.strip()
-    return boy >= govde_boyu * 1.2 and len(m) <= 80 and not m.endswith(".") and not m[:1].islower()
+    return (boy >= govde_boyu * 1.2 and len(m) <= 80 and not m.endswith(".") and not m[:1].islower()
+            and (tek_sozcuk or len(m.split()) > 1))      # kapalıysa tek sözcük (iri ilk sözcük, «ÖNEMLİ» kutusu) başlık değil
 
 
-def bolumle(doc) -> list[tuple[str, str]]:
-    S = satirlar(doc)
+def bolumle(doc, yayilim: bool = False, tek_sozcuk: bool = True) -> list[tuple[str, str]]:
+    S = satirlar(doc, yayilim)
     govde_boyu = statistics.median(b for _, b, _ in S)
     sayfa_sayisi = len(doc)
     yinelenen = {m for m, n in collections.Counter(m for m, _, _ in S).items() if n >= max(3, sayfa_sayisi // 3)}
@@ -74,7 +88,8 @@ def bolumle(doc) -> list[tuple[str, str]]:
     for metin, boy, pno in S:
         if metin in yinelenen or re.search(r"\.{5,}", metin) or re.fullmatch(r"\d{1,3}", metin):
             continue                                       # üst başlık, içindekiler satırı, sayfa no
-        if baslik_mi(metin, boy, govde_boyu):
+        if baslik_mi(metin, boy, govde_boyu, tek_sozcuk or (onceki_baslik and metin.isupper())
+                    or bool(re.fullmatch(r"\d+[.)]", metin))):    # çok satırlı başlığın tek sözcüklük devamı
             if onceki_baslik:                              # çok satırlı başlık: birleştir
                 ad = f"{ad} {metin.strip(' :')}"
             else:
@@ -94,11 +109,18 @@ def bolumle(doc) -> list[tuple[str, str]]:
         else:
             birlesik.append((ad, list(sat)))
     yarim = lambda a: a[:len(a) // 2].strip() if len(a) % 2 == 1 and a[:len(a) // 2] == a[len(a) // 2 + 1:] else a
-    bolumler = [(tr_baslik(yarim(a)), s) for a, s in birlesik if not re.match(r"(?i)i̇?çi̇?ndeki̇?ler|İÇİNDEKİLER", a)]
+    bolumler = [(tr_baslik(yarim(a)), s) for a, s in birlesik
+                if not re.match(r"(?i)i̇?çi̇?ndeki̇?ler|İÇİNDEKİLER|(yararlanılan )?kaynak(lar|ça)$", a, re.I)
+                and len(a) <= 150]                         # birleşmiş içindekiler satırları
     out = []
     for ad, sat in bolumler:
-        paragraflar, cur = [], ""
+        paragraflar, cur, imli = [], "", False
         for s in sat:
+            if s in MADDE_IMI:                             # tek başına madde imi: sonraki satır yeni madde
+                imli = True
+                continue
+            if imli:
+                s, imli = f"• {s}", False
             yeni_madde = bool(re.match(r"^(\d+[.)]|[•▪●\-–])\s", s))
             if cur and (cur.endswith(SON_NOKTA) or yeni_madde):
                 paragraflar.append(cur)
@@ -125,7 +147,7 @@ def main() -> None:
                 yol.write_bytes(r.content)
                 time.sleep(1)
             doc = fitz.open(yol)
-            for i, (bolum, metin) in enumerate(bolumle(doc), 1):
+            for i, (bolum, metin) in enumerate(bolumle(doc, p.get("yayilim", False), p.get("tek_sozcuk_baslik", True)), 1):
                 belgeler.append({
                     "belge_id": f"pdf-{p['ad']}-{i:02d}", "kaynak": "pdf", "kurum": p["kurum"],
                     "url": p["url"], "baslik": f"{p['baslik']} — {bolum}", "lisans_durumu": p["lisans_durumu"],

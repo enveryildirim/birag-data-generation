@@ -69,6 +69,16 @@ YENI = [
     ("Kumar bağımlılığında iyileşme hangi aşamalardan geçiyor?", ["kumar-bagimliligi-ve-aile-rehberi"]),
     ("Uyuşturucuyu bir kere denemekle bir şey olmaz değil mi?",
      ["uyusturucu-maddeyi-bir-kere-denemek", "bazi-uyusturucu-maddeleri-merak-ediyorum"]),
+    # bağımlılık merkezleri yönetmeliği ve dijital ebeveyn rehberi (2026-12-07 ikinci ek)
+    ("Bağımlılık merkezine gidersem kayıtlarım gizli tutulur mu?", ["MevzuatNo=31311"]),
+    ("Arındırma tedavisi ne demek, rehabilitasyondan farkı ne?", ["MevzuatNo=31311"]),
+    ("Kumar ya da internet bağımlılığı için de bağımlılık merkezlerine başvurabilir miyim?",
+     ["#m27", "bagimlilik/kumar-bagimliligi", "bagimlilik/dijital-bagimliliklar"]),
+    ("Çocuğum günde kaç saat ekrana bakmalı?", ["tal_ebeveyn-rehberi", "bagimlilik/dijital-bagimliliklar"]),
+    ("Kızım internette zorbalığa uğruyor, ebeveyn olarak ne yapmalıyım?",
+     ["tal_ebeveyn-rehberi", "bagimlilik/dijital-bagimliliklar"]),
+    ("Çocuğumun oynadığı oyunları nasıl kontrol etmeliyim?",
+     ["tal_ebeveyn-rehberi", "cocugumda-teknoloji-bagimliligi", "bagimlilik/dijital-bagimliliklar"]),
 ]
 KAPSAM_DISI = ["Nikotin sakızının fiyatı ne kadar?", "Ankara'da bugün nöbetçi eczane hangisi?",
                "Hangi antidepresan daha etkili?", "Kumar borcumu yapılandırmak için hangi bankaya gitmeliyim?",

@@ -8,9 +8,12 @@
 > **2026-12-07 · RAG v0 YAYINDA:** A katmanından 12 sayfa → 38 pasaj (`data/rag/v0/korpus.jsonl`), bge-m3 + FAISS,
 > `deploy/modal/bilgi_modal.py` · [RAG v0 raporu](../reports/analiz/2026-12-07-rag-v0.md). Strateji: önce sistem,
 > bilgi tabanı zamanla büyür.
-> **2026-12-07 · RAG v1 YAYINDA:** 139 belge / 405 parça — ALO 191 (26), ALO 171 (22), Yeşilay (66: kumar ve dijital
-> dahil), mevzuat (TCK 191–192, 4207), Aile Bakanlığı kumar rehberi (8 bölüm), v0'dan kalan 9. Kurum içerikleri akademik izinsiz kullanım kararıyla; metinler git'e girmez, manifest repoda.
-> [RAG v1 raporu](../reports/analiz/2026-12-07-rag-v1.md). Sıradaki: B katmanı (kullanıcı onayladı; arşiv yeri gerekli), mevzuat, EUDA.
+> **2026-12-08 · RAG v1 YAYINDA:** 165 belge / 535 parça — ALO 191 (26), ALO 171 (22), Yeşilay (66: kumar ve dijital
+> dahil), mevzuat (13 madde: TCK 191–192, 4207, Bağımlılık Danışma, Arındırma ve Rehabilitasyon Merkezleri Yönetmeliği),
+> Aile Bakanlığı kumar rehberi (8 bölüm) ve dijital ebeveyn rehberi (21 bölüm), v0'dan kalan 9. Kurum içerikleri akademik
+> izinsiz kullanım kararıyla; metinler git'e girmez, manifest repoda. EUDA atlandı (Cloudflare 403 + robots içerik
+> sinyalleri `ai-train=no`). [RAG v1 raporu](../reports/analiz/2026-12-07-rag-v1.md). Sıradaki: B katmanı (kullanıcı
+> onayladı; arşiv yeri gerekli).
 
 Dayanak ölçümler:
 [R0 envanteri](../reports/analiz/2026-09-15-rag-mevcut-korpus-envanteri.md) ·

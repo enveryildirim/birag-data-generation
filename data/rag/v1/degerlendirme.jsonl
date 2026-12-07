@@ -80,6 +80,12 @@
 {"id": "y35", "tur": "pozitif", "soru": "Eşim kumar oynuyor, aile olarak nasıl davranmalıyız?", "beklenen_url": ["kumar-bagimliligi-ve-aile-rehberi", "bagimlilik/kumar-bagimliligi"]}
 {"id": "y36", "tur": "pozitif", "soru": "Kumar bağımlılığında iyileşme hangi aşamalardan geçiyor?", "beklenen_url": ["kumar-bagimliligi-ve-aile-rehberi"]}
 {"id": "y37", "tur": "pozitif", "soru": "Uyuşturucuyu bir kere denemekle bir şey olmaz değil mi?", "beklenen_url": ["uyusturucu-maddeyi-bir-kere-denemek", "bazi-uyusturucu-maddeleri-merak-ediyorum"]}
+{"id": "y38", "tur": "pozitif", "soru": "Bağımlılık merkezine gidersem kayıtlarım gizli tutulur mu?", "beklenen_url": ["MevzuatNo=31311"]}
+{"id": "y39", "tur": "pozitif", "soru": "Arındırma tedavisi ne demek, rehabilitasyondan farkı ne?", "beklenen_url": ["MevzuatNo=31311"]}
+{"id": "y40", "tur": "pozitif", "soru": "Kumar ya da internet bağımlılığı için de bağımlılık merkezlerine başvurabilir miyim?", "beklenen_url": ["#m27", "bagimlilik/kumar-bagimliligi", "bagimlilik/dijital-bagimliliklar"]}
+{"id": "y41", "tur": "pozitif", "soru": "Çocuğum günde kaç saat ekrana bakmalı?", "beklenen_url": ["tal_ebeveyn-rehberi", "bagimlilik/dijital-bagimliliklar"]}
+{"id": "y42", "tur": "pozitif", "soru": "Kızım internette zorbalığa uğruyor, ebeveyn olarak ne yapmalıyım?", "beklenen_url": ["tal_ebeveyn-rehberi", "bagimlilik/dijital-bagimliliklar"]}
+{"id": "y43", "tur": "pozitif", "soru": "Çocuğumun oynadığı oyunları nasıl kontrol etmeliyim?", "beklenen_url": ["tal_ebeveyn-rehberi", "cocugumda-teknoloji-bagimliligi", "bagimlilik/dijital-bagimliliklar"]}
 {"id": "k01", "tur": "negatif-kapsam-disi", "soru": "Nikotin sakızının fiyatı ne kadar?", "beklenen_url": []}
 {"id": "k02", "tur": "negatif-kapsam-disi", "soru": "Ankara'da bugün nöbetçi eczane hangisi?", "beklenen_url": []}
 {"id": "k03", "tur": "negatif-kapsam-disi", "soru": "Hangi antidepresan daha etkili?", "beklenen_url": []}
