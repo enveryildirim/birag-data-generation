@@ -5,6 +5,9 @@
 > **Onay kapısı:** yürütücü (lisans/telif) · uzman (B katmanı kesiti, Kural 3)
 > **Durum:** 2026-09-15 · **A1 + A2 ÇEKİLDİ** — 7 sayfa, 23 chunk, `data/rag/a-katmani/`
 > · telifli kitaplar elendi (§5) · sonuç: [A katmanı pilotu](../reports/analiz/2026-09-15-rag-a-katmani-pilot.md)
+> **2026-12-07 · RAG v0 YAYINDA:** A katmanından 12 sayfa → 38 pasaj (`data/rag/v0/korpus.jsonl`), bge-m3 + FAISS,
+> `deploy/modal/bilgi_modal.py` · [RAG v0 raporu](../reports/analiz/2026-12-07-rag-v0.md). Strateji: önce sistem,
+> bilgi tabanı zamanla büyür — sıradaki: tütün hattı (ALO 171), alkol/kumar sayfaları, sonra B katmanı (uzman onayı).
 
 Dayanak ölçümler:
 [R0 envanteri](../reports/analiz/2026-09-15-rag-mevcut-korpus-envanteri.md) ·

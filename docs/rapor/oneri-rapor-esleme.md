@@ -50,7 +50,7 @@
 | PII maskeleme | Sentetik veri; ayrı tarama raporu yok | ◐ | Tarama betiği |
 | Ortak format (JSON), parçalama | JSONL şema, sürümlü değişmez setler | ✅ | `plan.md` §12 |
 | Rol etiketleme (terapist/danışan) | Chat template rolleri | ✅ | K44 |
-| **Duygu tonu etiketleme (pozitif/negatif/nötr)** | **Yapılmadı** | ⛔ | Ya etiketlenir ya gerekçelendirilir (İP4 duygu analizi ajanının işi) |
+| **Duygu tonu etiketleme (pozitif/negatif/nötr)** | 2026-12: kullanıcı mesajlarından 3.300'ü (3.000 eğitim + 300 locked test) dondurulmuş rehberle etiketlendi (Claude alt ajanları; test üç etiketçi çoğunluk oyu, Fleiss κ 0,78); tüm korpus değil | ◐ | `docs/duygu/etiket-rehberi.md` · `datasets/duygu-v0.1.1` |
 | Uzman doğrulaması | 50/70 | ◐ | K58 |
 | Tablo 4 senaryoları (6 adet) | 16 senaryo tipi bunları kapsıyor; **kriz yönetimi** dilimi uzman onayı beklediği için 0 kayıt; **bilgilendirme** RAG'e (İP3) bırakıldı | ◐ ↺ | `plan.md` §3 · §5 |
 | Tütün, alkol, madde, kumar | Türkiye verisine göre ağırlıklar | ✅ | K22 · `plan.md` §5 |
@@ -83,14 +83,16 @@
 
 İP4'ün kendisi (mobil uygulama, ruh hali takibi, hedef belirleme, nüks tahmini,
 LangChain ile 5 ajan) **bu reponun kapsamı dışında**; anlatımı İP4 ekibi yazmalı.
-Bu repo yalnızca şu arayüzleri sağlar:
+Bu repo yalnızca şu arayüzleri sağlar (2026-12-07 güncellemesi: mobil ekip girişi `deploy/modal/README.md`):
 
 | İP4 taahhüdü | Bu repodan katkı | Durum |
 |---|---|---|
-| İnce ayarlı LLM + RAG entegrasyonu | OpenAI-uyumlu uç nokta, GGUF sohbet defteri, RAG context sözleşmesi (K17) | ◐ |
-| Terapi rehberlik ajanı | İnce ayarlı modelin kendisi + kanonik system prompt (K19) | ◐ |
-| Risk değerlendirme / koordinatör ajan | Teslim notu: kriz tespiti yalnız modele bırakılmamalı, ayrı güvenlik katmanı gerekli | ✅ not hazır |
-| Ajanlar < 1 sn | Gecikme ölçümü ve düşünme kısaltma bulguları | ◐ |
+| İnce ayarlı LLM + RAG entegrasyonu | OpenAI-uyumlu uç nokta, RAG context sözleşmesi (K17); **RAG v0 yayında** (2026-12-07: 12 resmi sayfa, bge-m3 + FAISS, eşik 0,575) — bilgi tabanı büyütülecek (İP3) | ◐ |
+| Terapi rehberlik ajanı | İnce ayarlı model + kanonik system prompt (K19); ⚠️ üslup açık kalemi: meta-yansıtma ve somut yardımı reddetme (thinking düzeltmiyor) | ◐ |
+| Duygu analizi ajanı | **Yayında** (2026-12-07): BERTurk, locked test acc 0,897 · macro-F1 0,887, CPU ~81 ms | ✅ |
+| Risk değerlendirme ajanı | Nüks karar modeli — ara model yayında; veri üretimi parça 72'de park, final model açık | ◐ |
+| Koordinatör ajan (LangGraph) | **Yayında** (2026-12-07): model dışı kriz katmanı → duygu ∥ bilgi → terapi; oturum sonu nüks; OpenAI uyumlu uç; uçtan uca test 31/31. Kriz katmanı uzman onayı bekliyor (pilot testlere açık) | ◐ |
+| Ajanlar < 1 sn | Sıcak ölçüm: duygu ~0,5 · bilgi ~0,7 · terapi ~1,1 sn, mesaj başı ~1,8 sn (thinking kapalı); sohbet modeli istekleri sırayla işler | ◐ |
 
 ## 4. Rapora girmesi önerilen şekiller
 
