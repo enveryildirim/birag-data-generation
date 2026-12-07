@@ -1,0 +1,53 @@
+{
+  "alo191": {
+    "kurum": "T.C. Sağlık Bakanlığı — ALO 191",
+    "alan": "alo191.saglik.gov.tr",
+    "baslangic": [
+      "https://alo191.saglik.gov.tr/"
+    ],
+    "desen": "/TR-\\d+/",
+    "haric": "misyonumuz|vizyonumuz|iletisim|kvkk|aydinlatma|haberler|duyurular|galeri|video",
+    "derinlik": 2,
+    "katman": "A",
+    "tur": [
+      "madde",
+      "genel"
+    ],
+    "lisans_durumu": "kamu-kurumu-telif-notu-yok-izinsiz-akademik",
+    "site_basligi": "UYUŞTURUCU İLE MÜCADELE"
+  },
+  "alo171": {
+    "kurum": "T.C. Sağlık Bakanlığı — ALO 171 Sigara Bırakma Danışma Hattı",
+    "alan": "alo171.saglik.gov.tr",
+    "baslangic": [
+      "https://alo171.saglik.gov.tr/"
+    ],
+    "desen": "/TR-\\d+/",
+    "haric": "misyonumuz|vizyonumuz|iletisim|kvkk|aydinlatma|haberler|duyurular|galeri|video",
+    "derinlik": 2,
+    "katman": "A",
+    "tur": [
+      "tutun"
+    ],
+    "lisans_durumu": "kamu-kurumu-telif-notu-yok-izinsiz-akademik",
+    "site_basligi": "SİGARA BIRAKMA"
+  },
+  "yesilay": {
+    "kurum": "Türkiye Yeşilay Cemiyeti",
+    "alan": "www.yesilay.org.tr",
+    "sitemap": "https://www.yesilay.org.tr/sitemap.xml",
+    "desen": "/(bagimlilik/[a-z-]+|sikca-sorulan-sorular/(genel-bilgiler|tutun-bagimliligi|alkol-bagimliligi|madde-bagimliligi|teknoloji-bagimliligi)/[a-z0-9-]+)/?$",
+    "haric": "/en/|medya/",
+    "derinlik": 0,
+    "katman": "A",
+    "tur": [
+      "alkol",
+      "tutun",
+      "madde",
+      "kumar",
+      "dijital",
+      "genel"
+    ],
+    "lisans_durumu": "tum-haklari-sakli-izinsiz-akademik"
+  }
+}

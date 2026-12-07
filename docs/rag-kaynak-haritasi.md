@@ -7,7 +7,10 @@
 > · telifli kitaplar elendi (§5) · sonuç: [A katmanı pilotu](../reports/analiz/2026-09-15-rag-a-katmani-pilot.md)
 > **2026-12-07 · RAG v0 YAYINDA:** A katmanından 12 sayfa → 38 pasaj (`data/rag/v0/korpus.jsonl`), bge-m3 + FAISS,
 > `deploy/modal/bilgi_modal.py` · [RAG v0 raporu](../reports/analiz/2026-12-07-rag-v0.md). Strateji: önce sistem,
-> bilgi tabanı zamanla büyür — sıradaki: tütün hattı (ALO 171), alkol/kumar sayfaları, sonra B katmanı (uzman onayı).
+> bilgi tabanı zamanla büyür.
+> **2026-12-07 · RAG v1 YAYINDA:** 123 belge / 336 parça — ALO 191 (26), ALO 171 (22), Yeşilay (66: kumar ve dijital
+> dahil), v0'dan kalan 9. Kurum içerikleri akademik izinsiz kullanım kararıyla; metinler git'e girmez, manifest repoda.
+> [RAG v1 raporu](../reports/analiz/2026-12-07-rag-v1.md). Sıradaki: B katmanı (kullanıcı onayladı; arşiv yeri gerekli), mevzuat, EUDA.
 
 Dayanak ölçümler:
 [R0 envanteri](../reports/analiz/2026-09-15-rag-mevcut-korpus-envanteri.md) ·

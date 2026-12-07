@@ -118,7 +118,7 @@ def bilgi():
     kaydet("bilgi · bilgi sorusu (yapı)", ok, t, f"skor={j.get('skor')}" if ok else f"HTTP {s}: {str(j)[:80]}")
     if ok:
         belge = j["adaylar"][0]["belge_id"]
-        kaydet("bilgi · YEDAM sorusunda bağlam bulundu", uyari(j["bulundu"] and belge.startswith("yedam")), 0, belge)
+        kaydet("bilgi · YEDAM sorusunda bağlam bulundu", uyari(j["bulundu"] and belge.startswith(("yedam", "yesilay"))), 0, belge)
         kaydet("bilgi · bağlam K17 biçiminde", j["context"] is None or j["context"].startswith("<context kaynak="), 0)
     s, j, t = istek(URL["bilgi"] + "/v1/bilgi", {"soru": "Bugün çok kötü hissediyorum, yine içtim."}, 120)
     if s == 200:

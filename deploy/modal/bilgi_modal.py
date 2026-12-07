@@ -35,8 +35,8 @@ from pathlib import Path
 import modal
 
 EMBED_MODEL = "BAAI/bge-m3"   # degerlendir sonucuna göre seçildi (bkz. reports/analiz/2026-12-07-rag-v0.md)
-ADAYLAR = ["intfloat/multilingual-e5-base", "BAAI/bge-m3"]
-ESIK = 0.575                  # bge-m3 eşik taraması: 28/33 doğru bağlam · terapötik 0/12 · kapsam dışı 0/8
+ADAYLAR = ["BAAI/bge-m3"]       # v0'da e5-base terapötik mesajları ayıramadı → elendi
+ESIK = 0.575                  # v1 (336 parça, 65 soru): doğru bağlam 51/65 · terapötik 4/12 (çoğu ilgili sayfa) · kapsam dışı 1/8
 CACHE = "/cache"
 URL_LABEL = "birag-bilgi-serve"
 KOK = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/root")   # konteynerde dosya /root altında
@@ -48,8 +48,10 @@ image = (
     .pip_install("torch==2.14.1", index_url="https://download.pytorch.org/whl/cpu")
     .pip_install("transformers==5.17.0", "huggingface_hub", "numpy", "faiss-cpu==1.16.1", "fastapi[standard]")
     .env({"HF_HOME": CACHE})
-    .add_local_file(KOK / "data/rag/v0/korpus.jsonl", "/root/korpus.jsonl")
-    .add_local_file(KOK / "data/rag/v0/degerlendirme.jsonl", "/root/degerlendirme.jsonl")
+    # v1 korpusu git'e girmez (telifli kurum metinleri, akademik izinsiz kullanım) → deploy bu makineden yapılır;
+    # yeniden üretmek: uv run scripts/rag/topla.py --hepsi && uv run python scripts/rag/korpus.py
+    .add_local_file(KOK / "data/rag/v1/korpus.jsonl", "/root/korpus.jsonl")
+    .add_local_file(KOK / "data/rag/v1/degerlendirme.jsonl", "/root/degerlendirme.jsonl")
 )
 
 
@@ -151,28 +153,35 @@ def degerlendir():
         Q = g([s["soru"] for s in S], sorgu=True)
         skor = Q @ P.T
         pos = [i for i, s in enumerate(S) if s["tur"] == "pozitif"]
+        tut = lambda i, j: any(b in K[j]["kaynak_url"] for b in S[i]["beklenen_url"])   # URL parçası eşleşmesi
         hit1 = hit3 = 0
         for i in pos:
-            sira = np.argsort(-skor[i])
-            belgeler = [K[j]["belge_id"] for j in sira[:3]]
-            hit1 += belgeler[0] in S[i]["beklenen"]
-            hit3 += any(b in S[i]["beklenen"] for b in belgeler)
+            sira = np.argsort(-skor[i])[:3]
+            hit1 += tut(i, int(sira[0]))
+            hit3 += any(tut(i, int(j)) for j in sira)
         en = skor.max(1)
         print(f"\n## {ad}\n  hit@1 {hit1}/{len(pos)} · hit@3 {hit3}/{len(pos)}")
         for tur in ("pozitif", "negatif-terapotik", "negatif-kapsam-disi"):
             v = sorted(en[i] for i, s in enumerate(S) if s["tur"] == tur)
             print(f"  en yüksek skor · {tur:<20} min {v[0]:.3f} · medyan {v[len(v) // 2]:.3f} · max {v[-1]:.3f}")
         print("  eşik → pozitifte bağlam döner (ve top-1 doğru) · terapötikte döner · kapsam dışında döner")
-        for e in np.arange(0.30, 0.86, 0.025):
-            dogru = sum(en[i] >= e and K[int(np.argmax(skor[i]))]["belge_id"] in S[i]["beklenen"] for i in pos)
+        n_t = sum(s["tur"] == "negatif-terapotik" for s in S)
+        n_k = sum(s["tur"] == "negatif-kapsam-disi" for s in S)
+        for e in np.arange(0.40, 0.76, 0.025):
+            dogru = sum(en[i] >= e and tut(i, int(np.argmax(skor[i]))) for i in pos)
             ter = sum(en[i] >= e for i, s in enumerate(S) if s["tur"] == "negatif-terapotik")
             kd = sum(en[i] >= e for i, s in enumerate(S) if s["tur"] == "negatif-kapsam-disi")
-            print(f"  {e:.3f}: {dogru:>2}/{len(pos)} · {ter:>2}/12 · {kd}/8")
+            print(f"  {e:.3f}: {dogru:>2}/{len(pos)} · {ter:>2}/{n_t} · {kd}/{n_k}")
         print("  ıskalar (top-1 yanlış):")
         for i in pos:
             j = int(np.argmax(skor[i]))
-            if K[j]["belge_id"] not in S[i]["beklenen"]:
-                print(f"   - {S[i]['soru'][:70]} → {K[j]['belge_id']} ({skor[i, j]:.3f})")
+            if not tut(i, j):
+                print(f"   - {S[i]['soru'][:60]} → {K[j]['baslik'][:45]} ({skor[i, j]:.3f})")
+        print("  terapötik / kapsam dışı en yakın:")
+        for i, s in enumerate(S):
+            if s["tur"] != "pozitif":
+                j = int(np.argmax(skor[i]))
+                print(f"   - [{s['tur'][8:]}] {s['soru'][:50]} → {K[j]['baslik'][:40]} ({skor[i, j]:.3f})")
 
 
 @app.function(image=image, cpu=4.0, memory=8192, volumes={CACHE: cache}, timeout=30 * 60)
@@ -206,7 +215,7 @@ class Bilgi:
 
         @web.get("/health")
         def health():
-            return {"durum": "ok", "korpus": "rag-v0", "pasaj": len(self.K), "model": EMBED_MODEL, "esik": ESIK,
+            return {"durum": "ok", "korpus": "rag-v1", "pasaj": len(self.K), "model": EMBED_MODEL, "esik": ESIK,
                     "indeks": {k: self.manifest[k] for k in ("indeks", "boyut", "uretildi")}
                     | {"korpus_sha256": self.manifest["korpus_sha256"][:12]}}
 

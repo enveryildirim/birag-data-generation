@@ -207,8 +207,8 @@ Zaman aşımları: sohbet **180 sn**, oturum kapatma **600 sn**.
 - **Cevap üslubu:** model bazen kullanıcının cümlesini ona geri yansıtmakla yetiniyor («ikisini de sen
   yazdın») ya da somut öneri istendiğinde öneri vermiyor. Geliştiriliyor; bu davranışı gördüğünüz örnekleri
   bize iletin.
-- **Bilgi tabanı küçük** (12 resmi sayfa: ALO 191, denetimli serbestlik, YEDAM, Yeşilay KVKK). Kapsam dışındaki
-  bilgi sorularında model bilgi uydurmamaya çalışır ama genel cevap verebilir. Bilgi tabanı büyütülecek.
+- **Bilgi tabanı** 123 belge (ALO 191, ALO 171, Yeşilay — kumar ve dijital dahil —, denetimli serbestlik, YEDAM).
+  Kapsam dışındaki bilgi sorularında model genel cevap verebilir. Bilgi tabanı büyütülmeye devam ediyor.
 - Model bilgi kullanırken «önümdeki metin…» gibi ifadeler kullanabilir.
 
 ## İlgili dokümanlar

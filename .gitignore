@@ -20,3 +20,10 @@ runs/20260912-182429-e4b-thinking-dili-genis/adapters/*.safetensors
 # metrics.json, config.yaml, mlx_config.yaml ve data/ git'te KALIYOR — raporlanan
 # loss sayıları metrics.json'dan geliyor. (train.log yukarıdaki *.log ile dışarıda.)
 runs/*-f4-kapsam-*/adapters/*.safetensors
+
+# RAG v1 ham ve işlenmiş metinler — telifli kurum içerikleri izinsiz (akademik) kullanılıyor; herkese açık repoya
+# GİRMEZ (yeniden yayımlama olur). Repoda yalnız betikler + manifest (URL, başlık, sha, tarih, lisans durumu).
+# Metinler yerelde ve Modal volume'unda; yeniden üretmek: uv run scripts/rag/topla.py
+data/rag/ham/
+data/rag/v1/metin/
+data/rag/v1/korpus.jsonl
