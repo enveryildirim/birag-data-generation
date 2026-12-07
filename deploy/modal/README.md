@@ -16,6 +16,6 @@ içindir.
 2. Sohbet modelini ve nüks servisini **doğrudan çağırmayın**; her şey koordinatörden geçer (kriz katmanı orada).
 3. Nüks sonucu ve kriz kayıtları **kullanıcıya gösterilmez**; dahili kayda yazılır.
 
-> ⚠️ Araştırma prototipi. Kriz katmanı uzman onayı alana kadar sistem gerçek kullanıcıya açılmamalı.
+> ℹ️ Kapalı pilot testlerde kullanılabilir. Genel kullanıma açılış, kriz katmanının uzman onayından sonra.
 
 Uçtan uca test: `uv run deploy/modal/uctan_uca_test.py` (anahtar `BIRAG_API_KEY` ortam değişkeninde).

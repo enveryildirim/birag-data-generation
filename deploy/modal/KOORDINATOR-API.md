@@ -10,10 +10,9 @@ kullanıcı mesajı ─► kriz katmanı ─┬─ kriz ────────
 oturum sonu ─► risk değerlendirme (nüks) — sonuç kullanıcıya gösterilmez
 ```
 
-> ⚠️ **Araştırma prototipi — gerçek kullanıcıya açmadan önce.**
-> - Kriz katmanının kalıp listesi tam değil ve kriz mesajı **uzman onayı bekliyor**. Onay gelene kadar sistem
->   gerçek kullanıcıya açılmamalı.
-> - Cevap üslubu hâlâ geliştiriliyor (bkz. [Bilinen sınırlılıklar](#bilinen-sınırlılıklar)).
+> ℹ️ **Kapalı pilot testlerde kullanılabilir.** Ekip içi ve gözetimli pilot testler için hazır. Genel kullanıma
+> açılış, kriz katmanının (kalıp listesi ve güvenlik mesajı) uzman onayından sonra yapılacak. Cevap üslubu
+> geliştirilmeye devam ediyor; ayrıntı [Bilinen sınırlılıklar](#bilinen-sınırlılıklar) bölümünde.
 
 ---
 
@@ -203,7 +202,8 @@ Zaman aşımları: sohbet **180 sn**, oturum kapatma **600 sn**.
 
 ## Bilinen sınırlılıklar
 
-- **Kriz katmanı** kalıp temelli ve tam değil; dolaylı ifadeleri kaçırabilir. Uzman onayı bekleniyor.
+- **Kriz katmanı** kalıp temelli; dolaylı ifadeleri kaçırabilir. Pilot testlerde gözetim altında kullanın;
+  kalıp listesi ve güvenlik mesajı genel kullanım öncesi uzman onayından geçecek.
 - **Cevap üslubu:** model bazen kullanıcının cümlesini ona geri yansıtmakla yetiniyor («ikisini de sen
   yazdın») ya da somut öneri istendiğinde öneri vermiyor. Geliştiriliyor; bu davranışı gördüğünüz örnekleri
   bize iletin.
