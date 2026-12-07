@@ -19,7 +19,40 @@ oturum sonu ─► risk (nüks) — sonuç kullanıcıya gösterilmez
 |---|---|
 | **Base URL** | `https://yildirim-developer34--birag-koordinator-serve.us-east.modal.run` |
 | **Kimlik** | `Authorization: Bearer <BIRAG_API_KEY>` (öteki API'lerle aynı) |
-| **Uçlar** | `POST /v1/sohbet` · `POST /v1/oturum-kapat` · `GET /health` |
+| **Uçlar** | `POST /v1/chat/completions` (OpenAI uyumlu) · `POST /v1/sohbet` · `POST /v1/oturum-kapat` · `GET /health` |
+
+## Mevcut sohbet entegrasyonundan geçiş — `POST /v1/chat/completions`
+
+[Sohbet API'si](API.md) ile **aynı istek ve cevap biçimi**: `model`, `messages`, `stream`, `max_tokens`,
+`temperature`, `chat_template_kwargs` aynen çalışır. Geçiş için yalnız **base URL** değişir:
+
+```diff
+- base_url="https://yildirim-developer34--birag-api-serve.modal.run/v1"
++ base_url="https://yildirim-developer34--birag-koordinator-serve.us-east.modal.run/v1"
+```
+
+Koordinatör önce kriz · duygu · bilgi ajanlarını çalıştırır, bilgi bulunduysa bağlamı son kullanıcı mesajına
+ekler, sonra isteği sohbet modeline iletir. Kriz seviyesinde sohbet modeli çağrılmaz; sabit güvenlik mesajı
+aynı biçimde (stream'de parça parça) döner.
+
+Ajan sonuçları ek **`birag`** alanında (`kriz` · `duygu` · `bilgi` · `hatalar` · `sureler`; içeriği aşağıdaki
+`/v1/sohbet` tablosuyla aynı). OpenAI istemcileri bu alanı yok sayar; okumak için:
+
+```python
+r = client.chat.completions.create(model="birag", messages=messages)
+cevap = r.choices[0].message.content
+ek = r.model_extra.get("birag")            # {"kriz": …, "duygu": …, "bilgi": …}
+```
+
+`stream=True`'da `birag` alanı, `[DONE]`'dan hemen önce **`choices` boş** bir parçada gelir:
+
+```python
+for chunk in client.chat.completions.create(model="birag", messages=messages, stream=True):
+    if chunk.choices and chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="")
+    elif (chunk.model_extra or {}).get("birag"):
+        ek = chunk.model_extra["birag"]
+```
 
 ## `POST /v1/sohbet`
 

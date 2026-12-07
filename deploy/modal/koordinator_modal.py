@@ -19,6 +19,7 @@ Koordinatör model çalıştırmaz; dört ajanın Modal API'lerini sabit bir ak�
 - Duygu / bilgi servisi hata verirse sohbet durmaz; `hatalar` alanına yazılır.
 
 Uçlar (Authorization: Bearer <API_KEY>, birag-api-key):
+    POST /v1/chat/completions  OpenAI uyumlu — mevcut sohbet API'sinin yerine geçer (stream dahil); ek alan `birag`
     POST /v1/sohbet         {"messages": [...], "thinking": false?} → {"cevap", "kriz", "duygu", "bilgi", ...}
     POST /v1/oturum-kapat   {"messages": [...]}                     → nüks sonucu (dahili kayıt için)
 
@@ -78,6 +79,27 @@ def son_kullanici(messages: list[dict]) -> str:
         if m.get("role") == "user":
             return str(m.get("content", ""))
     return ""
+
+
+def baglam_ekle(messages: list[dict], bilgi: dict | None) -> list[dict]:
+    """Bağlam yalnız SON kullanıcı mesajına eklenir (eğitimdeki biçim: tek <context> bloğu)."""
+    out = [dict(m) for m in messages]
+    if bilgi and bilgi.get("bulundu"):
+        for m in reversed(out):
+            if m.get("role") == "user":
+                m["content"] = bilgi["mesaj"]
+                break
+    return out
+
+
+def ozet(d: dict) -> dict:
+    """Backend'e dönen ajan sonuçları (kullanıcıya gösterilecek metin dışında)."""
+    b = d.get("bilgi") or {}
+    ilk = (b.get("adaylar") or [{}])[0] if b.get("bulundu") else {}
+    return {"kriz": d.get("kriz"), "duygu": d.get("duygu"),
+            "bilgi": {"bulundu": b.get("bulundu", False), "skor": b.get("skor"),
+                      "kaynak": ilk.get("kaynak"), "kaynak_url": ilk.get("kaynak_url")},
+            "hatalar": d.get("hatalar", []), "sureler": d.get("sureler", {})}
 
 
 def kriz_tarayici():
@@ -143,13 +165,7 @@ def grafik(api_key: str):
 
     async def terapi(d: Durum) -> dict:
         t0 = time.perf_counter()
-        mesajlar = [dict(m) for m in d["messages"] if m.get("role") in ("user", "assistant")]
-        b = d.get("bilgi")
-        if b and b.get("bulundu"):
-            for m in reversed(mesajlar):       # bağlam yalnız SON kullanıcı mesajına (eğitimdeki biçim)
-                if m["role"] == "user":
-                    m["content"] = b["mesaj"]
-                    break
+        mesajlar = baglam_ekle([m for m in d["messages"] if m.get("role") in ("user", "assistant")], d.get("bilgi"))
         govde = {"model": "birag", "messages": mesajlar}
         if d.get("thinking") is not None:
             govde["chat_template_kwargs"] = {"enable_thinking": bool(d["thinking"])}
@@ -157,15 +173,22 @@ def grafik(api_key: str):
         return {"cevap": r["choices"][0]["message"]["content"].strip(),
                 "sureler": {"terapi_ms": round((time.perf_counter() - t0) * 1000)}}
 
-    g = StateGraph(Durum)
-    for ad, f in [("kriz", kriz), ("kriz_cevap", kriz_cevap), ("duygu", duygu), ("bilgi", bilgi), ("terapi", terapi)]:
-        g.add_node(ad, f)
-    g.add_edge(START, "kriz")
-    g.add_conditional_edges("kriz", kriz_yonu, ["kriz_cevap", "duygu", "bilgi"])
-    g.add_edge(["duygu", "bilgi"], "terapi")
-    g.add_edge("terapi", END)
-    g.add_edge("kriz_cevap", END)
-    return g.compile(), cagir
+    def kur(terapi_dahil: bool):
+        g = StateGraph(Durum)
+        for ad, f in [("kriz", kriz), ("kriz_cevap", kriz_cevap), ("duygu", duygu), ("bilgi", bilgi)]:
+            g.add_node(ad, f)
+        g.add_edge(START, "kriz")
+        g.add_conditional_edges("kriz", kriz_yonu, ["kriz_cevap", "duygu", "bilgi"])
+        if terapi_dahil:
+            g.add_node("terapi", terapi)
+            g.add_edge(["duygu", "bilgi"], "terapi")
+            g.add_edge("terapi", END)
+        else:                                  # OpenAI ucu: terapi çağrısını uç kendisi yapar (stream için)
+            g.add_edge(["duygu", "bilgi"], END)
+        g.add_edge("kriz_cevap", END)
+        return g.compile()
+
+    return kur(True), kur(False), cagir
 
 
 @app.cls(image=image, cpu=1.0, memory=1024, secrets=[modal.Secret.from_name("birag-api-key")],
@@ -174,11 +197,16 @@ class Koordinator:
     @modal.enter()
     def kur(self):
         self.anahtar = os.environ["API_KEY"]
-        self.akis, self.cagir = grafik(self.anahtar)
+        self.akis, self.hazirlik, self.cagir = grafik(self.anahtar)
 
     @modal.asgi_app(label="birag-koordinator-serve")
     def api(self):
+        import json
+        import uuid
+
+        import httpx
         from fastapi import FastAPI, HTTPException, Request
+        from fastapi.responses import StreamingResponse
 
         web = FastAPI(title="BıRAG koordinatör")
 
@@ -205,17 +233,63 @@ class Koordinator:
                                          "hatalar": [], "sureler": {}})
             if "cevap" not in d:
                 raise HTTPException(502, {"hata": "sohbet modeli cevap vermedi", "hatalar": d.get("hatalar")})
-            b = d.get("bilgi") or {}
-            return {
-                "cevap": d["cevap"],
-                "kriz": d["kriz"],
-                "duygu": d.get("duygu"),
-                "bilgi": {"bulundu": b.get("bulundu", False), "skor": b.get("skor"),
-                          "kaynak": (b.get("adaylar") or [{}])[0].get("kaynak") if b.get("bulundu") else None,
-                          "kaynak_url": (b.get("adaylar") or [{}])[0].get("kaynak_url") if b.get("bulundu") else None},
-                "hatalar": d.get("hatalar", []),
-                "sureler": d.get("sureler", {}) | {"toplam_ms": round((time.perf_counter() - t0) * 1000)},
-            }
+            o = ozet(d)
+            o["sureler"] |= {"toplam_ms": round((time.perf_counter() - t0) * 1000)}
+            return {"cevap": d["cevap"], **o}
+
+        @web.post("/v1/chat/completions")
+        async def chat_completions(req: Request):
+            """Mevcut sohbet API'siyle aynı istek / cevap; önce kriz · duygu · bilgi, sonra sohbet modeline
+            parametreleri aynen iletir. Ajan sonuçları `birag` alanında (stream'de [DONE]'dan önceki parçada)."""
+            yetki(req)
+            govde = await req.json()
+            d = await self.hazirlik.ainvoke({"messages": mesajlar(govde), "hatalar": [], "sureler": {}})
+            ek = ozet(d)
+            kimlik, simdi = f"chatcmpl-birag-{uuid.uuid4().hex[:16]}", int(time.time())
+
+            if d["kriz"]["seviye"] == "kriz":          # sohbet modeli ÇAĞRILMAZ
+                if govde.get("stream"):
+                    def parca(delta: dict, bitis=None, **x):
+                        return "data: " + json.dumps({"id": kimlik, "object": "chat.completion.chunk", "created": simdi,
+                                                      "model": "birag", "choices": [{"index": 0, "delta": delta,
+                                                      "finish_reason": bitis}], **x}, ensure_ascii=False) + "\n\n"
+
+                    async def kriz_akisi():
+                        yield parca({"role": "assistant", "content": KRIZ_MESAJI})
+                        yield parca({}, "stop")
+                        yield "data: " + json.dumps({"id": kimlik, "object": "chat.completion.chunk", "created": simdi,
+                                                     "model": "birag", "choices": [], "birag": ek},
+                                                    ensure_ascii=False) + "\n\n"
+                        yield "data: [DONE]\n\n"
+                    return StreamingResponse(kriz_akisi(), media_type="text/event-stream")
+                return {"id": kimlik, "object": "chat.completion", "created": simdi, "model": "birag",
+                        "choices": [{"index": 0, "message": {"role": "assistant", "content": KRIZ_MESAJI},
+                                     "finish_reason": "stop"}], "birag": ek}
+
+            ileri = {**govde, "messages": baglam_ekle(govde["messages"], d.get("bilgi"))}
+            basliklar = {"Authorization": f"Bearer {self.anahtar}"}
+            if not govde.get("stream"):
+                r = await self.cagir("sohbet", ileri)
+                return r | {"birag": ek}
+
+            async def akis():
+                async with httpx.AsyncClient(timeout=ZAMAN_ASIMI["sohbet"] * 5) as c:
+                    async with c.stream("POST", URL["sohbet"], json=ileri, headers=basliklar) as r:
+                        if r.status_code != 200:
+                            hata = (await r.aread()).decode("utf-8", "replace")[:500]
+                            yield "data: " + json.dumps({"error": {"message": hata, "code": r.status_code}},
+                                                        ensure_ascii=False) + "\n\n"
+                            return
+                        async for satir in r.aiter_lines():
+                            if satir.strip() == "data: [DONE]":
+                                yield "data: " + json.dumps({"id": kimlik, "object": "chat.completion.chunk",
+                                                             "created": simdi, "model": "birag", "choices": [],
+                                                             "birag": ek}, ensure_ascii=False) + "\n\n"
+                                yield "data: [DONE]\n\n"
+                                return
+                            if satir:
+                                yield satir + "\n\n"
+            return StreamingResponse(akis(), media_type="text/event-stream")
 
         @web.post("/v1/oturum-kapat")
         async def oturum_kapat(req: Request):
