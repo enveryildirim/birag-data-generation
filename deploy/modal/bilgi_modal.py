@@ -16,12 +16,20 @@ Eğitimde her zaman TEK blok vardı → servis en iyi TEK pasajı döner. Benzer
   · cevap: {"bulundu", "context", "mesaj" (context + kullanıcı mesajı, sohbet API'sine hazır), "skor", "adaylar"}
 - Kimlik: "Authorization: Bearer <API_KEY>" (birag-api-key)
 
+Vektör indeksi (FAISS, `IndexFlatIP` — normalize vektörlerde iç çarpım = kosinüs, tam arama):
+volume `birag-bilgi-cache` altında `/cache/indeks/<korpus-sha[:12]>/` → `faiss.index` · `pasajlar.jsonl` ·
+`manifest.json` (korpus SHA, model, boyut, pasaj sayısı, tarih). Servis açılışta indeksi okur ve manifestteki
+SHA'yı imajdaki korpusla karşılaştırır; korpus değişmişse ya da indeks yoksa kendisi üretip kaydeder.
+
     modal run deploy/modal/bilgi_modal.py::degerlendir    # kontrol seti: hit@1/@3, eşik taraması (iki model)
+    modal run deploy/modal/bilgi_modal.py::indeksle       # indeksi (yeniden) üret — korpus değişince
     modal deploy deploy/modal/bilgi_modal.py
 """
 
+import hashlib
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 import modal
@@ -38,7 +46,7 @@ cache = modal.Volume.from_name("birag-bilgi-cache", create_if_missing=True)
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install("torch==2.14.1", index_url="https://download.pytorch.org/whl/cpu")
-    .pip_install("transformers==5.17.0", "huggingface_hub", "numpy", "fastapi[standard]")
+    .pip_install("transformers==5.17.0", "huggingface_hub", "numpy", "faiss-cpu==1.16.1", "fastapi[standard]")
     .env({"HF_HOME": CACHE})
     .add_local_file(KOK / "data/rag/v0/korpus.jsonl", "/root/korpus.jsonl")
     .add_local_file(KOK / "data/rag/v0/degerlendirme.jsonl", "/root/degerlendirme.jsonl")
@@ -79,6 +87,51 @@ class Gomucu:
 
 def korpus() -> list[dict]:
     return [json.loads(l) for l in open("/root/korpus.jsonl", encoding="utf-8")]
+
+
+def korpus_sha() -> str:
+    return hashlib.sha256(Path("/root/korpus.jsonl").read_bytes()).hexdigest()
+
+
+def indeks_klasoru() -> Path:
+    return Path(CACHE) / "indeks" / korpus_sha()[:12]
+
+
+def indeks_uret(g: "Gomucu") -> Path:
+    """Korpusu gömer, FAISS indeksini ve manifesti volume'a yazar."""
+    import faiss
+
+    K = korpus()
+    P = g([p["metin"] for p in K], sorgu=False).astype("float32")
+    ind = faiss.IndexFlatIP(P.shape[1])
+    ind.add(P)
+    k = indeks_klasoru()
+    k.mkdir(parents=True, exist_ok=True)
+    faiss.write_index(ind, str(k / "faiss.index"))
+    (k / "pasajlar.jsonl").write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in K), encoding="utf-8")
+    (k / "manifest.json").write_text(json.dumps({
+        "korpus_sha256": korpus_sha(), "model": EMBED_MODEL, "boyut": int(P.shape[1]), "pasaj": len(K),
+        "indeks": "faiss.IndexFlatIP", "uretildi": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    cache.commit()
+    return k
+
+
+def indeks_oku() -> tuple | None:
+    """Geçerli indeks varsa (aynı korpus SHA'sı ve model) (indeks, pasajlar, manifest) döner."""
+    import faiss
+
+    k = indeks_klasoru()
+    try:
+        m = json.loads((k / "manifest.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    if m["korpus_sha256"] != korpus_sha() or m["model"] != EMBED_MODEL:
+        return None
+    K = [json.loads(l) for l in open(k / "pasajlar.jsonl", encoding="utf-8")]
+    ind = faiss.read_index(str(k / "faiss.index"))
+    assert ind.ntotal == len(K) == m["pasaj"], "⛔ indeks ile pasaj sayısı tutmuyor"
+    return ind, K, m
 
 
 def blok(p: dict) -> str:
@@ -122,15 +175,25 @@ def degerlendir():
                 print(f"   - {S[i]['soru'][:70]} → {K[j]['belge_id']} ({skor[i, j]:.3f})")
 
 
+@app.function(image=image, cpu=4.0, memory=8192, volumes={CACHE: cache}, timeout=30 * 60)
+def indeksle():
+    k = indeks_uret(Gomucu(EMBED_MODEL))
+    print(f"indeks hazır: {k}\n" + (k / "manifest.json").read_text(encoding="utf-8"))
+
+
 @app.cls(image=image, cpu=2.0, memory=4096, volumes={CACHE: cache},
          secrets=[modal.Secret.from_name("birag-api-key")], scaledown_window=600, timeout=60)
 class Bilgi:
     @modal.enter()
     def yukle(self):
-        self.K = korpus()
         self.g = Gomucu(EMBED_MODEL)
         cache.commit()
-        self.P = self.g([p["metin"] for p in self.K], sorgu=False)
+        hazir = indeks_oku()
+        if hazir is None:                      # korpus değişmiş ya da indeks yok → üret ve kaydet
+            print("indeks yok / eski — üretiliyor:", indeks_klasoru())
+            indeks_uret(self.g)
+            hazir = indeks_oku()
+        self.ind, self.K, self.manifest = hazir
 
     @modal.asgi_app(label=URL_LABEL)
     def api(self):
@@ -143,7 +206,9 @@ class Bilgi:
 
         @web.get("/health")
         def health():
-            return {"durum": "ok", "korpus": "rag-v0", "pasaj": len(self.K), "model": EMBED_MODEL, "esik": ESIK}
+            return {"durum": "ok", "korpus": "rag-v0", "pasaj": len(self.K), "model": EMBED_MODEL, "esik": ESIK,
+                    "indeks": {k: self.manifest[k] for k in ("indeks", "boyut", "uretildi")}
+                    | {"korpus_sha256": self.manifest["korpus_sha256"][:12]}}
 
         @web.post("/v1/bilgi")
         async def bilgi(req: Request):
@@ -163,16 +228,16 @@ class Bilgi:
             if not soru:
                 raise HTTPException(400, "boş soru")
             t0 = time.perf_counter()
-            s = (self.g([soru], sorgu=True) @ self.P.T)[0]
-            sira = np.argsort(-s)[:3]
+            D, I = self.ind.search(self.g([soru], sorgu=True).astype("float32"), 3)
+            sira, s = I[0], dict(zip(I[0].tolist(), D[0].tolist()))
             en = self.K[int(sira[0])]
-            bulundu = bool(s[sira[0]] >= ESIK)
+            bulundu = bool(s[int(sira[0])] >= ESIK)
             ctx = blok(en) if bulundu else None
             return {
                 "bulundu": bulundu,
                 "context": ctx,
                 "mesaj": f"{ctx}\n\n{soru}" if bulundu else soru,
-                "skor": round(float(s[sira[0]]), 4),
+                "skor": round(float(s[int(sira[0])]), 4),
                 "adaylar": [{"id": self.K[j]["id"], "belge_id": self.K[j]["belge_id"], "skor": round(float(s[j]), 4),
                              "kaynak": self.K[j]["kaynak"], "kaynak_url": self.K[j]["kaynak_url"]} for j in sira],
                 "esik": ESIK, "model": EMBED_MODEL, "sure_ms": round((time.perf_counter() - t0) * 1000, 1),
