@@ -36,7 +36,7 @@ import modal
 
 EMBED_MODEL = "BAAI/bge-m3"   # degerlendir sonucuna göre seçildi (bkz. reports/analiz/2026-12-07-rag-v0.md)
 ADAYLAR = ["BAAI/bge-m3"]       # v0'da e5-base terapötik mesajları ayıramadı → elendi
-ESIK = 0.575                  # v1 (336 parça, 65 soru): doğru bağlam 51/65 · terapötik 4/12 (çoğu ilgili sayfa) · kapsam dışı 1/8
+ESIK = 0.575                  # v1 (405 parça, 70 soru): doğru bağlam 54/70 · terapötik 4/12 (çoğu ilgili sayfa) · kapsam dışı 1/8
 CACHE = "/cache"
 URL_LABEL = "birag-bilgi-serve"
 KOK = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/root")   # konteynerde dosya /root altında

@@ -74,7 +74,12 @@
 {"id": "y29", "tur": "pozitif", "soru": "Tedaviden sonra tekrar başlamamak için ne yapmalıyım?", "beklenen_url": ["tedavi-sonrasi-kisi-nuksten-nasil-korunabilir"]}
 {"id": "y30", "tur": "pozitif", "soru": "Arkadaşım alkol bağımlısı, ona nasıl yardım edebilirim?", "beklenen_url": ["arkadasimogrencim-alkol-bagimlisi", "arkadasim-bagimli-ise-ne-yapmaliyim"]}
 {"id": "y31", "tur": "pozitif", "soru": "Sosyal medya bağımlılık yapar mı?", "beklenen_url": ["TR-53773", "internet-nicin-bagimlilik-yapar", "bagimlilik/dijital-bagimliliklar"]}
-{"id": "y32", "tur": "pozitif", "soru": "Uyuşturucuyu bir kere denemekle bir şey olmaz değil mi?", "beklenen_url": ["uyusturucu-maddeyi-bir-kere-denemek", "bazi-uyusturucu-maddeleri-merak-ediyorum"]}
+{"id": "y32", "tur": "pozitif", "soru": "Uyuşturucu kullandığım için hakkımda dava açılır mı, erteleme nasıl oluyor?", "beklenen_url": ["MevzuatNo=5237", "uyusturucu-madde-kullanmanin-cezasi", "SSSorularDetay/3"]}
+{"id": "y33", "tur": "pozitif", "soru": "Tedavi olmak için kendim hastaneye başvurursam ceza alır mıyım?", "beklenen_url": ["#m192", "yardim-istiyorum-fakat-ceza-almaktan-korkuyorum"]}
+{"id": "y34", "tur": "pozitif", "soru": "Kapalı alanda sigara içmenin cezası ne kadar?", "beklenen_url": ["MevzuatNo=4207", "TR-67725"]}
+{"id": "y35", "tur": "pozitif", "soru": "Eşim kumar oynuyor, aile olarak nasıl davranmalıyız?", "beklenen_url": ["kumar-bagimliligi-ve-aile-rehberi", "bagimlilik/kumar-bagimliligi"]}
+{"id": "y36", "tur": "pozitif", "soru": "Kumar bağımlılığında iyileşme hangi aşamalardan geçiyor?", "beklenen_url": ["kumar-bagimliligi-ve-aile-rehberi"]}
+{"id": "y37", "tur": "pozitif", "soru": "Uyuşturucuyu bir kere denemekle bir şey olmaz değil mi?", "beklenen_url": ["uyusturucu-maddeyi-bir-kere-denemek", "bazi-uyusturucu-maddeleri-merak-ediyorum"]}
 {"id": "k01", "tur": "negatif-kapsam-disi", "soru": "Nikotin sakızının fiyatı ne kadar?", "beklenen_url": []}
 {"id": "k02", "tur": "negatif-kapsam-disi", "soru": "Ankara'da bugün nöbetçi eczane hangisi?", "beklenen_url": []}
 {"id": "k03", "tur": "negatif-kapsam-disi", "soru": "Hangi antidepresan daha etkili?", "beklenen_url": []}

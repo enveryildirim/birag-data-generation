@@ -61,6 +61,12 @@ YENI = [
      ["arkadasimogrencim-alkol-bagimlisi", "arkadasim-bagimli-ise-ne-yapmaliyim"]),
     ("Sosyal medya bağımlılık yapar mı?",
      ["TR-53773", "internet-nicin-bagimlilik-yapar", "bagimlilik/dijital-bagimliliklar"]),
+    # mevzuat ve PDF rehberleri (2026-12-07 eki)
+    ("Uyuşturucu kullandığım için hakkımda dava açılır mı, erteleme nasıl oluyor?", ["MevzuatNo=5237", "uyusturucu-madde-kullanmanin-cezasi", "SSSorularDetay/3"]),
+    ("Tedavi olmak için kendim hastaneye başvurursam ceza alır mıyım?", ["#m192", "yardim-istiyorum-fakat-ceza-almaktan-korkuyorum"]),
+    ("Kapalı alanda sigara içmenin cezası ne kadar?", ["MevzuatNo=4207", "TR-67725"]),
+    ("Eşim kumar oynuyor, aile olarak nasıl davranmalıyız?", ["kumar-bagimliligi-ve-aile-rehberi", "bagimlilik/kumar-bagimliligi"]),
+    ("Kumar bağımlılığında iyileşme hangi aşamalardan geçiyor?", ["kumar-bagimliligi-ve-aile-rehberi"]),
     ("Uyuşturucuyu bir kere denemekle bir şey olmaz değil mi?",
      ["uyusturucu-maddeyi-bir-kere-denemek", "bazi-uyusturucu-maddeleri-merak-ediyorum"]),
 ]
