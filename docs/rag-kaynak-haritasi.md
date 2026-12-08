@@ -12,8 +12,8 @@
 > dahil), mevzuat (13 madde: TCK 191–192, 4207, Bağımlılık Danışma, Arındırma ve Rehabilitasyon Merkezleri Yönetmeliği),
 > Aile Bakanlığı kumar rehberi (8 bölüm) ve dijital ebeveyn rehberi (21 bölüm), v0'dan kalan 9. Kurum içerikleri akademik
 > izinsiz kullanım kararıyla; metinler git'e girmez, manifest repoda. EUDA atlandı (Cloudflare 403 + robots içerik
-> sinyalleri `ai-train=no`). [RAG v1 raporu](../reports/analiz/2026-12-07-rag-v1.md). Sıradaki: B katmanı (kullanıcı
-> onayladı; arşiv yeri gerekli).
+> sinyalleri `ai-train=no`). [RAG v1 raporu](../reports/analiz/2026-12-07-rag-v1.md). B katmanı **askıda**
+> (2026-12-08): arşiv bulunamadı, yokmuş gibi ilerleniyor; bilgi tabanı A katmanı kaynaklarıyla büyür.
 
 Dayanak ölçümler:
 [R0 envanteri](../reports/analiz/2026-09-15-rag-mevcut-korpus-envanteri.md) ·
