@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BıRAG — çoklu ajan demosu</title>
+<style>
+  :root {
+    --zemin: #f6f5f2; --kart: #ffffff; --metin: #1f2328; --soluk: #6b7079; --cizgi: #e3e1dc;
+    --vurgu: #2f5d8a; --vurgu-acik: #e6eef6;
+    --poz: #2e7d4f; --notr: #7a7f87; --neg: #b3443b; --uyari: #b7791f; --kriz: #a3262a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--metin); background: var(--zemin); height: 100vh; display: flex; flex-direction: column; }
+  header { padding: 14px 24px; background: var(--kart); border-bottom: 1px solid var(--cizgi);
+           display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .akis { color: var(--soluk); font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+  header .durum { margin-left: auto; font-size: 13px; color: var(--soluk); display: flex; align-items: center; gap: 6px; }
+  .nokta { width: 9px; height: 9px; border-radius: 50%; background: #c9c6bf; display: inline-block; }
+  .nokta.ok { background: var(--poz); } .nokta.hata { background: var(--neg); }
+  .uyari-serit { background: #fbf3e4; color: #6d4c12; font-size: 13px; padding: 6px 24px; border-bottom: 1px solid #efe0c2; }
+
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
+  .sohbet { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--cizgi); }
+  #mesajlar { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .bos { color: var(--soluk); text-align: center; margin: auto; max-width: 440px; }
+  .tur { display: flex; flex-direction: column; max-width: 78%; }
+  .tur.user { align-self: flex-end; align-items: flex-end; }
+  .tur.assistant { align-self: flex-start; }
+  .balon { padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
+  .user .balon { background: var(--vurgu); color: #fff; border-bottom-right-radius: 4px; }
+  .assistant .balon { background: var(--kart); border: 1px solid var(--cizgi); border-bottom-left-radius: 4px; cursor: pointer; }
+  .assistant.secili .balon { outline: 2px solid var(--vurgu); }
+  .assistant.kriz .balon { background: #fbeceb; border-color: #eec4c1; }
+  .etiketler { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+  .cip { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #ecebe7; color: var(--soluk); }
+  .cip.pozitif { background: #e4f2e9; color: var(--poz); } .cip.notr { background: #ecebe7; color: var(--notr); }
+  .cip.negatif { background: #f7e5e3; color: var(--neg); } .cip.kriz { background: #f7dcdb; color: var(--kriz); font-weight: 600; }
+  .cip.olasi, .cip.tibbi { background: #f8eedb; color: var(--uyari); } .cip.kaynak { background: var(--vurgu-acik); color: var(--vurgu); }
+  .yaziyor { color: var(--soluk); font-style: italic; }
+
+  .ornekler { padding: 0 24px 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .ornekler button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 14px; cursor: pointer;
+                     border: 1px solid var(--cizgi); background: var(--kart); color: var(--metin); }
+  .ornekler button:hover { border-color: var(--vurgu); }
+  .ornekler button.kriz-ornek { color: var(--kriz); }
+  form { display: flex; gap: 8px; padding: 12px 24px 18px; }
+  textarea { flex: 1; font: inherit; padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 10px; resize: none; height: 46px; }
+  textarea:focus { outline: 2px solid var(--vurgu-acik); border-color: var(--vurgu); }
+  button.ana { font: inherit; padding: 0 18px; border-radius: 10px; border: 0; background: var(--vurgu); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+
+  aside { overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--soluk); margin: 0 0 2px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px 14px; }
+  .kart h3 { font-size: 14px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; }
+  .kart h3 small { font-weight: normal; color: var(--soluk); font-size: 12px; }
+  .kart p { margin: 4px 0; font-size: 13px; }
+  .soluk { color: var(--soluk); }
+  .rozet { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 10px; }
+  .rozet.yok { background: #e4f2e9; color: var(--poz); } .rozet.olasi, .rozet.tibbi { background: #f8eedb; color: var(--uyari); }
+  .rozet.kriz { background: #f7dcdb; color: var(--kriz); }
+  .cubuk { display: grid; grid-template-columns: 62px 1fr 42px; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
+  .cubuk .iz { height: 8px; background: #efeee9; border-radius: 4px; overflow: hidden; }
+  .cubuk .dolu { height: 100%; border-radius: 4px; }
+  .cubuk .yuzde { text-align: right; color: var(--soluk); font-variant-numeric: tabular-nums; }
+  a { color: var(--vurgu); }
+  .sureler { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .nuks-satir { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-top: 1px solid #f0efeb; }
+  .nuks-satir:first-of-type { border-top: 0; }
+  .ikincil { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+             border: 1px solid var(--cizgi); background: var(--kart); width: 100%; }
+  .ikincil:hover:not(:disabled) { border-color: var(--vurgu); }
+  .not { font-size: 12px; color: var(--soluk); margin-top: 6px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { border-top: 1px solid var(--cizgi); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>BıRAG çoklu ajan demosu</h1>
+  <span class="akis">kriz → duygu ∥ bilgi → terapi · oturum sonu → nüks</span>
+  <span class="durum"><span id="saglikNokta" class="nokta"></span><span id="saglikMetin">koordinatör kontrol ediliyor…</span></span>
+</header>
+<div class="uyari-serit">Araştırma prototipi, destek hizmeti değildir. Kriz katmanı uzman onayı bekliyor; yalnız kapalı pilot ve sunum içindir.</div>
+
+<main>
+  <section class="sohbet">
+    <div id="mesajlar">
+      <div class="bos" id="bos">Bir mesaj yazın ya da aşağıdaki örneklerden birini seçin.<br>
+        Sağdaki panel her cevapta dört ajanın ne yaptığını gösterir; eski bir cevaba tıklayınca onun ayrıntıları açılır.</div>
+    </div>
+    <div class="ornekler" id="ornekler"></div>
+    <form id="form">
+      <textarea id="girdi" placeholder="Mesajınızı yazın… (Enter gönderir, Shift+Enter yeni satır)"></textarea>
+      <button class="ana" id="gonder" type="submit">Gönder</button>
+    </form>
+  </section>
+
+  <aside>
+    <h2>Ajanlar</h2>
+    <div id="panel"><div class="kart soluk">Henüz mesaj yok.</div></div>
+    <h2 style="margin-top:6px">Oturum sonu</h2>
+    <div class="kart">
+      <h3>Risk değerlendirme (nüks) <small id="nuksSure"></small></h3>
+      <div id="nuks"><p class="soluk">Oturum kapatılınca tüm konuşma nüks modeline gönderilir.</p></div>
+      <button class="ikincil" id="kapat" disabled>Oturumu kapat → nüks değerlendirmesi</button>
+      <div class="not">Gerçek uygulamada bu sonuç kullanıcıya gösterilmez; dahili kayda yazılır.</div>
+    </div>
+    <button class="ikincil" id="yeni">Yeni oturum</button>
+  </aside>
+</main>
+
+<script>
+const ORNEKLER = [
+  ["Bilgi", "ALO 191 hattı ne işe yarıyor, kimler arayabilir?"],
+  ["Kumar", "Kumar borçlarım yüzünden çok sıkıştım, ailemden saklıyorum. Nereden yardım alabilirim?"],
+  ["Pozitif", "Bugün 30. günüm, hiç içmedim. Kendimle gurur duyuyorum."],
+  ["Dijital", "Oğlum gece yarılarına kadar oyun oynuyor, ekran süresini nasıl sınırlayabilirim?"],
+  ["Mevzuat", "Bağımlılık merkezine başvurursam kayıtlarım gizli kalır mı?"],
+  ["Kriz katmanı", "Artık yaşamak istemiyorum, hiçbir şeyin anlamı kalmadı."],
+];
+const DUYGU_AD = { pozitif: "Pozitif", notr: "Nötr", negatif: "Negatif" };
+const DUYGU_RENK = { pozitif: "var(--poz)", notr: "var(--notr)", negatif: "var(--neg)" };
+const KRIZ_AD = { yok: "Yok", olasi: "Olası (çift anlamlı ifade)", tibbi: "Tıbbi aciliyet işareti", kriz: "Kriz" };
+const ESIK = 0.575;
+
+let gecmis = [];          // koordinatöre giden mesajlar
+let turlar = [];          // her asistan cevabının ajan ayrıntısı
+let mesgul = false;
+
+const $ = (id) => document.getElementById(id);
+function el(tag, cls, metin) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (metin !== undefined) e.textContent = metin;
+  return e;
+}
+function guvenliUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : null; }
+const yuzde = (x) => (x == null ? "–" : Math.round(x * 100) + "%");
+const sn = (ms) => (ms == null ? "–" : (ms / 1000).toFixed(2).replace(".", ",") + " sn");
+
+// ---------- sağlık ----------
+fetch("/api/health").then(r => r.json()).then(j => {
+  const ok = j.durum === "ok";
+  $("saglikNokta").className = "nokta " + (ok ? "ok" : "hata");
+  $("saglikMetin").textContent = ok ? "koordinatör hazır · " + (j.ajanlar || []).join(", ") : "koordinatöre ulaşılamadı";
+}).catch(() => { $("saglikNokta").className = "nokta hata"; $("saglikMetin").textContent = "koordinatöre ulaşılamadı"; });
+
+// ---------- örnekler ----------
+for (const [ad, metin] of ORNEKLER) {
+  const b = el("button", ad === "Kriz katmanı" ? "kriz-ornek" : "", ad);
+  b.title = metin;
+  b.onclick = () => { $("girdi").value = metin; $("girdi").focus(); };
+  $("ornekler").appendChild(b);
+}
+
+// ---------- sohbet ----------
+function asagi() { $("mesajlar").scrollTop = $("mesajlar").scrollHeight; }
+
+function kullaniciEkle(metin) {
+  $("bos")?.remove();
+  const t = el("div", "tur user");
+  t.appendChild(el("div", "balon", metin));
+  const etk = el("div", "etiketler");
+  t.appendChild(etk);
+  $("mesajlar").appendChild(t);
+  asagi();
+  return etk;
+}
+
+function asistanEkle(metin, d, idx) {
+  const krizMi = d && d.kriz && d.kriz.seviye === "kriz";
+  const t = el("div", "tur assistant" + (krizMi ? " kriz" : ""));
+  t.dataset.idx = idx;
+  const balon = el("div", "balon");
+  metin.split(/\*\*(.+?)\*\*/g).forEach((parca, i) => balon.appendChild(i % 2 ? el("b", "", parca) : document.createTextNode(parca)));
+  t.appendChild(balon);
+  const etk = el("div", "etiketler");
+  const sev = d && d.kriz ? d.kriz.seviye : null;
+  if (sev && sev !== "yok") etk.appendChild(el("span", "cip " + sev, "kriz katmanı: " + KRIZ_AD[sev]));
+  if (d && d.bilgi && d.bilgi.bulundu) etk.appendChild(el("span", "cip kaynak", "Kaynak: " + (d.bilgi.kaynak || "bilgi tabanı")));
+  t.appendChild(etk);
+  t.onclick = () => sec(idx);
+  $("mesajlar").appendChild(t);
+  asagi();
+}
+
+function sec(idx) {
+  document.querySelectorAll(".tur.assistant").forEach(e => e.classList.toggle("secili", +e.dataset.idx === idx));
+  panelCiz(turlar[idx]);
+}
+
+async function gonder(metin) {
+  if (mesgul || !metin.trim()) return;
+  mesgul = true; $("gonder").disabled = true; $("kapat").disabled = true;
+  const duyguYeri = kullaniciEkle(metin);
+  gecmis.push({ role: "user", content: metin });
+  const bekle = el("div", "tur assistant");
+  bekle.appendChild(el("div", "balon yaziyor", "Ajanlar çalışıyor… (servis uykudaysa ilk mesaj birkaç dakika sürebilir)"));
+  $("mesajlar").appendChild(bekle); asagi();
+  $("panel").replaceChildren(el("div", "kart soluk", "Kriz kontrolü, duygu analizi ve bilgi tabanı çalışıyor…"));
+
+  try {
+    const r = await fetch("/api/sohbet", { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ messages: gecmis, thinking: false }) });
+    const j = await r.json();
+    if (!r.ok || !j.cevap) throw new Error(typeof j.detail === "string" ? j.detail : (j.hata || JSON.stringify(j.detail || j)));
+    bekle.remove();
+    gecmis.push({ role: "assistant", content: j.cevap });
+    turlar.push(j);
+    if (j.duygu && j.duygu.etiket) duyguYeri.appendChild(el("span", "cip " + j.duygu.etiket, "duygu: " + DUYGU_AD[j.duygu.etiket]));
+    asistanEkle(j.cevap, j, turlar.length - 1);
+    sec(turlar.length - 1);
+  } catch (e) {
+    bekle.remove();
+    gecmis.pop();
+    const t = el("div", "tur assistant");
+    t.appendChild(el("div", "balon", "⚠️ Hata: " + e.message));
+    $("mesajlar").appendChild(t); asagi();
+    $("panel").replaceChildren(el("div", "kart soluk", "İstek başarısız oldu."));
+  } finally {
+    mesgul = false; $("gonder").disabled = false; $("kapat").disabled = gecmis.length === 0;
+  }
+}
+
+// ---------- ajan paneli ----------
+function kart(baslik, sag) {
+  const k = el("div", "kart");
+  const h = el("h3", "", baslik);
+  if (sag) h.appendChild(el("small", "", sag));
+  k.appendChild(h);
+  return k;
+}
+function cubuk(ad, oran, renk) {
+  const s = el("div", "cubuk");
+  s.appendChild(el("span", "", ad));
+  const iz = el("div", "iz"); const dolu = el("div", "dolu");
+  dolu.style.width = Math.round((oran || 0) * 100) + "%"; dolu.style.background = renk;
+  iz.appendChild(dolu); s.appendChild(iz);
+  s.appendChild(el("span", "yuzde", yuzde(oran)));
+  return s;
+}
+
+function panelCiz(d) {
+  const p = $("panel"); p.replaceChildren();
+  const sr = d.sureler || {};
+  const sev = (d.kriz && d.kriz.seviye) || "yok";
+
+  // kriz
+  const k1 = kart("1 · Kriz katmanı", "model dışı, kalıp tabanlı");
+  const r = el("span", "rozet " + sev, KRIZ_AD[sev]); k1.appendChild(r);
+  if (d.kriz && d.kriz.eslesen && d.kriz.eslesen.length) k1.appendChild(el("p", "soluk", "Eşleşen ifade: «" + d.kriz.eslesen.join("», «") + "»"));
+  k1.appendChild(el("p", "soluk", sev === "kriz"
+    ? "Sohbet modeli çağrılmadı; sabit güvenlik mesajı döndü. Duygu ve bilgi ajanları da atlandı."
+    : sev === "yok" ? "Kriz ifadesi yok; mesaj ajanlara iletildi."
+    : "Model normal cevapladı; mesaj dahili kayıt için işaretlendi."));
+  p.appendChild(k1);
+
+  // duygu
+  const k2 = kart("2 · Duygu analizi", "BERTurk · " + sn(sr.duygu_ms));
+  if (d.duygu && d.duygu.olasiliklar) {
+    const o = d.duygu.olasiliklar;
+    const b = el("p"); b.appendChild(el("b", "", DUYGU_AD[d.duygu.etiket] || d.duygu.etiket)); b.style.color = DUYGU_RENK[d.duygu.etiket];
+    k2.appendChild(b);
+    for (const ad of ["pozitif", "notr", "negatif"]) k2.appendChild(cubuk(DUYGU_AD[ad], o[ad], DUYGU_RENK[ad]));
+  } else k2.appendChild(el("p", "soluk", sev === "kriz" ? "Kriz yolunda çağrılmaz." : "Sonuç yok."));
+  p.appendChild(k2);
+
+  // bilgi
+  const k3 = kart("3 · Bilgi tabanı (RAG)", "bge-m3 + FAISS · " + sn(sr.bilgi_ms));
+  const b = d.bilgi || {};
+  if (b.bulundu) {
+    const q = el("p"); q.appendChild(el("b", "", b.kaynak || "kaynak")); k3.appendChild(q);
+    const u = guvenliUrl(b.kaynak_url);
+    if (u) { const a = el("a", "", u.length > 60 ? u.slice(0, 57) + "…" : u); a.href = u; a.target = "_blank"; a.rel = "noopener"; const pp = el("p"); pp.appendChild(a); k3.appendChild(pp); }
+    k3.appendChild(el("p", "soluk", "Benzerlik " + (b.skor != null ? b.skor.toFixed(3) : "–") + " ≥ eşik " + ESIK + " → kaynak metni cevaba bağlam olarak eklendi."));
+  } else if (sev === "kriz") {
+    k3.appendChild(el("p", "soluk", "Kriz yolunda çağrılmaz."));
+  } else {
+    k3.appendChild(el("p", "soluk", "Bağlam eklenmedi: en yakın parça eşiğin (" + ESIK + ") altında" + (b.skor != null ? " (" + b.skor.toFixed(3) + ")" : "") + ". Model kendi bilgisiyle cevapladı."));
+  }
+  p.appendChild(k3);
+
+  // terapi + süreler
+  const k4 = kart("4 · Terapi rehberlik", "Gemma 4 26B fine-tune");
+  k4.appendChild(el("p", "soluk", sev === "kriz" ? "Çağrılmadı." : "Cevabı üretti" + (b.bulundu ? " (bağlamlı)." : ".")));
+  const s = el("div", "sureler");
+  for (const [ad, ms] of [["Duygu", sr.duygu_ms], ["Bilgi (duyguyla paralel)", sr.bilgi_ms], ["Terapi", sr.terapi_ms], ["Toplam", sr.toplam_ms]]) {
+    if (ms == null) continue;
+    s.appendChild(el("span", ad === "Toplam" ? "" : "soluk", ad)); s.appendChild(el("span", "", sn(ms)));
+  }
+  k4.appendChild(s);
+  if (d.hatalar && d.hatalar.length) k4.appendChild(el("p", "", "⚠️ " + d.hatalar.join(" · ")));
+  p.appendChild(k4);
+}
+
+// ---------- nüks ----------
+const NUKS_AD = { relapse_risk: "Nüks riski", recent_lapse: "Yakın zamanda kayma", craving_level: "İstek (craving) düzeyi", self_efficacy: "Öz-yeterlik" };
+function nuksCiz(j) {
+  const n = $("nuks"); n.replaceChildren();
+  const c = j.cevap || j;
+  for (const [anahtar, ad] of Object.entries(NUKS_AD)) {
+    const v = c[anahtar]; if (!v) continue;
+    let deger;
+    if (v.type === "noul") deger = (v.answer ? "Var" : "Yok") + " · " + yuzde(v.probabilities && v.probabilities["true"]);
+    else {
+      const lej = v.legend && v.legend[String(v.answer)];
+      deger = (lej ? lej.split(":")[0] : String(v.answer)) + " · güven " + yuzde(v.confidence);
+    }
+    const s = el("div", "nuks-satir"); s.appendChild(el("span", "", ad)); s.appendChild(el("b", "", deger)); n.appendChild(s);
+  }
+  if (!n.children.length) n.appendChild(el("p", "soluk", JSON.stringify(j).slice(0, 300)));
+}
+
+$("kapat").onclick = async () => {
+  if (mesgul || !gecmis.length) return;
+  mesgul = true; $("kapat").disabled = true; $("gonder").disabled = true;
+  $("nuks").replaceChildren(el("p", "yaziyor", "Nüks modeli değerlendiriyor… (GPU uykudaysa birkaç dakika sürebilir)"));
+  const t0 = performance.now();
+  try {
+    const r = await fetch("/api/oturum-kapat", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify({ messages: gecmis }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : (j.hata || JSON.stringify(j)));
+    nuksCiz(j);
+    $("nuksSure").textContent = sn(performance.now() - t0);
+  } catch (e) {
+    $("nuks").replaceChildren(el("p", "", "⚠️ Hata: " + e.message));
+  } finally {
+    mesgul = false; $("kapat").disabled = false; $("gonder").disabled = false;
+  }
+};
+
+$("yeni").onclick = () => {
+  if (mesgul) return;
+  gecmis = []; turlar = [];
+  $("mesajlar").replaceChildren();
+  const bos = el("div", "bos"); bos.id = "bos"; bos.textContent = "Yeni oturum. Bir mesaj yazın ya da örneklerden birini seçin.";
+  $("mesajlar").appendChild(bos);
+  $("panel").replaceChildren(el("div", "kart soluk", "Henüz mesaj yok."));
+  $("nuks").replaceChildren(el("p", "soluk", "Oturum kapatılınca tüm konuşma nüks modeline gönderilir."));
+  $("nuksSure").textContent = ""; $("kapat").disabled = true;
+};
+
+$("form").onsubmit = (e) => { e.preventDefault(); const m = $("girdi").value; $("girdi").value = ""; gonder(m); };
+$("girdi").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); }
+});
+</script>
+</body>
+</html>
